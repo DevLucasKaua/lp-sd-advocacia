@@ -1,0 +1,256 @@
+{
+  "modelos": [
+    {
+      "id": "base",
+      "nome": "Base",
+      "origem": "lp-template",
+      "perfil": "Editorial sóbrio, uma coluna larga e blocos em cartão; serve para qualquer área quando nenhum outro modelo combina melhor. Aceita os temas editorial, noturno e marfim.",
+      "temas": ["editorial", "noturno", "marfim"]
+    },
+    {
+      "id": "flauberjose",
+      "nome": "Flauber José",
+      "origem": "lp-flauberjose-over",
+      "perfil": "Papel off-white com bandas de tinta azul-marinho alternadas e um vermelho como único acento; Petrona semibold nos títulos e numerais em itálico abrindo cada seção. Combina com advogado solo ou escritório pequeno de foco único (previdenciário, trabalhista, família) e tom direto e acolhedor, voltado a pessoa física e ao interior. Distingue-se pelo hero em cartão de vidro escuro sobre foto com crossfade, pelo retrato 4:5 sobre a tinta e pelas linhas do tempo e cartões retos com fio vermelho. Tema padrão editorial; no noturno a tinta vira a página inteira.",
+      "temas": ["editorial", "noturno"],
+      "paletaMarca": ["escura"]
+    },
+    {
+      "id": "natashadiamantina",
+      "nome": "Natasha Diamantina",
+      "origem": "lp-natashadiamantina",
+      "perfil": "Escritório pequeno ou dupla de sócios em direito bancário, do consumidor, de família ou cível, com tom explicativo e sereno, que quer parecer próximo sem perder o rigor. Serifa leve com uma palavra em itálico por título, sans humanista no corpo, cantos arredondados (cartão 24px, painel 32px, botões em pílula), muito branco e uma faixa contínua com as áreas sob o hero; a foto do hero entra em degradê pela direita e o retrato abre em cartões magnéticos ao passar o ponteiro. Tema padrão marfim (paleta neutra em preto e branco da origem); aceita editorial e noturno com a mesma tipografia e forma.",
+      "temas": ["marfim", "editorial", "noturno"]
+    },
+    {
+      "id": "fabianobarbosa",
+      "nome": "Fabiano Barbosa",
+      "origem": "lp-fabiano-barbosa",
+      "perfil": "Escuro e premium: fundo preto, serifa Playfair com prata em degradê no fecho dos títulos, cartões de vidro fino e botões em pílula verde de WhatsApp. Combina com advogado solo ou escritório pequeno de atendimento online (família, cível, consumidor) que quer tom sóbrio e próximo, com o retrato em 4:5 no hero. Paleta própria sobre o tema noturno; foto de hero em retrato vertical rende melhor.",
+      "temas": ["noturno"]
+    },
+    {
+      "id": "lodettifabris",
+      "nome": "Lodetti Fabris",
+      "origem": "lp-lodettifabris",
+      "perfil": "Creme e tinta com serifa Playfair Display, réguas de 1px como assinatura, sem cartão nem sombra, bandas escuras com foto sangrando e tríptico de fotos. Combina com escritório de um advogado ou sociedade pequena que quer tom clássico e sóbrio, com forte apelo fotográfico: bancário, rural, empresarial, família e sucessões. Paleta própria: o tema editorial é o padrão (creme); noturno inverte para tinta.",
+      "temas": ["editorial", "noturno"],
+      "buscaImagens": [
+        "biblioteca jurídica clássica",
+        "livros antigos de direito",
+        "escritório clássico de madeira",
+        "classic law library",
+        "antique law books"
+      ]
+    },
+    {
+      "id": "bezemarinho",
+      "nome": "Beze & Marinho",
+      "origem": "lp-endybeze",
+      "perfil": "Ameixa profunda, champanhe e terracota sobre marfim, Plus Jakarta Sans pesada em títulos de caixa normal e cartões brancos de canto arredondado; hero em duas colunas com retrato em cartão e fichas de frentes, faixas escuras para relatos (carrossel), credenciais e contato. Combina com advocacia de família, sucessões e atendimento pessoal a pessoas físicas, em tom acolhedor e persuasivo, para escritório de um ou dois profissionais que querem um visual moderno e caloroso, com o WhatsApp verde como ação única. Padrão editorial; noturno vira a variante escura em ameixa. De uso raro: 5 das 14 páginas neste modelo foram trocadas à mão (para lodettifabris, karolinebrasil ou flauberjose), quase sempre com logo dourada ou bege; nesses casos prefira lodettifabris ou karolinebrasil.",
+      "temas": ["editorial", "noturno"],
+      "paletaMarca": ["escura"],
+      "frequencia": "baixa"
+    },
+    {
+      "id": "damianizaban",
+      "nome": "Damiani Zaban",
+      "origem": "lp-damianizaban-over",
+      "perfil": "Editorial de duas cores para escritório de sócias ou boutique de Direito de Família e Sucessões, Civil ou Imobiliário, com tom acolhedor e formal e porte pequeno a médio. Distingue-se pelo hero full-bleed com foto em duotone na tinta da marca, Bodoni em sentence case, rótulos em Oswald caps, pílulas de contorno com efeito de carimbo e blocos que alternam papel claro e tinta escura, com a faixa de números rolando abaixo do hero. Paleta própria (papel e bordô) no tema marfim, que é o padrão; editorial troca a tinta por verde-escuro e noturno vira preto e prata.",
+      "temas": ["marfim", "editorial", "noturno"],
+      "paletaMarca": ["escura"],
+      "buscaImagens": [
+        "arquitetura clássica com colunas",
+        "interior clássico com luz natural",
+        "classic architecture columns",
+        "elegant interior natural light"
+      ]
+    },
+    {
+      "id": "lorenasantos",
+      "nome": "Lorena Santos",
+      "origem": "lp-lorenasantos",
+      "perfil": "Capa de revista: creme e tinta em faixas alternadas, Bodoni Moda com uma linha itálica de apoio sobre uma linha grande em caixa alta que avança sobre a foto do hero, Oswald na caixa alta e fotos em duotone. Combina com advogada ou advogado solo, ou escritório boutique, em áreas de consultoria e prevenção (digital, LGPD, empresarial, família de alto padrão), com tom autoral e sofisticado e retrato profissional forte. Tema padrão editorial; o noturno inverte a página para nascer na tinta. Só para advogadas (tratamento Advogada), só com foto profissional da cliente e de uso raro: escolha apenas quando for claramente o melhor para o perfil (4 das 7 páginas neste modelo foram trocadas à mão; empresa de gestão sem pessoa à frente não combina).",
+      "temas": ["editorial", "noturno"],
+      "somenteTratamento": "Advogada",
+      "frequencia": "baixa",
+      "fotoPorFrente": true,
+      "exigeFoto": true
+    },
+    {
+      "id": "karolinebrasil",
+      "nome": "Karoline Brasil",
+      "origem": "lp-alternativakarolinebrasil",
+      "perfil": "Creme quente com faixas escuras tingidas da cor da marca, Prata (serifa leve) em títulos longos em frase e Nunito Sans no corpo; etiquetas \"// Seção\" de fio fino, fitas com o nome do escritório cruzando em diagonal na passagem para as faixas escuras, bento de áreas com cartões que abrem, método em carrossel meio texto meio foto, credenciais em cartões creme e FAQ em cartões com todas as respostas abertas. Combina com advogada ou advogado solo, ou escritório pequeno, de tom estratégico e humano, voltado a pessoa física e família (penal, saúde, família e sucessões, médico, patrimonial), que tem boas fotos próprias: o hero pede a pessoa recortada sem fundo (imagens.recorte) e o método e o sobre usam várias fotos. A paleta do cliente recolore tudo: accent vira o CTA e a faixa escura, apoio (tema.paleta.apoio) vira rótulos, números e ícones.",
+      "temas": ["editorial"],
+      "fotoPorFrente": true,
+      "paletaMarca": ["escura"],
+      "buscaImagens": [
+        "escritório aconchegante com plantas",
+        "mesa de madeira com livros e café",
+        "cozy home office",
+        "warm wooden desk with books"
+      ]
+    },
+    {
+      "id": "pbv",
+      "nome": "PBV",
+      "origem": "lp-pbv-assessoria-juridica",
+      "perfil": "Visual de carrossel de rede social levado à página: Montserrat em dois pesos extremos (fina nas frases, pesada no essencial, sem serifa), papel off-white com faixas de grafite, greige e tinta, selos inclinados em caligrafia (Yellowtail) que colam na tela, cartões empilhados com um segundo cartão torto atrás que gira na rolagem, folha de caderno com espiral e clipe de bronze, oval desenhado à mão e um carimbo oval com o nome do escritório. Combina com escritório pequeno de dois a quatro sócios ou escritório de família no interior, com várias frentes populares (previdenciário, trabalhista, cível, criminal) e tom próximo e didático, que tem fotos de ensaio da equipe: se as credenciais forem as pessoas (itens com `oab` e `atuacao`), cada uma ganha o retrato de imagens.apoio na mesma ordem, e a foto seguinte vira o fundo do destaque. A cor da marca (tema.paleta.accent) é a tinta dos cartões, da faixa de áreas e do texto; o grafite e o greige saem dela; com a faixa escura da marca (tema.paleta.escura) o grafite é ela, e o metal dos fios, do clipe e dos rótulos é o apoio (tema.paleta.apoio, a segunda cor da marca). Fotos da equipe e do cliente ficam sempre em cor. Só no tema editorial.",
+      "temas": ["editorial"],
+      "paletaMarca": ["escura", "apoio"]
+    },
+    {
+      "id": "matutino",
+      "nome": "Matutino",
+      "origem": "lp-gustavo-matutino-advocacia",
+      "perfil": "Escuro e fotográfico: grafite quase preto com grão fino, prata escovada com brilho lento na segunda linha do título e no nome gigante do rodapé, Tenor Sans em caixa alta nos títulos e Manrope no corpo, monograma de três listras diagonais, faixas de papel osso alternando com o grafite e motion ligado à rolagem (título palavra por palavra, foto que abre por clip-path, colunas em sentidos opostos). Combina com advogado ou advogada solo de nicho técnico (saúde, médico, bancário, empresarial, tributário) com tom sério e moderno, que tem foto própria de corpo inteiro ou meio corpo em fundo neutro: no desktop o hero põe a pessoa numa moldura em arco, no celular a foto vira o fundo; o sobre usa o retrato e uma segunda foto de imagens.apoio. Relatos viram balões de conversa em duas colunas. A cor da marca (tema.paleta.accent, clara o bastante para o fundo escuro) vira o botão e tinge a prata; a faixa escura da marca (tema.paleta.escura) tinge o grafite e é o botão nas faixas de papel. Só no tema noturno.",
+      "temas": ["noturno"],
+      "paletaMarca": ["escura"],
+      "buscaImagens": [
+        "arquitetura escura",
+        "biblioteca escura",
+        "escadaria de concreto com sombras",
+        "dark moody architecture",
+        "dark library interior"
+      ]
+    },
+    {
+      "id": "leonardoantar",
+      "nome": "Leonardo Antar",
+      "origem": "lp-leonardo-antar",
+      "perfil": "Claro frio com cartões escuros em azul-petróleo de raio gigante, display fino (Inter Tight Light) com um trecho em itálico na cor da marca, Archivo no corpo e Newsreader nos números e fatos; pílulas em todo controle e vidro no cabeçalho rolado. Combina com advogado solo ou escritório pequeno de duas frentes (criminal e cível, trabalhista, consumidor) que atende pessoa física com urgência e quer tom técnico, sóbrio e direto, com o WhatsApp como ação única. Distingue-se pela pilha sticky de cartões que encolhem (frentes e método), pelo acordeão horizontal de fotos com rótulos verticais (paraQuem, uma foto de apoio por painel), pela faixa com caixa de plantão e pelo botão flutuante que vira círculo no rodapé. Hero com o retrato numa janela à direita ou, com hero.fotoInteira, a foto de paisagem cobrindo o hero inteiro. A cor da marca (tema.paleta.accent) recolore botões, ênfases, números e o último cartão da pilha clara; o petróleo dos cartões escuros, das pilhas e do menu é trocado pela faixa escura da marca (tema.paleta.escura).",
+      "temas": ["marfim"],
+      "paletaMarca": ["escura"]
+    },
+    {
+      "id": "consultivo",
+      "nome": "Consultivo",
+      "origem": "lp-template (criado do zero)",
+      "perfil": "Claro frio e objetivo, sem serifa: Archivo semiexpandida grande com tracking fechado nos títulos e no corpo, células entre fios, índices numerados só nas frentes e no método, cartões brancos de canto arredondado e botões em pílula. Combina com advocacia empresarial que atende empresas (B2B): tributário, trabalhista patronal, contratos, societário, compliance e LGPD, em escritório de porte pequeno a médio com tom consultivo, técnico e moderno, que não quer parecer escritório de pessoa física. Distingue-se pela navegação em pílula flutuante que compacta ao rolar, pelo hero tipográfico com um rótulo que gira pelas frentes de atuação e a foto (imagens.hero, de preferência arquitetura ou ambiente, sem pessoas) que se abre ao rolar, pelos números com contagem, pelas frentes em índice numerado, pela seção de método presa na tela que troca de etapa pela rolagem (a única faixa escura) e pela chamada final em cartão escuro de raio grande que cobre o rodapé, com o nome do escritório gigante como assinatura. Tema padrão marfim (claro frio); noturno vira grafite. A cor da marca (tema.paleta.accent) recolore botões, ênfases e o brilho do cartão final; o apoio (tema.paleta.apoio) tinge índices e marcadores; a faixa escura da marca (tema.paleta.escura) é o método, o cartão final e o nome do rodapé.",
+      "temas": ["marfim", "noturno"],
+      "paletaMarca": ["escura", "apoio"],
+      "buscaImagens": [
+        "arquitetura corporativa",
+        "fachada de vidro de prédio",
+        "escritório moderno vazio",
+        "corporate architecture glass",
+        "modern empty office",
+        "glass facade building"
+      ]
+    },
+    {
+      "id": "manifesto",
+      "nome": "Manifesto",
+      "origem": "lp-template (criado do zero, estúdio tipográfico escuro)",
+      "perfil": "Escuro e tipográfico, de impacto: quase-preto com grão fino, Archivo condensada e pesada em caixa alta nos títulos (a mesma família, expandida e pequena, nos rótulos técnicos), uma só cor de sinal e o nome do escritório como wordmark gigante no rodapé. Combina com advocacia criminal, penal empresarial, tributário de alto padrão e contencioso estratégico, de advogado solo ou boutique com tom firme e autoral, que quer parecer uma banca de defesa e não um escritório genérico; serve a qualquer área quando o cliente pede presença forte e pouca foto. Distingue-se pela frase-manifesto enorme do hero (até três linhas curtas, que sobem linha a linha por máscara) sobre a foto do advogado em cor real com halo da marca, pelos textos-chave que acendem palavra por palavra na rolagem (primeiro parágrafo do sobre, introdução dos diferenciais e a frase do destaque), pelas frentes num trilho horizontal preso que anda com a rolagem (lista no celular), pelos números enormes em contagem sob um letreiro das áreas, pelos diferenciais como artigos em romano e pelos relatos num letreiro lento e pausável. Hero pede imagens.hero com a pessoa (retrato vertical ou meio corpo; no desktop ocupa a metade direita, no celular o alto da tela); sobre usa o retrato. Contato com o WhatsApp como ação única (ignora contato.formulario). A cor da marca (tema.paleta.accent) é o botão, o ponteiro, os sufixos, a ênfase dos títulos e o fundo cheio da faixa do destaque (a frase do manifesto em tinta sobre a cor); o apoio vai nos rótulos; a faixa escura da marca (tema.paleta.escura) tinge o preto da página. Só no tema noturno.",
+      "temas": ["noturno"],
+      "paletaMarca": ["escura"],
+      "buscaImagens": [
+        "sombras na arquitetura",
+        "escadaria escura",
+        "tribunal vazio",
+        "dark architecture shadows",
+        "dramatic light and shadow architecture",
+        "empty courtroom dark"
+      ]
+    },
+    {
+      "id": "sms",
+      "nome": "Os detalhes",
+      "origem": "lp-sms-advocacia (a partir do manifesto)",
+      "perfil": "Escuro e editorial, de tom reservado: grafite quente com grão fino e bege, serifa Cormorant Garamond em caixa normal com uma palavra em itálico na cor da marca, Roboto Light no corpo e rótulos espaçados em caixa alta. Combina com advocacia criminal e de família em temas delicados (medidas protetivas, violência doméstica, defesa criminal, divórcio litigioso), de escritório pequeno ou dupla de sócios que quer passar sigilo, cuidado e técnica sem o peso do manifesto. Distingue-se pelo hero com a foto desfocada e uma janela nítida com cantos de mira no terço de cima (o título sobe linha a linha, a linha do meio em contorno, e o subtítulo vem num cartão de vidro fosco), pelas frentes em cartões de vidro num trilho horizontal preso sobre a foto do ambiente desfocada, pelos números enormes em itálico num letreiro das áreas, pelos diferenciais em colunas com numeral romano, pela faixa cheia da cor da marca no destaque com uma balança em traço fino e pelo contato com a foto do ambiente esmaecida. Hero pede imagens.hero vertical com pessoas (os sócios ou o advogado, rostos no terço de cima) ou um detalhe de ambiente. Com duas a quatro pessoas nas credenciais (itens com oab, atuacao ou Dr./Dra.) e uma foto real de cada em imagens.apoio na mesma ordem, o Sobre põe os sócios lado a lado em retratos com placa de vidro e a credencial fica só com o resto; sem isso, o Sobre usa o retrato do advogado principal (ou o bloco escuro, sem foto do cliente) com nome e OAB. A foto seguinte de imagens.apoio (de preferência o ambiente do escritório) vira o fundo das frentes e do contato. A cor da marca (tema.paleta.accent, clara o bastante para o fundo escuro) é o botão, o itálico dos títulos, a janela e a faixa do destaque; o apoio vai nos rótulos; a faixa escura da marca (tema.paleta.escura) tinge o grafite. Contato com o WhatsApp como ação única (ignora contato.formulario). Opção tema.whatsappVerde: true põe todos os botões que abrem o WhatsApp (cabeçalho, hero, frentes, demais CTAs, contato e o flutuante) no verde do WhatsApp com texto escuro, como numa página de conversão; ligue só quando o briefing ou o pedido de alteração falar em botão verde do WhatsApp, ou pedir a versão de conversão (tráfego pago direto para o WhatsApp); sem esse pedido, deixe ausente (botões na cor da marca). Só no tema noturno.",
+      "temas": ["noturno"],
+      "paletaMarca": ["escura"],
+      "opcoes": ["whatsappVerde"],
+      "buscaImagens": [
+        "escritório escuro elegante",
+        "detalhe de mesa de advogado em luz baixa",
+        "biblioteca escura com luz quente",
+        "dark elegant office interior",
+        "moody desk detail low light",
+        "dark library warm light"
+      ]
+    },
+    {
+      "id": "curvadenivel",
+      "nome": "Curva de nível",
+      "origem": "lp-template (criado do zero, cartografia; substituto do territorio, M05 direção B)",
+      "perfil": "Cartografia sem depender de foto: papel de carta topográfica, faixa na cor da mata, curvas de nível em traço fino geradas pelo nome do escritório (cada escritório tem o seu relevo, igual em todo build) com uma cota em sépia, Instrument Sans em peso médio nos títulos, Manrope no corpo e IBM Plex Mono só no dado de medição (inscrição, sede, etapa). Combina com advocacia agrária e do agronegócio, fundiária e de regularização (usucapião, REURB, georreferenciamento, retificação), ambiental (CAR, licenciamento, autuações), imobiliária e condominial, em tom técnico e próximo, para escritório pequeno a médio que atende produtor rural, família com imóvel herdado, síndico e comprador de lote. Distingue-se pelo hero como folha de carta (campo na mata com moldura graduada, o relevo atrás do título e o marco geodésico com a OAB e a sede como coordenadas; a foto de imagens.hero entra só numa lupa redonda, nunca atrás do texto), pelas frentes em quadrícula com um pictograma de levantamento por área (lote, gleba, poligonal, prédio, nascente, documento; nenhuma foto por card), pelos números sobre escalas gráficas, pelo retrato redondo com anéis de curva de nível (sem foto do cliente vira disco escuro com os mesmos anéis), pelo método como trilha pontilhada desenhada pela rolagem, pelo destaque na mata com um recorte maior do relevo e pelo contato com mapa estilizado da sede (rio, rosa dos ventos, marco) quando há endereço. Uma foto de acervo basta (paisagem rural ou natureza, sem pessoas); imagens.apoio não é usado. A faixa escura da marca (tema.paleta.escura) é a mata do hero, do destaque, do rodapé e tinge o papel; o apoio (tema.paleta.apoio) é a sépia das curvas e dos rótulos; o acento (tema.paleta.accent) é o botão. Padrão editorial (papel claro); noturno vira mata quase preta com as curvas em sépia clara.",
+      "temas": ["editorial", "noturno"],
+      "paletaMarca": ["escura", "apoio"],
+      "buscaImagens": [
+        "vista aérea de lavoura",
+        "paisagem do cerrado",
+        "mata ciliar e rio",
+        "pastagem com estrada de terra",
+        "aerial farmland",
+        "cerrado landscape",
+        "riparian forest river",
+        "rural landscape aerial"
+      ]
+    },
+    {
+      "id": "chao",
+      "nome": "Chão",
+      "origem": "lp-template (criado do zero, editorial de terra e material)",
+      "perfil": "Editorial de terra e material, caloroso e firme: a página é a vista de cima de um loteamento, com blocos grandes de cor chapada (terra, cerrado, barro, grafite e palha) encaixados por uma estrada estreita na cor da página, sulcos finos de lavoura no pé de cada bloco, Fraunces macia e pesada nos títulos, DM Sans no corpo e Archivo semiexpandida nos rótulos curtos. Combina com advocacia imobiliária, agrária e do agronegócio, condominial, de família com imóveis e de regularização fundiária (usucapião, inventário de imóveis, REURB, georreferenciamento), de escritório pequeno a médio que atende produtor rural, família com imóvel herdado, síndico e comprador de lote, em tom próximo sem perder o rigor. Distingue-se pelo hero em lotes (bloco de terra com o título claro, a foto de imagens.hero num lote ao lado com junção reta, sem véu, um lote de cerrado com OAB e áreas e uma faixa de palha com o atendimento), pelas frentes num mosaico de lotes de cor em larguras desiguais sem foto por card (a cor distingue a área; o lote inteiro é clicável), pelos números em lotes estreitos com contagem, pelo retrato num lote vertical com a placa de nome em palha (sem foto do cliente, o bloco liso continua lote), pelo método numa faixa de terra com cercas entre as etapas e pelo destaque com a primeira foto de apoio em lote largo. Pede só uma foto boa (imagens.hero, paisagem rural ou urbana vista de cima, sem gente) e usa imagens.apoio[0] no destaque se houver. A faixa escura da marca (tema.paleta.escura) vira a terra e o segundo tom dos lotes; o apoio (tema.paleta.apoio) vira a palha, clareado; o acento (tema.paleta.accent) é o botão. O texto de cada lote é claro ou escuro pelo contraste medido no build, então qualquer marca dentro das regras da paleta funciona. Padrão editorial (barro claro); marfim é a cal mais fria; noturno vira grafite com os lotes em terra e cerrado.",
+      "temas": ["editorial", "marfim", "noturno"],
+      "paletaMarca": ["escura", "apoio"],
+      "buscaImagens": [
+        "lavoura vista aérea",
+        "talhões vistos de cima",
+        "loteamento visto de cima",
+        "fazenda vista aérea",
+        "bairro residencial vista aérea",
+        "aerial farmland patchwork",
+        "aerial view of agricultural fields",
+        "aerial view of residential neighborhood",
+        "drone view of farm plots"
+      ]
+    },
+    {
+      "id": "avena",
+      "nome": "Selo de cera",
+      "origem": "lp-avena-precatorios (modelo próprio da LP, portado e generalizado)",
+      "perfil": "Editorial sóbrio e acolhedor, de papelaria fina: papel claro alternado com faixas de musgo, veludo quase preto e névoa fria, Instrument Serif condensada e grande nos títulos (em caixa normal, com a ênfase em itálico), Poppins no corpo e um manuscrito leve só nos acentos \"// …\", grão de filme e caligrafia em relevo nos fundos, um selo de cera com a inicial do escritório e fios finos que correm até ele. Combina com advocacia previdenciária e de precatórios, família e sucessões, consumidor, trabalhista do lado do empregado, saúde e direito médico, imobiliário residencial e com qualquer área de atendimento a pessoa física que pede confiança e calma, em tom próximo e explicativo, para escritório pequeno ou de uma advogada ou advogado que quer a marca à frente da pessoa. Distingue-se pelo hero em veludo com o título que sobe palavra por palavra e a foto de imagens.hero num arco alto que abre por recorte, com o selo na borda; frentes em cartões numerados sobre veludo; sobre em musgo com o retrato no mesmo arco (sem foto do cliente, o arco é o bloco escuro liso com o selo ao lado), fatos e o fio até o selo; diferenciais em névoa com setas e a introdução numa caixa areia; método como linha do tempo com fio que se desenha; destaque com imagens.apoio[0] (ou a do hero) em tela cheia sob véu, abrindo com a rolagem; contato em veludo com a marca embaixo. Pede uma foto quente e calma no hero (interior, mesa, livros, luz de fim de tarde, sem pessoas) e uma de apoio desfocada ou de luz para o destaque. A faixa escura da marca (tema.paleta.escura) dá o matiz do veludo, do musgo, da névoa, do texto e da cera do selo; o apoio (tema.paleta.apoio) vira a areia das caixas e do botão sobre fundo escuro; o acento (tema.paleta.accent) é o botão no papel. Sem paleta, sai o verde-musgo de origem. Temas marfim (papel da origem) e editorial (papel mais quente); não tem noturno, porque metade da página já é escura.",
+      "temas": ["marfim", "editorial"],
+      "paletaMarca": ["escura", "apoio"],
+      "buscaImagens": [
+        "xícara sobre livros em luz quente",
+        "mesa de madeira com livros e luz de fim de tarde",
+        "luz quente entrando pela janela",
+        "interior aconchegante com luz natural",
+        "warm light coffee cup books",
+        "cozy desk warm window light",
+        "soft blurred warm light interior",
+        "wooden table books golden hour"
+      ]
+    }
+  ],
+  "aposentados": [
+    {
+      "id": "territorio",
+      "nome": "Território",
+      "origem": "lp-template (criado do zero, editorial de escritório de arquitetura)",
+      "perfil": "Editorial de imagem à moda dos escritórios de arquitetura: papel greige ou concreto claro com réguas de 1px, Instrument Sans em peso médio e tracking negativo no conteúdo e IBM Plex Mono em caixa alta no dado técnico (rótulos //01, legendas Fig., fichas chave-valor). Combina com advocacia imobiliária, agrária e do agronegócio, condominial, urbanística, ambiental e de regularização fundiária, em tom técnico e sólido, de escritório pequeno a médio ligado a terra e patrimônio. Distingue-se pelo hero em split assimétrico (foto em sete colunas sangrando à direita, título moderado e a ficha do escritório com OAB, sede e áreas em mono), pelas áreas como fichas de projeto em grade assimétrica de proporções fixas (4:3, 3:4, 16:9) com uma foto de imagens.apoio por área na mesma ordem, pelas fotos que abrem por clip-path com parallax leve, pelo método em linha do tempo horizontal que se desenha, pelos números em tabela editorial, por uma única faixa invertida no destaque e pelo contato com planta de situação estilizada quando há endereço. Depende de boas fotos de paisagem, campo, cidade e obra (sem gente): com menos fotos que áreas, a ficha vira uma prancha quadriculada. Os neutros saem da cor da marca (tema.paleta.accent); o apoio (tema.paleta.apoio) pinta rótulos e marcos; a faixa escura da marca (tema.paleta.escura) é o destaque e o rodapé. Padrão editorial (greige quente); marfim é o concreto frio; noturno vira grafite com o destaque em papel. Foto real do cliente sempre em cor.",
+      "temas": ["editorial", "marfim", "noturno"],
+      "fotoPorFrente": true,
+      "paletaMarca": ["escura", "apoio"],
+      "buscaImagens": [
+        "paisagem rural",
+        "lavoura vista aérea",
+        "cerrado paisagem",
+        "fachada de concreto",
+        "prédio em construção",
+        "planta de arquitetura",
+        "aerial farmland",
+        "brutalist concrete facade",
+        "construction site",
+        "architectural blueprint"
+      ],
+      "aposentadoEm": "2026-11-19",
+      "motivo": "Retirado do catálogo por decisão do Lucas (19/11/2026): a fábrica não escolhe mais o Território; o substituto para o mesmo nicho está em proposta (M05). A pasta src/modelos/territorio fica para as LPs que já o usam continuarem validando e buildando."
+    }
+  ]
+}

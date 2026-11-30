@@ -1,0 +1,263 @@
+/* Estilos próprios do modelo "lorenasantos", todos sob html[data-modelo].
+   O que é token fica em tokens.css; aqui mora o que precisa de regra CSS
+   de verdade: a caixa alta condensada, o título de duas camadas e o efeito
+   de capa de revista do hero (texto sólido no creme, só contorno onde
+   avança sobre a foto). */
+
+/* Duas faixas escuras seguidas ganham um fio entre elas. */
+html[data-modelo="lorenasantos"] .ls-escuro + .ls-escuro {
+  border-top: 1px solid var(--color-line);
+}
+
+/* Títulos em Bodoni 600, em caixa baixa (nunca caps fora do display). */
+html[data-modelo="lorenasantos"] :is(h2, h3, h4) {
+  font-weight: 600;
+}
+
+/* A caixa alta do modelo é Oswald: o rótulo `.micro` do motor herda isso,
+   com tracking mais curto do que a versão em Inter. */
+html[data-modelo="lorenasantos"] .micro,
+html[data-modelo="lorenasantos"] .ls-caps {
+  font-family: var(--ls-caps);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ─────────────── título de duas camadas (hero e contato) ─────────────── */
+
+/* Linha de apoio: itálico leve, logo acima da linha grande. */
+.ls-linha-apoio {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1rem + 2.6vw, 3.25rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* Linha grande: caixa alta pesada. O tamanho cresce com a viewport, mas
+   é limitado pela palavra mais longa (--ls-l2, em caracteres) para nunca
+   passar da largura útil em 375 px nem da caixa do título no desktop.
+   Bodoni pesada em caixa alta avança cerca de 0.72em por letra. */
+.ls-linha-grande {
+  --ls-l2: 8;
+  --ls-teto: 8.5rem;
+  --ls-caixa: 88rem;
+  --ls-acento: 0;
+  display: block;
+  /* Maiúscula acentuada (SAÚDE) sobe uns 0.2em acima da caixa: sem essa
+     folga o acento invade a linha de apoio (--ls-acento vem de
+     estiloLinhaGrande). */
+  margin-top: calc(-0.05em + var(--ls-acento) * 0.22em);
+  font-family: var(--font-display);
+  font-weight: 800;
+  /* Piso baixo: palavra longa (JUDICIALIZAÇÃO) precisa caber inteira em 320 px. */
+  font-size: clamp(
+    1.5rem,
+    min(15vw, calc(118vw / var(--ls-l2)), calc(var(--ls-caixa) / var(--ls-l2))),
+    var(--ls-teto)
+  );
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* No contato a linha grande mora numa coluna de 1.5fr do contêiner. */
+.ls-titulo-contato .ls-linha-grande {
+  --ls-teto: 7.5rem;
+  --ls-caixa: 50rem;
+}
+
+/* ───────────────────────── capa de revista do hero ───────────────────────── */
+
+/* A costura da foto fica em 50vw (metade direita da seção). --ls-costura a
+   converte para a coordenada local do h1, descontando o offset do contêiner
+   centralizado (72rem) e o padding lateral (2.5rem a partir de md). Onde o
+   título avança sobre a foto, a camada sólida some e entra o contorno em
+   tinta (hi) com um halo largo da cor do fundo por baixo: o traço tem o
+   contraste de hi sobre canvas qualquer que seja a foto, clara ou escura (as
+   LPs trocavam a tinta do contorno à mão conforme a foto). Abaixo de lg só
+   existe a camada sólida. */
+@media (min-width: 64rem) {
+  .ls-hero-titulo {
+    --ls-costura: calc(50vw - 2.5rem - max(0px, (100vw - 72rem) / 2));
+    --ls-virada: calc(var(--ls-costura) - 2.5rem);
+    --ls-virada-in: calc(var(--ls-virada) - 0.75rem);
+    --ls-virada-out: calc(var(--ls-virada) + 0.75rem);
+  }
+
+  /* Largura explícita maior que a coluna: a área da máscara cobre também as
+     letras que transbordam sobre a foto. */
+  .ls-hero-solido,
+  .ls-hero-contorno-tinta,
+  .ls-hero-contorno {
+    width: calc(var(--ls-costura) + 36rem);
+  }
+
+  /* A linha grande pode avançar sobre a foto; a de apoio não: fica no lado
+     sólido, antes da virada para contorno. */
+  .ls-hero-titulo .ls-linha-apoio {
+    max-width: var(--ls-virada-in);
+  }
+
+  /* Caixa menor que a do contato: a palavra mais longa precisa caber na
+     largura acima (coluna + 36rem) sem quebrar no meio, já em 1024 px. */
+  .ls-hero-titulo .ls-linha-grande {
+    --ls-caixa: 80rem;
+  }
+
+  .ls-hero-solido {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 var(--ls-virada-in),
+      transparent var(--ls-virada-out)
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 var(--ls-virada-in),
+      transparent var(--ls-virada-out)
+    );
+  }
+
+  .ls-hero-contorno-tinta,
+  .ls-hero-contorno {
+    color: transparent;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent var(--ls-virada-in),
+      #000 var(--ls-virada-out)
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent var(--ls-virada-in),
+      #000 var(--ls-virada-out)
+    );
+  }
+
+  .ls-hero-contorno-tinta {
+    -webkit-text-stroke: 2px var(--color-hi);
+  }
+
+  /* Halo: o mesmo texto com traço largo na cor do fundo, por baixo da tinta. */
+  .ls-hero-contorno {
+    -webkit-text-stroke: 7px var(--color-canvas);
+  }
+}
+
+/* Vinheta do hero sobre a foto: sempre em tinta, mesmo no tema noturno, em
+   que `hi` vira creme (a foto precisa escurecer, não clarear). */
+.ls-vinheta {
+  background-image: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--ls-tinta) 45%, transparent),
+    transparent
+  );
+}
+
+/* ───────────── fusão da foto com a parte sólida (máscaras) ─────────────
+   A foto não ganha véu da cor do fundo por cima (que deixava costura e
+   banda visível, e escurecia o creme quando outro véu passava por cima):
+   ela fica transparente em curva suave (smoothstep em dez paradas) e
+   o que aparece é o próprio fundo da seção, em qualquer tema ou paleta. */
+
+/* Hero no celular: a foto vem abaixo do texto e nasce do fundo pelo topo. */
+html[data-modelo="lorenasantos"] .ls-hero-foto {
+  --ls-fusao: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(0 0 0 / 0.028) 4%,
+    rgb(0 0 0 / 0.104) 8%,
+    rgb(0 0 0 / 0.216) 12%,
+    rgb(0 0 0 / 0.352) 16%,
+    rgb(0 0 0 / 0.5) 20%,
+    rgb(0 0 0 / 0.648) 24%,
+    rgb(0 0 0 / 0.784) 28%,
+    rgb(0 0 0 / 0.896) 32%,
+    rgb(0 0 0 / 0.972) 36%,
+    #000 40%
+  );
+  -webkit-mask-image: var(--ls-fusao);
+  mask-image: var(--ls-fusao);
+}
+
+/* Hero no desktop: a metade direita some para a esquerda ao longo de 55%
+   da largura da foto (a costura deixa de existir) e é transparente sob o
+   cabeçalho (0 a 5rem), voltando até 12rem: os links do topo ficam sempre
+   sobre o fundo liso, com o contraste de tinta sobre canvas. */
+@media (min-width: 64rem) {
+  html[data-modelo="lorenasantos"] .ls-hero-foto {
+    --ls-fusao: linear-gradient(
+      to right,
+      transparent 0%,
+      rgb(0 0 0 / 0.028) 5.5%,
+      rgb(0 0 0 / 0.104) 11%,
+      rgb(0 0 0 / 0.216) 16.5%,
+      rgb(0 0 0 / 0.352) 22%,
+      rgb(0 0 0 / 0.5) 27.5%,
+      rgb(0 0 0 / 0.648) 33%,
+      rgb(0 0 0 / 0.784) 38.5%,
+      rgb(0 0 0 / 0.896) 44%,
+      rgb(0 0 0 / 0.972) 49.5%,
+      #000 55%
+    );
+    --ls-topo: linear-gradient(
+      to bottom,
+      transparent 5rem,
+      rgb(0 0 0 / 0.028) 5.7rem,
+      rgb(0 0 0 / 0.104) 6.4rem,
+      rgb(0 0 0 / 0.216) 7.1rem,
+      rgb(0 0 0 / 0.352) 7.8rem,
+      rgb(0 0 0 / 0.5) 8.5rem,
+      rgb(0 0 0 / 0.648) 9.2rem,
+      rgb(0 0 0 / 0.784) 9.9rem,
+      rgb(0 0 0 / 0.896) 10.6rem,
+      rgb(0 0 0 / 0.972) 11.3rem,
+      #000 12rem
+    );
+    -webkit-mask-image: var(--ls-fusao), var(--ls-topo);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--ls-fusao), var(--ls-topo);
+    mask-composite: intersect;
+  }
+}
+
+/* Retrato do Sobre (desktop): espelho do hero, some para a direita e
+   assenta nas bordas de cima e de baixo, onde a seção encosta em outra
+   do mesmo fundo. */
+html[data-modelo="lorenasantos"] .ls-sobre-foto {
+  --ls-fusao: linear-gradient(
+    to left,
+    transparent 0%,
+    rgb(0 0 0 / 0.028) 4.5%,
+    rgb(0 0 0 / 0.104) 9%,
+    rgb(0 0 0 / 0.216) 13.5%,
+    rgb(0 0 0 / 0.352) 18%,
+    rgb(0 0 0 / 0.5) 22.5%,
+    rgb(0 0 0 / 0.648) 27%,
+    rgb(0 0 0 / 0.784) 31.5%,
+    rgb(0 0 0 / 0.896) 36%,
+    rgb(0 0 0 / 0.972) 40.5%,
+    #000 45%
+  );
+  --ls-bordas: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(0 0 0 / 0.216) 3%,
+    rgb(0 0 0 / 0.5) 5%,
+    rgb(0 0 0 / 0.784) 7%,
+    #000 10%,
+    #000 90%,
+    rgb(0 0 0 / 0.784) 93%,
+    rgb(0 0 0 / 0.5) 95%,
+    rgb(0 0 0 / 0.216) 97%,
+    transparent 100%
+  );
+  -webkit-mask-image: var(--ls-fusao), var(--ls-bordas);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--ls-fusao), var(--ls-bordas);
+  mask-composite: intersect;
+}

@@ -1,0 +1,188 @@
+/*
+ * Modelo "natashadiamantina" (origem: lp-natashadiamantina).
+ *
+ * Serifa leve de display (Cormorant Garamond), sans humanista no corpo
+ * (DM Sans) e mono para a OAB, cantos generosos (cartão 24px, painel 32px,
+ * botão em pílula) e uma paleta neutra em preto e branco, que aqui é o tema
+ * "marfim". Os temas "editorial" e "noturno" mantêm as próprias paletas e só
+ * trocam tipografia e forma.
+ *
+ * Os seletores levam `[data-tema]` de propósito: têm mais especificidade do
+ * que `html[data-tema="…"]` dos temas, então vencem independentemente da
+ * ordem em que o bundler junta as folhas. A paleta do cliente entra inline
+ * no <html> e continua vencendo tudo.
+ */
+html[data-modelo="natashadiamantina"][data-tema] {
+  --font-display: "Cormorant Garamond Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --text-display: clamp(2.125rem, 1.15rem + 3.6vw, 4.25rem);
+  --text-display--line-height: 1.05;
+  --text-h2: clamp(1.9rem, 1.4rem + 1.8vw, 3rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem);
+  --text-h3--line-height: 1.3;
+  --text-numero: clamp(2.75rem, 2rem + 3.4vw, 4.5rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.4vw, 1.1875rem);
+
+  /* Cartão de 24px: o Botao compartilhado (48px de altura) vira pílula. */
+  --radius-cartao: 24px;
+  --radius-painel: 32px;
+  --radius-imagem: 20px;
+}
+
+/* Paleta neutra da origem, em preto e branco: é o tema padrão do modelo.
+   Pares medidos (src/lib/contraste.ts): hi/canvas 17.3:1, mid/canvas 6.4:1,
+   low/canvas 5.3:1, mid/carbon 5.9:1, low/carbon 4.9:1, on-accent/accent 16:1. */
+html[data-modelo="natashadiamantina"][data-tema="marfim"] {
+  --color-canvas: #f6f6f6;
+  --color-carbon: #ededed;
+  --color-panel: #ffffff;
+  --color-panel-hover: #fafafa;
+  --color-hi: #121212;
+  --color-mid: #5a5a5a;
+  --color-low: #666666;
+  --color-line: #d8d8d8;
+  --color-line-2: #bdbdbd;
+  --color-invert: #f6f6f6;
+  --color-accent: #1a1a1a;
+  --color-accent-hover: #000000;
+  --color-on-accent: #f6f6f6;
+}
+
+html[data-modelo="natashadiamantina"] :is(h1, h2, h3, h4) {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+html[data-modelo="natashadiamantina"] em {
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Três caixas da origem: seção, painel largo e cartão, todas com respiro por
+   clamp(). Nunca combinar com p-* / py-*: o valor do clamp deixaria de valer. */
+html[data-modelo="natashadiamantina"] .nd-secao {
+  padding-block: clamp(3.25rem, 1.75rem + 4.2vw, 5rem);
+}
+
+html[data-modelo="natashadiamantina"] .nd-painel {
+  border-radius: var(--radius-painel);
+  padding: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+}
+
+html[data-modelo="natashadiamantina"] .nd-cartao {
+  border-radius: var(--radius-cartao);
+  padding: clamp(1.25rem, 0.85rem + 1.5vw, 2rem);
+}
+
+html[data-modelo="natashadiamantina"] .nd-imagem {
+  border-radius: var(--radius-imagem);
+}
+
+/*
+ * Hero: canvas sólido à esquerda, onde vive o texto, e a foto entrando em
+ * degradê pela direita. A máscara é calculada, não escolhida no olho: a foto
+ * nunca passa de 40% de presença sob a coluna de texto (que termina em 67%
+ * da largura), o que mantém o pior contraste do corpo acima de 4.5:1.
+ */
+html[data-modelo="natashadiamantina"] .nd-hero-foto {
+  --nd-mascara: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 46%,
+    rgba(0, 0, 0, 0.08) 58%,
+    rgba(0, 0, 0, 0.3) 70%,
+    #000 86%
+  );
+  -webkit-mask-image: var(--nd-mascara);
+  mask-image: var(--nd-mascara);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+@media (max-width: 767px) {
+  html[data-modelo="natashadiamantina"] .nd-hero-foto {
+    --nd-mascara: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 28%,
+      rgba(0, 0, 0, 0.12) 52%,
+      rgba(0, 0, 0, 0.4) 88%
+    );
+  }
+}
+
+/* Só o pé do hero: emenda a foto no canvas da faixa seguinte. */
+html[data-modelo="natashadiamantina"] .nd-hero-veu {
+  background: linear-gradient(to bottom, transparent 60%, var(--color-canvas) 100%);
+}
+
+/*
+ * Entrada das linhas do h1, em CSS puro e só com movimento permitido: quem
+ * pede menos movimento (ou chega sem JavaScript) recebe o título já visível,
+ * e servidor e cliente renderizam a mesma marcação.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-modelo="natashadiamantina"] .nd-linha {
+    opacity: 0;
+    animation: nd-linha-entra 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--nd-atraso, 0s) forwards;
+  }
+}
+
+@keyframes nd-linha-entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+ * Faixa contínua sob o hero. A lista é renderizada quatro vezes e a pista
+ * anda exatamente 50% (duas cópias inteiras): o laço fecha sem emenda em
+ * qualquer largura. Com movimento reduzido a regra global zera a duração e a
+ * faixa fica parada, ainda legível.
+ */
+html[data-modelo="natashadiamantina"] .nd-pista {
+  display: flex;
+  width: max-content;
+  animation: nd-pista-anda 84s linear infinite;
+}
+
+html[data-modelo="natashadiamantina"] .nd-faixa:hover .nd-pista,
+html[data-modelo="natashadiamantina"] .nd-faixa:focus-within .nd-pista {
+  animation-play-state: paused;
+}
+
+@keyframes nd-pista-anda {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/*
+ * Cartões de foto com efeito magnético (ui/FotosMagneticas.tsx). A largura
+ * vem de `flex-grow`, escrito pelo componente a cada quadro; aqui fica só o
+ * repouso e o zoom sutil da foto, que acompanha o mesmo fator `--foco`.
+ */
+html[data-modelo="natashadiamantina"] .nd-foto-magnetica {
+  --foco: 0;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-imagem);
+}
+
+html[data-modelo="natashadiamantina"] .nd-foto-magnetica img {
+  transform: scale(calc(1 + 0.06 * var(--foco)));
+  transition: transform 0.2s ease-out;
+}

@@ -1,0 +1,2284 @@
+/* ============================================================
+   Modelo "consultivo" (criado no template, sem página de origem).
+   Advocacia empresarial que atende empresas: claro frio, objetivo,
+   sem serifa. A identidade:
+   - Instrument Sans grande com tracking fechado nos títulos; IBM Plex
+     Mono nos rótulos, índices e números de apoio;
+   - neutros frios (canvas cinza-gelo, cartões brancos) e um acento só;
+   - quatro raios (10, 20, 32 e o do cartão final), botões em pílula;
+   - uma única faixa escura na página (o método), mais o cartão escuro
+     da chamada final que cobre o rodapé;
+   - motion com um easing só (--cs-ease), IntersectionObserver e um
+     único rAF de rolagem (ui/Motor.tsx), sem biblioteca.
+
+   Contrato de cor da fábrica: nenhuma cor de marca fixa. O acento
+   (botões, ênfases, brilho do cartão final) é tema.paleta.accent; os
+   índices e marcadores são o apoio (tema.paleta.apoio, que sem paleta
+   cai no acento); a faixa escura (método, cartão final, assinatura do
+   rodapé) é tema.paleta.escura quando existe (html[data-marca],
+   `paletaMarca` no catálogo), senão a tinta neutra do modelo.
+
+   O seletor leva [data-tema] porque este arquivo entra no bundle antes
+   de globals.css: com a mesma especificidade o tema venceria.
+   ============================================================ */
+
+/* Archivo (OFL, fonte/OFL.txt) recortada para este modelo: eixo de largura
+   de 100% a 114% (corpo normal, display semiexpandido), peso de 400 a 600,
+   só latin. 32 KB no lugar dos 88 KB do arquivo completo do fontsource
+   (fonttools varLib.instancer + pyftsubset). Família própria do modelo para
+   não trocar a Archivo dos outros. */
+@font-face {
+  font-family: "Archivo Consultivo";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 600;
+  font-stretch: 100% 114%;
+  src: url("./fonte/archivo-consultivo.woff2") format("woff2-variations");
+  unicode-range:
+    U+0020-007E, U+00A0-00FF, U+00B7, U+2013-2014, U+2018-201D, U+2022, U+2026, U+20AC, U+2190,
+    U+2192;
+}
+
+html[data-modelo="consultivo"][data-tema] {
+  /* ---------- famílias ---------- */
+  --font-display: "Archivo Consultivo", "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Archivo Consultivo", "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  /* largura do display: Archivo semiexpandida, a assinatura tipográfica */
+  --cs-largo: 114%;
+
+  /* ---------- escala ---------- */
+  --text-display: clamp(2.3rem, 1rem + 5.3vw, 6rem);
+  --text-display--line-height: 0.98;
+  --text-h2: clamp(1.9rem, 1.1rem + 2.8vw, 3.8rem);
+  --text-h2--line-height: 1.02;
+  --text-h3: clamp(1.3rem, 1.12rem + 0.7vw, 1.75rem);
+  --text-h3--line-height: 1.18;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
+  --text-body: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem);
+  --text-body--line-height: 1.65;
+  --cs-text-numero: clamp(2.8rem, 1.5rem + 4.4vw, 5.6rem);
+  --cs-text-frase: clamp(2.2rem, 1.1rem + 4vw, 5.2rem);
+  --cs-text-etapa: clamp(2rem, 1.2rem + 2.6vw, 3.6rem);
+  --cs-text-indice: clamp(4rem, 2rem + 6vw, 8rem);
+  --cs-text-rotulo: 0.875rem;
+
+  /* ---------- paleta clara (fria) ---------- */
+  --color-canvas: #f3f4f5;
+  --color-carbon: #e9ebee;
+  --color-panel: #ffffff;
+  --color-panel-hover: #fafbfc;
+  --color-hi: #0f1216;
+  --color-mid: #454c55;
+  --color-low: #5a616a;
+  --color-line: rgb(15 18 22 / 0.12);
+  --color-line-2: rgb(15 18 22 / 0.24);
+  --color-invert: #f3f4f5;
+  --color-accent: #2340b5;
+  --color-accent-hover: #1a3191;
+  --color-on-accent: #ffffff;
+
+  /* ---------- derivadas da marca ---------- */
+  /* apoio (índices, marcadores): sem paleta, o acento; em texto pequeno
+     ele vai misturado ao hi, o que segura o contraste com qualquer cor */
+  --cs-apoio: var(--color-apoio, var(--color-accent));
+  --cs-apoio-texto: color-mix(in oklab, var(--cs-apoio) 72%, var(--color-hi));
+  /* faixa escura: tinta neutra do modelo; com a marca, a faixa da marca */
+  --cs-escura: #11151b;
+  --cs-escura-funda: #0b0e12;
+  --cs-sobre-escura: #f2f4f6;
+  --cs-sobre-escura-mid: #c9ced5;
+  --cs-sobre-escura-low: #b8bcc5;
+  /* acento legível sobre a faixa escura (ênfase, barra de progresso) */
+  --cs-accent-claro: color-mix(in oklab, var(--color-accent) 42%, #ffffff);
+  --cs-accent-claro: oklch(from var(--color-accent) max(l, 0.8) calc(c * 0.85) h);
+  --cs-vidro: color-mix(in srgb, var(--color-panel) 80%, transparent);
+  --cs-sombra-pilula: 0 12px 32px -14px rgb(15 18 22 / 0.22), 0 1px 0 rgb(255 255 255 / 0.6) inset;
+  --cs-sombra-cartao: 0 1px 2px rgb(15 18 22 / 0.04), 0 18px 40px -28px rgb(15 18 22 / 0.28);
+
+  /* ---------- grid, raios, controles ---------- */
+  --cs-max: 1400px;
+  --cs-gutter: clamp(18px, 4vw, 56px);
+  --cs-ritmo: clamp(84px, 9vw, 160px);
+  --cs-raio-1: 10px;
+  --cs-raio-2: 20px;
+  --cs-raio-3: clamp(22px, 2.6vw, 32px);
+  --cs-raio-4: clamp(28px, 5vw, 72px);
+  --cs-botao-h: 52px;
+  --cs-cobre: clamp(96px, 12vw, 200px);
+
+  /* ---------- motion: um easing para a página toda ---------- */
+  --cs-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --cs-rapido: 0.24s;
+  --cs-medio: 0.6s;
+  --cs-lento: 0.9s;
+  --cs-stagger: 70ms;
+  --ease-dvsy: var(--cs-ease);
+
+  color-scheme: light;
+  font-variant-numeric: lining-nums;
+}
+
+/* Noturno: grafite frio; a faixa escura vira um degrau acima do fundo. */
+html[data-modelo="consultivo"][data-tema="noturno"] {
+  --color-canvas: #0b0d10;
+  --color-carbon: #111418;
+  --color-panel: #161a1f;
+  --color-panel-hover: #1b2027;
+  --color-hi: #eef1f4;
+  --color-mid: #bac1c9;
+  --color-low: #9ca4ad;
+  --color-line: rgb(238 241 244 / 0.12);
+  --color-line-2: rgb(238 241 244 / 0.24);
+  --color-invert: #0b0d10;
+  --color-accent: #8ea2ff;
+  --color-accent-hover: #a9b8ff;
+  --color-on-accent: #0b0d10;
+  --cs-apoio-texto: color-mix(in oklab, var(--cs-apoio) 62%, var(--color-hi));
+  --cs-escura: #171c23;
+  --cs-escura-funda: #0f1318;
+  --cs-vidro: color-mix(in srgb, var(--color-panel) 78%, transparent);
+  --cs-sombra-pilula: 0 14px 34px -14px rgb(0 0 0 / 0.6), 0 1px 0 rgb(255 255 255 / 0.05) inset;
+  --cs-sombra-cartao: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 18px 40px -28px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+/* Faixa escura da marca no lugar da tinta neutra. */
+html[data-modelo="consultivo"][data-tema][data-marca] {
+  --cs-escura: var(--color-marca-escura);
+  --cs-escura-funda: var(--color-marca-escura-funda);
+  --cs-sobre-escura-mid: #d6d9dd;
+}
+
+/* Superfícies escuras: os semânticos invertem dentro delas. */
+html[data-modelo="consultivo"] [data-escuro] {
+  --color-canvas: var(--cs-escura);
+  --color-carbon: var(--cs-escura-funda);
+  --color-panel: color-mix(in oklab, var(--cs-escura) 92%, #ffffff);
+  --color-panel-hover: color-mix(in oklab, var(--cs-escura) 86%, #ffffff);
+  --color-hi: var(--cs-sobre-escura);
+  --color-mid: var(--cs-sobre-escura-mid);
+  --color-low: var(--cs-sobre-escura-low);
+  --color-line: rgb(242 244 246 / 0.14);
+  --color-line-2: rgb(242 244 246 / 0.3);
+  --cs-apoio-texto: var(--cs-accent-claro);
+  color-scheme: dark;
+  background-color: var(--color-canvas);
+  color: var(--color-mid);
+}
+
+/* ============================================================
+   Base do modelo
+   ============================================================ */
+
+html[data-modelo="consultivo"] {
+  scroll-behavior: auto;
+}
+
+html[data-modelo="consultivo"] body {
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
+html[data-modelo="consultivo"] :is(h1, h2, h3, h4) {
+  font-weight: 500;
+  font-stretch: var(--cs-largo);
+  letter-spacing: -0.03em;
+}
+
+/* Ênfase: a cor da marca, sem itálico (a família não tem itálico carregado). */
+html[data-modelo="consultivo"] :is(h1, h2, h3, p) em {
+  font-style: normal;
+  color: var(--color-accent);
+}
+
+html[data-modelo="consultivo"] [data-escuro] :is(h1, h2, h3, p) em {
+  color: var(--cs-accent-claro);
+}
+
+html[data-modelo="consultivo"] :focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+html[data-modelo="consultivo"] [data-escuro] :focus-visible {
+  outline-color: var(--cs-accent-claro);
+}
+
+/* seção que recebe o foco ao seguir uma âncora: sem anel em volta dela */
+html[data-modelo="consultivo"] :is(section, main)[tabindex="-1"]:focus {
+  outline: none;
+}
+
+html[data-modelo="consultivo"] :is(a, button, input, textarea) {
+  touch-action: manipulation;
+}
+
+/* O botão flutuante global vira pílula, como os botões do modelo; no
+   desktop a pílula de navegação já tem o WhatsApp sempre à vista. */
+html[data-modelo="consultivo"] #whatsapp-flutuante {
+  border-radius: 999px;
+  padding-inline: 18px 20px;
+  box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--color-accent) 70%, transparent);
+}
+
+@media (min-width: 80rem) {
+  html[data-modelo="consultivo"] #whatsapp-flutuante {
+    display: none;
+  }
+}
+
+html[data-modelo="consultivo"] #whatsapp-flutuante .micro {
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cs-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cs-container {
+  width: min(100%, var(--cs-max));
+  margin-inline: auto;
+  padding-inline: var(--cs-gutter);
+}
+
+.cs-secao {
+  padding-block: var(--cs-ritmo);
+}
+
+.cs-secao--alt {
+  background-color: var(--color-carbon);
+}
+
+/* duas faixas alternadas seguidas viram uma só, sem o vão dobrado */
+.cs-secao--alt + .cs-secao--alt {
+  padding-top: 0;
+}
+
+.cs-rotulo {
+  font-size: var(--cs-text-rotulo);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.005em;
+  color: var(--color-low);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sinal: o rótulo opcional da seção (eyebrow do conteúdo), em caixa normal,
+   com um ponto na cor de apoio. Sem eyebrow no conteúdo, não aparece. */
+.cs-sinal {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-mid);
+}
+
+.cs-sinal::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--cs-apoio);
+}
+
+[data-escuro] .cs-sinal::before {
+  background-color: var(--cs-accent-claro);
+}
+
+.cs-h2 {
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: -0.04em;
+  color: var(--color-hi);
+  text-wrap: balance;
+}
+
+.cs-h3 {
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  letter-spacing: -0.022em;
+  color: var(--color-hi);
+}
+
+.cs-lead {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  color: var(--color-mid);
+  max-width: 34em;
+}
+
+/* Cabeça de seção: índice e rótulo à esquerda, título e intro à direita. */
+.cs-cabeca {
+  display: grid;
+  gap: 20px;
+  margin-bottom: clamp(40px, 5vw, 80px);
+}
+
+.cs-cabeca__texto {
+  display: grid;
+  gap: clamp(16px, 1.6vw, 24px);
+}
+
+@media (min-width: 64rem) {
+  .cs-cabeca--lado {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .cs-cabeca--lado .cs-sinal {
+    padding-top: 0.9em;
+  }
+}
+
+/* ---------- botões ---------- */
+.cs-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: var(--cs-botao-h);
+  padding: 6px 6px 6px 24px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color var(--cs-rapido) var(--cs-ease),
+    border-color var(--cs-rapido) var(--cs-ease),
+    color var(--cs-rapido) var(--cs-ease),
+    transform var(--cs-medio) var(--cs-ease);
+}
+
+.cs-botao__seta {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  overflow: hidden;
+  transition: background-color var(--cs-rapido) var(--cs-ease);
+}
+
+.cs-botao__seta svg {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--cs-medio) var(--cs-ease);
+}
+
+.cs-botao:hover .cs-botao__seta svg {
+  transform: translateX(3px) rotate(-45deg);
+}
+
+.cs-botao--primario {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.cs-botao--primario .cs-botao__seta {
+  background-color: var(--color-on-accent);
+  color: var(--color-accent);
+}
+
+.cs-botao--primario:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.cs-botao--secundario {
+  padding-right: 24px;
+  border-color: var(--color-line-2);
+  color: var(--color-hi);
+}
+
+.cs-botao--secundario:hover {
+  border-color: var(--color-hi);
+  background-color: color-mix(in srgb, var(--color-hi) 5%, transparent);
+}
+
+/* Sobre a faixa escura o primário é claro: a cor da marca do cliente
+   pode ser escura demais para ler em cima da faixa. */
+[data-escuro] .cs-botao--primario {
+  background-color: var(--cs-sobre-escura);
+  color: var(--cs-escura);
+}
+
+[data-escuro] .cs-botao--primario .cs-botao__seta {
+  background-color: var(--cs-escura);
+  color: var(--cs-sobre-escura);
+}
+
+[data-escuro] .cs-botao--primario:hover {
+  background-color: #ffffff;
+}
+
+.cs-botao--largo {
+  width: 100%;
+}
+
+.cs-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Link de texto com seta, sublinhado que cresce. */
+.cs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--color-hi);
+  font-weight: 500;
+  text-decoration: none;
+  position: relative;
+  transition: color var(--cs-rapido) var(--cs-ease);
+}
+
+.cs-link > span:first-child {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size var(--cs-medio) var(--cs-ease);
+}
+
+.cs-link:hover > span:first-child,
+.cs-link:focus-visible > span:first-child {
+  background-size: 100% 1px;
+}
+
+.cs-link svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--cs-apoio-texto);
+  transition: transform var(--cs-medio) var(--cs-ease);
+}
+
+.cs-link:hover svg {
+  transform: translateX(4px);
+}
+
+/* ---------- reveals (só com JavaScript; sem ele, tudo visível) ---------- */
+html.js [data-cs-revela] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--cs-medio) var(--cs-ease),
+    transform var(--cs-lento) var(--cs-ease);
+  transition-delay: var(--cs-atraso, 0ms);
+}
+
+html.js [data-cs-revela].is-visivel {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-cs-revela] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   Cabeçalho: pílula flutuante que compacta ao rolar
+   ============================================================ */
+
+.cs-topo {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 50;
+  padding-top: 12px;
+  pointer-events: none;
+}
+
+.cs-pilula {
+  pointer-events: auto;
+  margin-inline: auto;
+  width: min(
+    calc(100% - 2 * var(--cs-gutter) + 24px),
+    calc(var(--cs-max) - 2 * var(--cs-gutter) + 24px)
+  );
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 8px 0 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  transition:
+    width var(--cs-lento) var(--cs-ease),
+    height var(--cs-medio) var(--cs-ease),
+    background-color var(--cs-medio) var(--cs-ease),
+    border-color var(--cs-medio) var(--cs-ease),
+    box-shadow var(--cs-medio) var(--cs-ease);
+}
+
+.cs-topo.is-compacta .cs-pilula,
+.cs-topo.is-aberto .cs-pilula {
+  height: 58px;
+  background-color: var(--cs-vidro);
+  border-color: var(--color-line);
+  box-shadow: var(--cs-sombra-pilula);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+
+@media (min-width: 80rem) {
+  .cs-topo.is-compacta .cs-pilula {
+    width: min(calc(100% - 2 * var(--cs-gutter) + 24px), var(--cs-pilula-justa, 100%));
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .cs-topo.is-compacta .cs-pilula,
+  .cs-topo.is-aberto .cs-pilula {
+    background-color: var(--color-panel);
+    backdrop-filter: none;
+  }
+}
+
+.cs-pilula__marca {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  flex: none;
+  border-radius: 999px;
+  color: var(--color-hi);
+  text-decoration: none;
+  transition: opacity var(--cs-rapido) var(--cs-ease);
+}
+
+.cs-pilula__marca:hover {
+  opacity: 0.75;
+}
+
+.cs-pilula__marca img {
+  height: 34px;
+  width: auto;
+  max-width: min(48vw, 190px);
+}
+
+.cs-pilula__nome {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 52vw;
+}
+
+.cs-nav {
+  display: none;
+}
+
+@media (min-width: 80rem) {
+  .cs-nav {
+    display: block;
+  }
+}
+
+.cs-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.cs-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  color: var(--color-mid);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--cs-rapido) var(--cs-ease),
+    color var(--cs-rapido) var(--cs-ease);
+}
+
+.cs-nav a:hover {
+  color: var(--color-hi);
+  background-color: color-mix(in srgb, var(--color-hi) 6%, transparent);
+}
+
+.cs-nav a[aria-current="true"] {
+  color: var(--color-hi);
+  background-color: color-mix(in srgb, var(--color-hi) 7%, transparent);
+}
+
+.cs-nav a[aria-current="true"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--cs-apoio);
+}
+
+.cs-pilula__acoes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.cs-pilula__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 12px;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--cs-rapido) var(--cs-ease);
+}
+
+.cs-pilula__cta:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.cs-pilula__cta svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.cs-pilula__cta-texto {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .cs-pilula__cta {
+    padding-inline: 18px 20px;
+  }
+
+  .cs-pilula__cta-texto {
+    display: inline;
+  }
+}
+
+.cs-pilula__menu {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--color-line-2);
+  background-color: transparent;
+  color: var(--color-hi);
+  cursor: pointer;
+  transition:
+    background-color var(--cs-rapido) var(--cs-ease),
+    border-color var(--cs-rapido) var(--cs-ease);
+}
+
+.cs-pilula__menu:hover {
+  border-color: var(--color-hi);
+  background-color: color-mix(in srgb, var(--color-hi) 6%, transparent);
+}
+
+.cs-pilula__menu svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (min-width: 80rem) {
+  .cs-pilula__menu {
+    display: none;
+  }
+
+  /* a pílula não coube numa linha (useCabecalhoCabe, nível 2): links no cartão */
+  .cs-pilula.is-recolhida .cs-nav {
+    display: none;
+  }
+
+  .cs-pilula.is-recolhida .cs-pilula__menu {
+    display: grid;
+  }
+}
+
+/* Painel do menu compacto: cartão que desce da pílula. */
+.cs-menu {
+  position: fixed;
+  z-index: 49;
+  top: 84px;
+  left: 50%;
+  width: min(calc(100% - 2 * var(--cs-gutter) + 24px), 560px);
+  max-height: calc(100svh - 100px);
+  overflow-y: auto;
+  translate: -50% 0;
+  padding: 12px;
+  border-radius: var(--cs-raio-3);
+  border: 1px solid var(--color-line);
+  background-color: var(--color-panel);
+  box-shadow: 0 30px 80px -30px rgb(15 18 22 / 0.4);
+  animation: cs-menu-entra var(--cs-medio) var(--cs-ease) both;
+}
+
+@keyframes cs-menu-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+.cs-menu ol {
+  display: grid;
+}
+
+.cs-menu li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+.cs-menu a.cs-menu__link {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  min-height: 60px;
+  padding: 14px 12px;
+  border-radius: var(--cs-raio-1);
+  color: var(--color-hi);
+  font-size: clamp(1.4rem, 1.2rem + 1vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  transition: background-color var(--cs-rapido) var(--cs-ease);
+}
+
+.cs-menu a.cs-menu__link:hover {
+  background-color: color-mix(in srgb, var(--color-hi) 5%, transparent);
+}
+
+.cs-menu .cs-botao {
+  margin-top: 12px;
+}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+
+.cs-hero {
+  position: relative;
+  padding-top: clamp(100px, 13vh, 150px);
+  padding-bottom: clamp(56px, 7vw, 120px);
+}
+
+.cs-hero__topo {
+  display: flex;
+  flex-direction: column;
+}
+
+.cs-hero__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-bottom: clamp(20px, 3vh, 36px);
+}
+
+.cs-hero__titulo {
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  color: var(--color-hi);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  max-width: 14em;
+}
+
+.cs-hero__titulo > span {
+  display: block;
+}
+
+.cs-hero__base {
+  display: grid;
+  gap: 28px;
+  padding-top: clamp(32px, 6vh, 72px);
+}
+
+@media (min-width: 64rem) {
+  .cs-hero__base {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: 48px;
+  }
+}
+
+.cs-hero__chamada {
+  display: grid;
+  gap: 28px;
+}
+
+.cs-hero__fatos {
+  display: grid;
+  gap: 0;
+  align-self: end;
+}
+
+.cs-hero__fatos > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 16px;
+  padding-block: 14px;
+  border-top: 1px solid var(--color-line);
+}
+
+.cs-hero__fatos dd {
+  color: var(--color-hi);
+  font-weight: 500;
+}
+
+/* Entrada do hero: CSS desde o primeiro quadro, sem esperar a hidratação.
+   O título fica de fora (é o LCP de texto): só a linha, a base e a foto. */
+html.js .cs-hero [data-cs-entra] {
+  animation: cs-entra var(--cs-lento) var(--cs-ease) both;
+  animation-delay: var(--cs-atraso, 0ms);
+}
+
+@keyframes cs-entra {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Rótulo rotativo com as frentes. */
+.cs-rotativo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 0 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-line-2);
+  background-color: color-mix(in srgb, var(--color-panel) 60%, transparent);
+}
+
+.cs-rotativo__ponto {
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 999px;
+  background-color: var(--cs-apoio);
+}
+
+.cs-rotativo__ponto::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1px solid var(--cs-apoio);
+  opacity: 0;
+  animation: cs-pulso 2.4s var(--cs-ease) infinite;
+}
+
+.cs-rotativo.is-parado .cs-rotativo__ponto::after {
+  animation: none;
+}
+
+@keyframes cs-pulso {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.6);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+.cs-rotativo__janela {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-hi);
+}
+
+.cs-rotativo__item {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    transform var(--cs-lento) var(--cs-ease),
+    opacity var(--cs-medio) var(--cs-ease);
+}
+
+.cs-rotativo__item[data-estado="espera"] {
+  transform: translateY(105%);
+  opacity: 0;
+}
+
+.cs-rotativo__item[data-estado="saiu"] {
+  transform: translateY(-105%);
+  opacity: 0;
+}
+
+.cs-rotativo__pausa {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-left: 2px;
+  border-radius: 999px;
+  border: 0;
+  background-color: transparent;
+  color: var(--color-mid);
+  cursor: pointer;
+  transition:
+    background-color var(--cs-rapido) var(--cs-ease),
+    color var(--cs-rapido) var(--cs-ease);
+}
+
+.cs-rotativo__pausa:hover {
+  color: var(--color-hi);
+  background-color: color-mix(in srgb, var(--color-hi) 7%, transparent);
+}
+
+.cs-rotativo__pausa svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* A foto do hero: abre pelas laterais ao rolar (--cs-abre de 0 a 1, posto
+   pelo Motor); sem JavaScript, nasce aberta. */
+.cs-hero__midia {
+  margin-top: clamp(24px, 4vh, 48px);
+}
+
+.cs-hero__janela {
+  --cs-recuo: calc((1 - var(--cs-abre, 1)) * 5%);
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--cs-raio-3);
+  clip-path: inset(0 var(--cs-recuo) round var(--cs-raio-3));
+  background-color: var(--color-carbon);
+}
+
+@media (min-width: 48rem) {
+  .cs-hero__janela {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+.cs-hero__janela img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(calc(1.08 - 0.08 * var(--cs-abre, 1)));
+  transform-origin: 50% 40%;
+}
+
+/* ============================================================
+   Frentes: índice numerado
+   ============================================================ */
+
+@media (min-width: 64rem) {
+  .cs-frentes__grade {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .cs-frentes__cabeca {
+    position: sticky;
+    top: 110px;
+  }
+
+  .cs-frentes__cabeca .cs-cabeca {
+    margin-bottom: 0;
+  }
+}
+
+.cs-indice {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.cs-indice__item {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: clamp(24px, 3vw, 40px) 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.cs-indice__item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 1px;
+  width: 100%;
+  background-color: var(--color-hi);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--cs-lento) var(--cs-ease);
+}
+
+.cs-indice__item:hover::before,
+.cs-indice__item:focus-within::before {
+  transform: scaleX(1);
+}
+
+@media (min-width: 48rem) {
+  .cs-indice__item {
+    grid-template-columns: 72px minmax(0, 5fr) minmax(0, 6fr);
+    gap: 24px;
+    align-items: start;
+  }
+}
+
+.cs-indice__n {
+  font-size: var(--cs-text-rotulo);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--cs-apoio-texto);
+  padding-top: 0.55em;
+}
+
+.cs-indice__titulo {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.cs-indice__titulo h3 {
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  transition: transform var(--cs-medio) var(--cs-ease);
+}
+
+@media (hover: hover) {
+  .cs-indice__item:hover .cs-indice__titulo h3 {
+    transform: translateX(6px);
+  }
+}
+
+.cs-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding-inline: 10px;
+  border-radius: 999px;
+  border: 1px solid var(--color-line-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-mid);
+}
+
+.cs-indice__corpo {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+/* ============================================================
+   Números
+   ============================================================ */
+
+.cs-numeros__grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--color-line);
+}
+
+@media (min-width: 64rem) {
+  .cs-numeros__grade {
+    grid-template-columns: repeat(var(--cs-colunas, 4), minmax(0, 1fr));
+  }
+}
+
+.cs-numero {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(24px, 3vw, 40px) clamp(14px, 2vw, 28px) 8px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+@media (min-width: 64rem) {
+  .cs-numero {
+    border-bottom: 0;
+    padding-left: clamp(14px, 2vw, 28px);
+    border-left: 1px solid var(--color-line);
+  }
+
+  .cs-numero:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+.cs-numero dd {
+  order: -1;
+  font-size: var(--cs-text-numero);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  color: var(--color-hi);
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-numero__sufixo {
+  color: var(--cs-apoio);
+}
+
+/* Reserva fantasma: o número não dança de largura durante a contagem. */
+.cs-conta {
+  display: inline-grid;
+}
+
+.cs-conta > span {
+  grid-area: 1 / 1;
+  text-align: left;
+}
+
+.cs-conta__fantasma {
+  visibility: hidden;
+}
+
+/* ============================================================
+   Sobre
+   ============================================================ */
+
+.cs-sobre__grade {
+  display: grid;
+  gap: clamp(32px, 5vw, 80px);
+}
+
+@media (min-width: 64rem) {
+  .cs-sobre__grade {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+}
+
+.cs-retrato {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--cs-raio-3);
+  background-color: var(--color-carbon);
+}
+
+@media (min-width: 64rem) {
+  .cs-retrato {
+    position: sticky;
+    top: 110px;
+  }
+}
+
+.cs-retrato img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cs-retrato__legenda {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  right: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background-color: var(--color-panel);
+  color: var(--color-hi);
+  font-weight: 500;
+}
+
+.cs-retrato__legenda .cs-rotulo {
+  color: var(--color-mid);
+}
+
+.cs-sobre__texto {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+
+.cs-sobre__texto .cs-cabeca {
+  margin-bottom: 4px;
+}
+
+.cs-sobre__texto > p {
+  max-width: 38em;
+}
+
+.cs-fatos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  border-top: 1px solid var(--color-line);
+  margin-block: 10px;
+}
+
+.cs-fatos > div {
+  display: grid;
+  gap: 6px;
+  padding: 18px 16px 18px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.cs-fatos dd {
+  color: var(--color-hi);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+}
+
+.cs-fatos dd a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-2);
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--cs-rapido) var(--cs-ease);
+}
+
+.cs-fatos dd a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ============================================================
+   Credenciais: ficha técnica
+   ============================================================ */
+
+.cs-ficha {
+  display: grid;
+  border-top: 1px solid var(--color-line);
+}
+
+@media (min-width: 48rem) {
+  .cs-ficha {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+}
+
+.cs-ficha li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.cs-ficha__marca {
+  width: 8px;
+  height: 8px;
+  margin-top: 0.7em;
+  border-radius: 2px;
+  background-color: var(--cs-apoio);
+}
+
+.cs-ficha h3 {
+  font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.cs-ficha p {
+  margin-top: 4px;
+}
+
+.cs-ficha__oab {
+  display: inline-block;
+  margin-top: 8px;
+}
+
+/* ============================================================
+   Diferenciais: cartões
+   ============================================================ */
+
+.cs-cartoes {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border-radius: var(--cs-raio-2);
+  border: 1px solid var(--color-line);
+  background-color: var(--color-line);
+}
+
+@media (min-width: 48rem) {
+  .cs-cartoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cs-cartao {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 18px;
+  padding: clamp(24px, 3.4vw, 48px);
+  background-color: var(--color-panel);
+  transition: background-color var(--cs-rapido) var(--cs-ease);
+}
+
+.cs-cartao:hover {
+  background-color: var(--color-panel-hover);
+}
+
+.cs-cartao h3 {
+  margin-bottom: 10px;
+}
+
+/* ============================================================
+   Para quem: situações
+   ============================================================ */
+
+.cs-situacoes {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+@media (min-width: 48rem) {
+  .cs-situacoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(24px, 4vw, 64px);
+  }
+}
+
+.cs-situacoes li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 14px;
+  padding-block: clamp(20px, 2.4vw, 32px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.cs-situacoes__marca {
+  width: 22px;
+  height: 22px;
+  margin-top: 0.3em;
+  color: var(--cs-apoio-texto);
+}
+
+.cs-situacoes h3 {
+  font-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 6px;
+}
+
+.cs-fechamento {
+  display: grid;
+  gap: 24px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+@media (min-width: 64rem) {
+  .cs-fechamento {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+  }
+
+  .cs-fechamento .cs-acoes {
+    justify-content: flex-end;
+  }
+}
+
+/* ============================================================
+   Método: a faixa escura, presa na tela, uma etapa por vez
+   ============================================================ */
+
+.cs-metodo {
+  position: relative;
+  padding-block: var(--cs-ritmo);
+}
+
+.cs-metodo__palco {
+  display: grid;
+  gap: clamp(36px, 5vw, 72px);
+}
+
+.cs-metodo__texto {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+
+.cs-metodo__texto .cs-cabeca {
+  margin-bottom: 0;
+}
+
+.cs-progresso {
+  display: none;
+}
+
+.cs-etapas {
+  display: grid;
+  gap: 0;
+  counter-reset: etapa;
+  border-top: 1px solid var(--color-line);
+}
+
+.cs-etapa {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 20px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.cs-etapa__n {
+  font-size: clamp(2.6rem, 2rem + 2vw, 3.4rem);
+  line-height: 0.9;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--cs-accent-claro);
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-etapa__titulo {
+  font-size: var(--text-h3);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+
+.cs-etapa p {
+  max-width: 34em;
+}
+
+@media (min-width: 64rem) {
+  .cs-metodo__palco {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+}
+
+/* Presa: o Motor liga data-cs-presa só a partir de 1024 px, com tela alta
+   o bastante e sem movimento reduzido. O trilho dá a distância de rolagem
+   (uma tela por etapa a mais) e o palco fica preso no meio. */
+.cs-metodo[data-cs-presa] {
+  padding-block: 0;
+}
+
+.cs-metodo[data-cs-presa] .cs-metodo__trilho {
+  height: calc(100svh + (var(--cs-etapas) - 1) * 75svh);
+}
+
+.cs-metodo[data-cs-presa] .cs-metodo__palco {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  align-items: center;
+  align-content: center;
+  padding-block: 96px 48px;
+}
+
+.cs-metodo[data-cs-presa] .cs-progresso {
+  display: grid;
+  gap: 0;
+  margin-top: 8px;
+}
+
+.cs-progresso li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 9px;
+  color: var(--color-low);
+  font-weight: 500;
+  transition: color var(--cs-medio) var(--cs-ease);
+}
+
+.cs-progresso li::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 1px solid var(--color-line-2);
+  transition:
+    background-color var(--cs-medio) var(--cs-ease),
+    border-color var(--cs-medio) var(--cs-ease),
+    transform var(--cs-medio) var(--cs-ease);
+}
+
+.cs-progresso li[data-ativa] {
+  color: var(--color-hi);
+}
+
+.cs-progresso li[data-ativa]::before {
+  background-color: var(--cs-accent-claro);
+  border-color: var(--cs-accent-claro);
+  transform: scale(1.25);
+}
+
+.cs-progresso .cs-rotulo {
+  color: inherit;
+}
+
+.cs-metodo[data-cs-presa] .cs-etapas {
+  display: grid;
+  border: 0;
+  min-height: 52svh;
+  align-items: center;
+}
+
+.cs-metodo[data-cs-presa] .cs-etapa {
+  grid-area: 1 / 1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: clamp(32px, 4vw, 56px);
+  border: 1px solid var(--color-line);
+  border-radius: var(--cs-raio-3);
+  background:
+    radial-gradient(
+      120% 90% at 100% 0%,
+      color-mix(in srgb, var(--cs-accent-claro) 14%, transparent),
+      transparent 60%
+    ),
+    var(--color-panel);
+  opacity: 0;
+  transform: translateY(28px) scale(0.98);
+  transition:
+    opacity var(--cs-medio) var(--cs-ease),
+    transform var(--cs-lento) var(--cs-ease);
+}
+
+.cs-metodo[data-cs-presa] .cs-etapa[data-estado="saiu"] {
+  transform: translateY(-28px) scale(0.98);
+}
+
+.cs-metodo[data-cs-presa] .cs-etapa[data-estado="ativa"] {
+  opacity: 1;
+  transform: none;
+}
+
+.cs-metodo[data-cs-presa] .cs-etapa__n {
+  font-size: var(--cs-text-indice);
+  line-height: 0.85;
+}
+
+.cs-metodo[data-cs-presa] .cs-etapa__titulo {
+  font-size: var(--cs-text-etapa);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  margin-bottom: 14px;
+}
+
+.cs-metodo[data-cs-presa] .cs-etapa p {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+}
+
+.cs-documentos {
+  display: grid;
+  gap: 20px;
+  margin-top: clamp(40px, 5vw, 72px);
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: var(--cs-raio-2);
+  border: 1px solid var(--color-line);
+}
+
+.cs-metodo[data-cs-presa] + .cs-metodo__fim .cs-documentos,
+.cs-metodo__fim .cs-documentos {
+  margin-top: 0;
+}
+
+.cs-metodo__fim {
+  padding-bottom: var(--cs-ritmo);
+}
+
+@media (min-width: 64rem) {
+  .cs-documentos {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+  }
+}
+
+.cs-documentos ul {
+  display: grid;
+  gap: 10px 24px;
+}
+
+@media (min-width: 40rem) {
+  .cs-documentos ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cs-documentos li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  color: var(--color-hi);
+}
+
+.cs-documentos li::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background-color: var(--cs-accent-claro);
+  translate: 0 -1px;
+}
+
+/* ============================================================
+   Depoimentos
+   ============================================================ */
+
+.cs-relatos {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(84%, 1fr);
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+  margin-inline: calc(-1 * var(--cs-gutter));
+  padding-inline: var(--cs-gutter);
+  scroll-padding-inline: var(--cs-gutter);
+}
+
+.cs-relatos::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .cs-relatos {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+.cs-relato {
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 24px;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--cs-raio-2);
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-line);
+}
+
+.cs-relato__aspas {
+  width: 32px;
+  height: 32px;
+  color: var(--cs-apoio);
+}
+
+.cs-relato blockquote p {
+  color: var(--color-hi);
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem);
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+}
+
+.cs-relato figcaption {
+  display: grid;
+  gap: 4px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-line);
+}
+
+.cs-relato figcaption strong {
+  color: var(--color-hi);
+  font-weight: 600;
+}
+
+/* ============================================================
+   Destaque: a frase
+   ============================================================ */
+
+.cs-destaque__grade {
+  display: grid;
+  gap: clamp(32px, 4vw, 64px);
+}
+
+@media (min-width: 64rem) {
+  .cs-destaque__grade--foto {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: end;
+  }
+}
+
+.cs-destaque__frase {
+  font-size: var(--cs-text-frase);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  color: var(--color-hi);
+  text-wrap: balance;
+}
+
+.cs-destaque__base {
+  display: grid;
+  gap: 28px;
+  margin-top: clamp(28px, 4vw, 56px);
+}
+
+@media (min-width: 64rem) {
+  .cs-destaque__base {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    align-items: end;
+  }
+}
+
+.cs-chamada {
+  display: inline-grid;
+  gap: 2px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--color-line-2);
+}
+
+.cs-chamada strong {
+  color: var(--color-hi);
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.cs-destaque__foto {
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--cs-raio-3);
+  background-color: var(--color-carbon);
+}
+
+.cs-destaque__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+
+.cs-faq__grade {
+  display: grid;
+  gap: clamp(32px, 4vw, 64px);
+}
+
+@media (min-width: 64rem) {
+  .cs-faq__grade {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+
+  .cs-faq__cabeca {
+    position: sticky;
+    top: 110px;
+  }
+}
+
+.cs-faq__cabeca {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+
+.cs-faq__cabeca .cs-cabeca {
+  margin-bottom: 0;
+}
+
+.cs-perguntas {
+  border-top: 1px solid var(--color-line);
+}
+
+.cs-pergunta {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.cs-pergunta__botao {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 64px;
+  padding: 18px 0;
+  border: 0;
+  background: none;
+  color: var(--color-hi);
+  font: inherit;
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--cs-rapido) var(--cs-ease);
+}
+
+.cs-pergunta__botao:hover {
+  color: color-mix(in oklab, var(--color-hi) 80%, var(--color-accent));
+}
+
+.cs-pergunta__icone {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--color-line-2);
+  transition:
+    transform var(--cs-medio) var(--cs-ease),
+    background-color var(--cs-rapido) var(--cs-ease),
+    border-color var(--cs-rapido) var(--cs-ease);
+}
+
+.cs-pergunta__icone svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cs-pergunta__botao[aria-expanded="true"] .cs-pergunta__icone {
+  transform: rotate(45deg);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.cs-pergunta__painel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--cs-medio) var(--cs-ease);
+}
+
+.cs-pergunta__painel.is-aberto,
+html:not(.js) .cs-pergunta__painel {
+  grid-template-rows: 1fr;
+}
+
+.cs-pergunta__painel > div {
+  overflow: hidden;
+}
+
+.cs-pergunta__painel p {
+  padding: 0 52px 24px 0;
+  max-width: 44em;
+}
+
+/* ============================================================
+   Unidades
+   ============================================================ */
+
+.cs-unidades {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 48rem) {
+  .cs-unidades {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+.cs-unidade {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 24px;
+  border-radius: var(--cs-raio-2);
+  border: 1px solid var(--color-line);
+  background-color: var(--color-panel);
+}
+
+.cs-unidade a {
+  color: var(--color-mid);
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-2);
+  text-underline-offset: 4px;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  transition: color var(--cs-rapido) var(--cs-ease);
+}
+
+.cs-unidade a:hover {
+  color: var(--color-hi);
+}
+
+/* ============================================================
+   Contato: a chamada final em cartão escuro
+   ============================================================ */
+
+.cs-final {
+  padding-top: var(--cs-ritmo);
+  padding-bottom: var(--cs-ritmo);
+}
+
+.cs-final--cobre {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 0;
+}
+
+.cs-final__cartao {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: clamp(36px, 5vw, 72px);
+  padding: clamp(28px, 6vw, 96px);
+  border-radius: var(--cs-raio-4);
+  transform-origin: 50% 100%;
+  transform: scale(calc(0.94 + 0.06 * var(--cs-cobre-p, 1)));
+}
+
+.cs-final--cobre .cs-final__cartao {
+  margin-bottom: calc(-1 * var(--cs-cobre));
+}
+
+/* Brilho da marca num canto, longe do texto. */
+.cs-final__cartao::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -20% -60% auto;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-accent) 34%, transparent),
+    transparent
+  );
+  pointer-events: none;
+}
+
+html[data-modelo="consultivo"][data-tema="noturno"] .cs-final__cartao {
+  border: 1px solid var(--color-line);
+}
+
+@media (min-width: 64rem) {
+  .cs-final__cartao--form {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: start;
+  }
+}
+
+.cs-final__texto {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  justify-items: start;
+}
+
+.cs-final__titulo {
+  font-size: clamp(2.3rem, 1.2rem + 3.8vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--color-hi);
+  text-wrap: balance;
+}
+
+.cs-final__texto .cs-fatos {
+  width: 100%;
+}
+
+/* Formulário dentro do cartão escuro. */
+.cs-form {
+  display: grid;
+  gap: 18px;
+  padding: clamp(22px, 3vw, 36px);
+  border-radius: var(--cs-raio-3);
+  background-color: color-mix(in oklab, var(--cs-escura) 88%, #ffffff);
+  border: 1px solid var(--color-line);
+}
+
+.cs-form__titulo {
+  font-size: var(--text-h3);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.cs-form__campos {
+  display: grid;
+  gap: 14px;
+}
+
+.cs-form__rotulo {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--color-mid);
+}
+
+.cs-form__campo {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--color-line-2);
+  background-color: color-mix(in oklab, var(--cs-escura) 94%, #000000);
+  color: var(--color-hi);
+  font: inherit;
+  transition:
+    border-color var(--cs-rapido) var(--cs-ease),
+    box-shadow var(--cs-rapido) var(--cs-ease);
+}
+
+.cs-form__campo::placeholder {
+  color: var(--color-low);
+  opacity: 1;
+}
+
+.cs-form__campo:hover {
+  border-color: var(--color-mid);
+}
+
+.cs-form__campo:focus-visible {
+  outline: none;
+  border-color: var(--cs-accent-claro);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cs-accent-claro) 35%, transparent);
+}
+
+.cs-form__campo[aria-invalid="true"] {
+  border-color: #ffb4b4;
+}
+
+textarea.cs-form__campo {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.cs-form__erro {
+  margin-top: 6px;
+  color: #ffc9c9;
+  font-size: 0.9375rem;
+}
+
+.cs-form__pe {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-low);
+}
+
+.cs-form__status:empty {
+  display: none;
+}
+
+.cs-form__status a {
+  color: var(--color-hi);
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+/* ============================================================
+   Rodapé
+   ============================================================ */
+
+.cs-rodape {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding-top: clamp(72px, 8vw, 120px);
+  background-color: var(--color-carbon);
+}
+
+.cs-rodape--coberto {
+  padding-top: calc(var(--cs-cobre) + clamp(64px, 7vw, 112px));
+}
+
+.cs-rodape__grade {
+  display: grid;
+  gap: 36px 24px;
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+
+@media (min-width: 48rem) {
+  .cs-rodape__grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .cs-rodape__grade {
+    grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 3fr));
+  }
+}
+
+.cs-rodape__marca {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  justify-items: start;
+  max-width: 26em;
+}
+
+.cs-rodape__marca img {
+  height: 44px;
+  width: auto;
+  max-width: 220px;
+}
+
+.cs-rodape__nome {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--color-hi);
+}
+
+.cs-rodape__coluna h2 {
+  margin-bottom: 12px;
+}
+
+.cs-rodape__coluna ul {
+  display: grid;
+}
+
+.cs-rodape__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--color-mid);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--cs-rapido) var(--cs-ease);
+}
+
+.cs-rodape__link:hover {
+  color: var(--color-hi);
+}
+
+.cs-rodape__link svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.cs-rodape__linha {
+  padding-block: 10px;
+  color: var(--color-mid);
+}
+
+.cs-rodape__legal {
+  display: grid;
+  gap: 14px;
+  padding-block: 28px;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-low);
+}
+
+@media (min-width: 64rem) {
+  .cs-rodape__legal {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 32px;
+  }
+
+  .cs-rodape__legal-dir {
+    text-align: right;
+  }
+}
+
+.cs-rodape__legal a {
+  color: var(--color-mid);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--cs-rapido) var(--cs-ease);
+}
+
+.cs-rodape__legal a:hover {
+  color: var(--color-hi);
+}
+
+/* Assinatura: o nome curto do escritório na largura toda, cortado na base.
+   O tamanho sai do número de letras (--cs-letras) para caber sempre. */
+.cs-assinatura {
+  container-type: inline-size;
+  margin-top: 8px;
+}
+
+.cs-assinatura p {
+  display: block;
+  font-size: min(calc(100cqi / (var(--cs-letras) * 0.62)), 20rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--cs-escura);
+  margin-bottom: -0.05em;
+  user-select: none;
+}
+
+html[data-modelo="consultivo"][data-tema="noturno"] .cs-assinatura p {
+  color: color-mix(in oklab, var(--cs-escura) 40%, var(--color-hi));
+}
+
+/* Largura semiexpandida nos números e nos nomes em tipo grande. */
+.cs-numero dd,
+.cs-etapa__n,
+.cs-pilula__nome,
+.cs-rodape__nome,
+.cs-assinatura p {
+  font-stretch: var(--cs-largo);
+}

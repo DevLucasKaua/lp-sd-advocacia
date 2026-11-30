@@ -1,0 +1,422 @@
+/* ============================================================
+   Modelo "sms" ("Os detalhes"). Nasceu do manifesto numa LP de advocacia
+   criminal (lp-sms-advocacia) e virou modelo da fábrica:
+   - grafite quente e bege por padrão; com a paleta do cliente, o acento
+     (tema.paleta.accent, inline no <html>) é o botão, o itálico dos títulos,
+     os cantos da janela e a faixa cheia do destaque, o apoio vai nos
+     rótulos e a faixa escura (tema.paleta.escura, html[data-marca]) entra
+     forte no fundo grafite;
+   - serifa editorial (Cormorant Garamond) nos títulos, em caixa normal, com
+     uma palavra em itálico na cor da marca; Roboto Light no corpo e,
+     espaçada em caixa alta, nos rótulos;
+   - foto desfocada com uma janela nítida no hero ("repare nos detalhes,
+     desfoque o que não importa"), vidro fosco nos cartões e texto em
+     contorno cruzando a foto;
+   - motion: linhas que sobem por máscara, janela que abre por clip-path,
+     textos que acendem na rolagem, números em contagem, trilho preso e
+     parallax sutil. Easing único cubic-bezier(.16,1,.3,1).
+
+   O seletor leva [data-tema] porque este arquivo entra no bundle antes de
+   globals.css (que importa src/temas/*.css): com a mesma especificidade o
+   tema venceria.
+   ============================================================ */
+
+html[data-modelo="sms"][data-tema] {
+  --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Roboto Variable", Roboto, ui-sans-serif, system-ui, sans-serif;
+
+  --text-h2: clamp(2.6rem, 1.2rem + 4.6vw, 6rem);
+  --text-h2--line-height: 0.98;
+  --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-body: clamp(1.0625rem, 1.03rem + 0.16vw, 1.125rem);
+
+  /* grafite quente: o mesmo tom da página com a faixa escura #4b4a4a
+     (a regra de html[data-marca] abaixo), para o modelo nascer grafite */
+  --color-canvas: color-mix(in oklab, color-mix(in oklab, #4b4a4a 72%, black) 42%, #141312);
+  --color-hi: #f1eee8;
+  --color-accent: #d6ccac;
+  --color-accent-hover: #e8e0c8;
+  --color-on-accent: #1c1b1a;
+
+  --color-carbon: color-mix(in oklab, var(--color-canvas) 70%, #000000);
+  --color-panel: color-mix(in oklab, var(--color-canvas) 93%, #ffffff);
+  --color-panel-hover: color-mix(in oklab, var(--color-canvas) 88%, #ffffff);
+  --color-mid: #c4bfb5;
+  --color-low: #9d988e;
+  --color-line: color-mix(in srgb, var(--color-hi) 12%, transparent);
+  --color-line-2: color-mix(in srgb, var(--color-hi) 26%, transparent);
+  --color-invert: var(--color-canvas);
+
+  --mf-tela: var(--color-canvas);
+  --mf-enfase: color-mix(in oklab, var(--color-accent) 88%, var(--color-hi));
+  --mf-apoio: var(--color-apoio, var(--mf-enfase));
+  --mf-luz: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  --sms-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+  font-weight: 300;
+}
+
+/* A faixa escura da marca entra forte no fundo grafite, sem cair abaixo de
+   4,5:1 no texto baixo. */
+html[data-modelo="sms"][data-tema][data-marca] {
+  --color-canvas: color-mix(in oklab, var(--color-marca-escura-funda) 42%, #141312);
+}
+
+html[data-modelo="sms"][data-tema] {
+  --mf-acento-orig: var(--color-accent);
+  --mf-tinta-orig: var(--color-on-accent);
+}
+
+/* Opção tema.whatsappVerde (versão de conversão): os botões que abrem o
+   WhatsApp, inclusive o flutuante compartilhado, saem no verde do WhatsApp com
+   tinta escura (9:1; 10,7:1 no hover, mais claro). Sem a opção as variáveis
+   não existem e tudo cai na cor da marca. */
+html[data-modelo="sms"][data-whatsapp="verde"] {
+  --wa-fundo: #25d366;
+  --wa-fundo-hover: #46e283;
+  --wa-tinta: #0b1a10;
+}
+/* Faixa do destaque: o bege cheio, com a tinta grafite. */
+html[data-modelo="sms"] [data-faixa] {
+  --color-hi: var(--mf-tinta-orig);
+  --color-mid: var(--mf-tinta-orig);
+  --color-low: var(--color-mid);
+  --color-line: color-mix(in srgb, var(--mf-tinta-orig) 22%, transparent);
+  --color-line-2: color-mix(in srgb, var(--mf-tinta-orig) 40%, transparent);
+  --color-accent: var(--mf-tinta-orig);
+  --color-accent-hover: color-mix(in oklab, var(--mf-tinta-orig) 82%, var(--mf-acento-orig));
+  --color-on-accent: var(--mf-acento-orig);
+  --mf-apoio: var(--mf-tinta-orig);
+  --mf-enfase: var(--mf-tinta-orig);
+  background-color: var(--mf-acento-orig);
+  color: var(--color-mid);
+}
+
+/* Display editorial: serifa leve, caixa normal, entrelinha fechada. */
+html[data-modelo="sms"] .mf-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 0.95;
+}
+html[data-modelo="sms"] .mf-titulo {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--color-hi);
+}
+/* Rótulos: Roboto em caixa alta espaçada. */
+html[data-modelo="sms"] .mf-tecnico {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+html[data-modelo="sms"] .mf-enfase {
+  color: var(--mf-enfase);
+  font-style: italic;
+}
+/* Texto em contorno (referências ICE LEND e stroke text): só o fio. */
+html[data-modelo="sms"] .mf-contorno {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-hi) 55%, transparent);
+}
+html[data-modelo="sms"] .sms-contorno-forte {
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--color-hi);
+}
+
+/* Vidro fosco das referências: superfície translúcida, desfoque do que
+   está atrás, fio claro e brilho interno no topo. */
+html[data-modelo="sms"] .sms-vidro {
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--color-hi) 11%, transparent),
+    color-mix(in srgb, var(--color-hi) 4%, transparent)
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  backdrop-filter: blur(22px) saturate(130%);
+  border: 1px solid color-mix(in srgb, var(--color-hi) 16%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 14%, transparent),
+    0 30px 60px -30px rgb(0 0 0 / 0.6);
+}
+html[data-modelo="sms"] .sms-vidro-escuro {
+  background: color-mix(in srgb, var(--mf-tela) 55%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+  border: 1px solid color-mix(in srgb, var(--color-hi) 14%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 10%, transparent);
+}
+
+/* Grão fino sobre o grafite. */
+html[data-modelo="sms"] .mf-grao::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  z-index: 0;
+}
+
+/* ---- Hero: foto desfocada e janela nítida ---------------------------- */
+html[data-modelo="sms"] .sms-desfoque {
+  filter: blur(12px) brightness(0.6) saturate(0.85);
+  transform: scale(1.08);
+}
+/* Janela no terço de cima da foto, onde ficam os rostos num retrato
+   vertical (a foto se ancora em 50% 18%), em % da caixa da foto. No celular
+   ela termina antes do título, que assenta na base da foto. */
+html[data-modelo="sms"] .sms-caixa-janela {
+  --j-topo: 3%;
+  --j-dir: 8%;
+  --j-base: 66%;
+  --j-esq: 12%;
+}
+@media (min-width: 64rem) {
+  html[data-modelo="sms"] .sms-caixa-janela {
+    --j-topo: 4%;
+    --j-dir: 7%;
+    --j-base: 19%;
+    --j-esq: 11%;
+  }
+}
+/* A janela: a mesma foto, nítida, recortada pelo retângulo dos rostos. */
+html[data-modelo="sms"] .sms-janela {
+  clip-path: inset(var(--j-topo) var(--j-dir) var(--j-base) var(--j-esq));
+}
+html[data-modelo="sms"] .sms-moldura {
+  top: var(--j-topo);
+  right: var(--j-dir);
+  bottom: var(--j-base);
+  left: var(--j-esq);
+}
+/* Abre de um fio horizontal no meio da janela até o retângulo inteiro. */
+html.js[data-modelo="sms"] .sms-janela {
+  animation: sms-abre 1.6s var(--sms-ease) 0.35s backwards;
+}
+html.js[data-modelo="sms"] .sms-moldura {
+  animation: sms-moldura 1.6s var(--sms-ease) 0.35s backwards;
+}
+@keyframes sms-abre {
+  from {
+    clip-path: inset(
+      calc(var(--j-topo) + (100% - var(--j-topo) - var(--j-base)) / 2) var(--j-dir)
+        calc(var(--j-base) + (100% - var(--j-topo) - var(--j-base)) / 2) var(--j-esq)
+    );
+  }
+}
+@keyframes sms-moldura {
+  from {
+    transform: scaleY(0.004);
+    opacity: 0.01;
+  }
+  20% {
+    opacity: 1;
+  }
+}
+/* Cantos de mira da moldura. */
+html[data-modelo="sms"] .sms-canto {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--color-accent);
+  border-style: solid;
+  border-width: 0;
+}
+
+html[data-modelo="sms"] .mf-veu-hero {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--mf-tela) 40%, transparent) 0%,
+    transparent 16%,
+    transparent 40%,
+    color-mix(in srgb, var(--mf-tela) 80%, transparent) 62%,
+    var(--mf-tela) 82%
+  );
+}
+@media (min-width: 64rem) {
+  html[data-modelo="sms"] .mf-veu-hero {
+    background:
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent 56%,
+        color-mix(in srgb, var(--mf-tela) 70%, transparent) 82%,
+        var(--mf-tela) 100%
+      ),
+      linear-gradient(90deg, var(--mf-tela) 0%, transparent 30%);
+  }
+}
+html[data-modelo="sms"] .mf-luz {
+  background: radial-gradient(60% 55% at 62% 30%, var(--mf-luz), transparent 70%);
+}
+
+/* Linhas do hero sobem de trás da própria máscara (CSS no primeiro quadro). */
+html.js[data-modelo="sms"] .mf-linha {
+  animation: mf-sobe 1.2s var(--sms-ease) both;
+  animation-delay: calc(0.1s + var(--i, 0) * 0.12s);
+}
+@keyframes mf-sobe {
+  from {
+    transform: translate3d(0, 110%, 0);
+  }
+}
+html.js[data-modelo="sms"] .mf-surge {
+  animation: mf-surge 1s var(--sms-ease) both;
+  animation-delay: var(--atraso, 0.5s);
+}
+@keyframes mf-surge {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 18px, 0);
+  }
+}
+html.js[data-modelo="sms"] .mf-assenta {
+  animation: mf-assenta 2.6s var(--sms-ease) both;
+}
+@keyframes mf-assenta {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+html[data-modelo="sms"] .mf-descer {
+  animation: mf-descer 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes mf-descer {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+/* Letreiro (áreas e relatos). */
+html[data-modelo="sms"] .mf-letreiro {
+  animation: mf-letreiro var(--duracao, 80s) linear infinite;
+}
+html[data-modelo="sms"] .mf-letreiro-reverso {
+  animation-direction: reverse;
+}
+html[data-modelo="sms"] [data-pausado="true"] .mf-letreiro,
+html[data-modelo="sms"] .mf-pausa-hover:hover .mf-letreiro,
+html[data-modelo="sms"] .mf-pausa-hover:focus-within .mf-letreiro {
+  animation-play-state: paused;
+}
+@keyframes mf-letreiro {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+html[data-modelo="sms"] .mf-fio {
+  position: relative;
+}
+html[data-modelo="sms"] .mf-fio::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto 0;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s var(--sms-ease);
+}
+html[data-modelo="sms"] .mf-fio:hover::before,
+html[data-modelo="sms"] .mf-fio:focus-within::before {
+  transform: scaleX(1);
+}
+
+/* Cartão de vidro que sobe um pouco e acende o fio no hover/foco. */
+html[data-modelo="sms"] .sms-cartao {
+  transition:
+    transform 0.6s var(--sms-ease),
+    border-color 0.6s var(--sms-ease);
+}
+@media (hover: hover) {
+  html[data-modelo="sms"] .sms-cartao:hover {
+    transform: translate3d(0, -6px, 0);
+    border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  }
+}
+html[data-modelo="sms"] .sms-cartao:focus-within {
+  border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+/* Trilho preso das frentes (desktop). */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  html.js[data-modelo="sms"] [data-trilho="ativo"] {
+    height: var(--altura-trilho, 300vh);
+  }
+  html.js[data-modelo="sms"] [data-trilho="ativo"] .mf-palco {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  html.js[data-modelo="sms"] [data-trilho="ativo"] .mf-faixa-trilho {
+    flex-wrap: nowrap;
+    width: max-content;
+  }
+}
+
+html[data-modelo="sms"] .mf-cursor {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  html.js[data-modelo="sms"] .mf-cursor {
+    display: block;
+  }
+}
+
+html:not(.js)[data-modelo="sms"] [data-palavra] {
+  transform: none !important;
+}
+html:not(.js)[data-modelo="sms"] [data-clip] {
+  clip-path: none !important;
+}
+html:not(.js)[data-modelo="sms"] [data-acende] {
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-modelo="sms"] .mf-linha,
+  html[data-modelo="sms"] .mf-surge,
+  html[data-modelo="sms"] .mf-assenta,
+  html[data-modelo="sms"] .mf-descer,
+  html[data-modelo="sms"] .mf-letreiro,
+  html[data-modelo="sms"] .sms-janela,
+  html[data-modelo="sms"] .sms-moldura {
+    animation: none !important;
+  }
+  html[data-modelo="sms"] .sms-cartao {
+    transition: none;
+  }
+  html[data-modelo="sms"] .mf-cursor {
+    display: none !important;
+  }
+}
+
+/* Nome curto no lugar da logo: na serifa. */
+html[data-modelo="sms"] #marca-topo > span,
+html[data-modelo="sms"] #rodape span[title] {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+/* O --text-h2 do modelo (até 6rem) faria o nome do rodapé empurrar as colunas. */
+html[data-modelo="sms"] #rodape span[title] {
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem);
+  line-height: 1.1;
+  /* quebra em linhas em vez das reticências do truncate */
+  white-space: normal;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}

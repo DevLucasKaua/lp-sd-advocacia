@@ -1,0 +1,232 @@
+/* ============================================================
+   Modelo "matutino" (origem: lp-gustavo-matutino-advocacia). A identidade
+   vem de uma logo em grafite e prata escovada com um sans fino em caixa
+   alta:
+   - página nasce no grafite quase preto, texto osso e prata como acento;
+   - faixas de papel ([data-papel]) invertem para osso com tinta grafite;
+   - Tenor Sans nos títulos, Manrope no corpo.
+
+   A paleta do cliente (accent e canvas, postas inline no <html> pelo
+   layout) recolore o modelo: o acento é o botão e tinge a prata escovada
+   dos títulos e o brilho do hero; nas faixas de papel o botão vira o
+   acento afundado no grafite. Com o acento padrão (#e4e1da) sai a prata
+   neutra da origem. O validador já exige acento ≥ 3:1 sobre a tela escura.
+   Contrato de cor da fábrica (F02): com `tema.paleta.escura`
+   (html[data-marca], `paletaMarca` no catálogo) o grafite é tingido pela
+   faixa escura da marca (a versão funda, para o texto baixo continuar
+   ≥ 4,5:1), e nas faixas de papel o botão é a própria faixa escura da
+   marca no lugar do acento afundado num grafite fixo.
+
+   O seletor leva [data-tema] porque este arquivo entra no bundle antes de
+   globals.css (que importa src/temas/*.css): com a mesma especificidade o
+   tema venceria.
+   ============================================================ */
+
+html[data-modelo="matutino"][data-tema] {
+  --font-display: "Tenor Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.35rem, 1rem + 5.4vw, 5.6rem);
+  --text-display--line-height: 1.02;
+  --text-h2: clamp(1.85rem, 1.1rem + 2.9vw, 3.5rem);
+  --text-h2--line-height: 1.08;
+
+  --color-canvas: #121213;
+  --color-hi: #f1efea;
+  --color-accent: #e4e1da;
+  --color-accent-hover: #ffffff;
+  --color-on-accent: #121213;
+
+  /* superfícies e fios saem da tela (a do cliente, se houver) */
+  --color-carbon: color-mix(in oklab, var(--color-canvas) 72%, #000000);
+  --color-panel: color-mix(in oklab, var(--color-canvas) 95%, #ffffff);
+  --color-panel-hover: color-mix(in oklab, var(--color-canvas) 91%, #ffffff);
+  --color-mid: #b9b5ad;
+  --color-low: #8f8b84;
+  --color-line: color-mix(in srgb, var(--color-hi) 10%, transparent);
+  --color-line-2: color-mix(in srgb, var(--color-hi) 22%, transparent);
+  --color-invert: var(--color-canvas);
+
+  /* Derivadas: acompanham a paleta do cliente. */
+  --mt-acento: var(--color-accent);
+  --mt-tela: var(--color-canvas);
+  --mt-prata: linear-gradient(
+    100deg,
+    color-mix(in oklab, var(--color-accent) 45%, #8a8a8a) 0%,
+    color-mix(in oklab, var(--color-accent) 30%, #ffffff) 28%,
+    color-mix(in oklab, var(--color-accent) 60%, #a5a5a2) 52%,
+    #ffffff 72%,
+    color-mix(in oklab, var(--color-accent) 50%, #959592) 100%
+  );
+  --mt-brilho: color-mix(
+    in srgb,
+    color-mix(in oklab, var(--color-accent) 40%, #f1efea) 9%,
+    transparent
+  );
+  color-scheme: dark;
+}
+
+/* Faixa clara: osso com tinta grafite. Redefine as mesmas variáveis, então
+   as classes semânticas (text-hi, bg-panel…) trocam sozinhas. O botão é o
+   acento do cliente afundado no grafite (claro demais não lê no osso). */
+/* Grafite tingido pela faixa escura da marca (sem ela, o grafite neutro). */
+html[data-modelo="matutino"][data-tema][data-marca] {
+  --color-canvas: color-mix(in oklab, var(--color-marca-escura-funda) 65%, #121213);
+}
+
+html[data-modelo="matutino"][data-marca] [data-papel] {
+  --color-accent: var(--color-marca-escura);
+  --color-accent-hover: var(--color-marca-escura-funda);
+}
+
+html[data-modelo="matutino"] [data-papel] {
+  --color-canvas: #eeebe5;
+  --color-carbon: #e5e1d9;
+  --color-panel: #f7f5f1;
+  --color-panel-hover: #ffffff;
+  --color-hi: #161617;
+  --color-mid: #45433f;
+  --color-low: #5f5c56;
+  --color-line: rgb(22 22 23 / 0.12);
+  --color-line-2: rgb(22 22 23 / 0.26);
+  --color-accent: color-mix(in oklab, var(--mt-acento) 22%, #1b1b1d);
+  --color-accent-hover: color-mix(in oklab, var(--mt-acento) 12%, #000000);
+  --color-on-accent: #f1efea;
+  --mt-prata: linear-gradient(
+    100deg,
+    #161617 0%,
+    color-mix(in oklab, var(--mt-acento) 30%, #5f5e5b) 45%,
+    #161617 100%
+  );
+  color-scheme: light;
+  background-color: var(--color-canvas);
+  color: var(--color-mid);
+}
+
+/* Véu da foto do hero: no celular a foto é fundo e o texto assenta embaixo;
+   no desktop só a base da moldura escurece. Sai da tela, não de um preto fixo. */
+html[data-modelo="matutino"] .mt-veu-hero {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--mt-tela) 30%, transparent) 0%,
+    color-mix(in srgb, var(--mt-tela) 40%, transparent) 30%,
+    color-mix(in srgb, var(--mt-tela) 93%, transparent) 58%,
+    var(--mt-tela) 74%
+  );
+}
+@media (min-width: 64rem) {
+  html[data-modelo="matutino"] .mt-veu-hero {
+    inset: auto 0 0 0;
+    height: 33.333%;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--mt-tela) 55%, transparent)
+    );
+  }
+}
+
+/* Texto em prata escovada com um brilho lento que atravessa a palavra. A
+   cor sólida fica de reserva para quem não tem background-clip. */
+html[data-modelo="matutino"] .mt-prata {
+  color: var(--color-hi);
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  html[data-modelo="matutino"] .mt-prata {
+    background-image: var(--mt-prata);
+    background-size: 220% 100%;
+    background-position: 0% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: mt-brilho 9s ease-in-out infinite alternate;
+  }
+}
+@keyframes mt-brilho {
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+/* Faixa contínua das áreas sob o hero. */
+html[data-modelo="matutino"] .mt-faixa {
+  animation: mt-faixa 46s linear infinite;
+}
+@keyframes mt-faixa {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Foto do hero assenta devagar (só transform: a imagem nasce visível). */
+html[data-modelo="matutino"] .mt-assenta {
+  animation: mt-assenta 2.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes mt-assenta {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+/* Indicador de rolagem: um traço que desce dentro do fio. */
+html[data-modelo="matutino"] .mt-descer {
+  animation: mt-descer 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes mt-descer {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+/* Grão fino sobre o grafite, para o preto não ficar chapado. */
+html[data-modelo="matutino"] .mt-grao::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  z-index: 0;
+}
+
+/* Linha de cada frente: o fio de cima enche de prata ao passar o ponteiro. */
+html[data-modelo="matutino"] .mt-fio {
+  position: relative;
+}
+html[data-modelo="matutino"] .mt-fio::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-modelo="matutino"] .mt-fio:hover::before,
+html[data-modelo="matutino"] .mt-fio:focus-within::before {
+  transform: scaleX(1);
+}
+
+/* Sem JavaScript, tudo que anima nasce no lugar. */
+html:not(.js)[data-modelo="matutino"] [data-palavra] {
+  transform: none !important;
+}
+html:not(.js)[data-modelo="matutino"] [data-clip] {
+  clip-path: none !important;
+}
+html:not(.js)[data-modelo="matutino"] [data-acende] {
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-modelo="matutino"] .mt-prata,
+  html[data-modelo="matutino"] .mt-faixa,
+  html[data-modelo="matutino"] .mt-assenta,
+  html[data-modelo="matutino"] .mt-descer {
+    animation: none;
+  }
+}

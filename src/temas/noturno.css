@@ -1,0 +1,21 @@
+/* Tema "noturno": dark-first, prata cromada como acento.
+   Origem: lp-abydalla. Todos os pares de texto passam em AA contra canvas,
+   carbono e painel. O acento nunca vai em texto corrido. */
+html[data-tema="noturno"] {
+  --color-canvas: #070707;
+  --color-carbon: #101010;
+  --color-panel: #171717;
+  --color-panel-hover: #1d1d1d;
+  --color-hi: #e6e6e6;
+  --color-mid: #a0a0a0;
+  --color-low: #858585;
+  --color-line: #2a2a2a;
+  --color-line-2: #3a3a3a;
+  --color-invert: #070707;
+  --color-accent: #f2f2f2;
+  --color-accent-hover: #ffffff;
+  --color-on-accent: #070707;
+  --font-display: "Tenor Sans", "Times New Roman", Georgia, serif;
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  color-scheme: dark;
+}

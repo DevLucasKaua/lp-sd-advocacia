@@ -1,0 +1,553 @@
+/* ============================================================
+   Modelo "territorio": editorial de imagem à moda dos escritórios de
+   arquitetura, para advocacia imobiliária, agrária, condominial,
+   urbanística, ambiental e de regularização fundiária.
+
+   Voz dupla: Instrument Sans (sans neutra, peso 500, tracking
+   negativo) para o conteúdo humano e IBM Plex Mono em caixa alta para
+   o dado técnico (rótulos //01, fichas chave-valor, legendas Fig.).
+
+   Contrato de cor da fábrica: nenhuma cor de marca fixa. Os neutros
+   (greige, grafite, réguas) saem do acento por color-mix, então uma
+   marca verde puxa o papel para o oliva e uma terracota para o barro.
+   O acento é o botão e o fio de foco; o apoio (tema.paleta.apoio, ou o
+   próprio acento) pinta os rótulos //01; a faixa escura da marca
+   (tema.paleta.escura, html[data-marca]) é a seção invertida e o rodapé.
+
+   Especificidade (0,2,1) em html[data-modelo][data-tema] para vencer os
+   temas sem depender da ordem dos imports. O estilo inline do <html>
+   (paleta do cliente) vence tudo e entra nas misturas via var().
+   ============================================================ */
+
+html[data-modelo="territorio"][data-tema] {
+  --font-display: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* display moderado: a foto é a protagonista */
+  --text-display: clamp(2.25rem, 1.35rem + 3.3vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-h2: clamp(1.85rem, 1.2rem + 2.4vw, 3.4rem);
+  --text-h2--line-height: 1.04;
+  --text-h3: clamp(1.3rem, 1.1rem + 0.7vw, 1.75rem);
+  --text-h3--line-height: 1.15;
+  --text-numero: clamp(2.75rem, 1.6rem + 4.6vw, 6rem);
+  --text-numero--line-height: 0.95;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+  --text-lead--line-height: 1.55;
+  --text-body: clamp(1.0625rem, 1.03rem + 0.16vw, 1.125rem);
+  --text-body--line-height: 1.65;
+  --tr-text-mono: 0.8125rem;
+  --tr-text-frase: clamp(2rem, 1.1rem + 3.6vw, 4.75rem);
+
+  --radius-cartao: 0px;
+
+  /* acento padrão (sem paleta do cliente): terra queimada */
+  --color-accent: #7a4527;
+  --color-accent-hover: color-mix(in oklab, var(--color-accent) 82%, black);
+  --color-on-accent: #ffffff;
+  --color-apoio: var(--color-accent);
+
+  /* motion: lento e pesado, como concreto */
+  --tr-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --tr-ease-saida: cubic-bezier(0.16, 1, 0.3, 1);
+  --tr-dur: 1.1s;
+}
+
+/* ---------- editorial: greige quente (padrão) ---------- */
+html[data-modelo="territorio"][data-tema="editorial"] {
+  --color-canvas: color-mix(in oklab, var(--color-accent) 5%, #eeeae2);
+  --color-carbon: color-mix(in oklab, var(--color-accent) 9%, #e3ded3);
+  --color-panel: color-mix(in oklab, var(--color-accent) 3%, #f6f3ee);
+  --color-panel-hover: color-mix(in oklab, var(--color-accent) 6%, #f1ede6);
+  --color-hi: color-mix(in oklab, var(--color-accent) 10%, #181816);
+  --color-mid: color-mix(in oklab, var(--color-accent) 10%, #43413c);
+  --color-low: color-mix(in oklab, var(--color-accent) 10%, #57544e);
+  --color-line: color-mix(in oklab, var(--color-hi) 16%, transparent);
+  --color-line-2: color-mix(in oklab, var(--color-hi) 30%, transparent);
+  --color-invert: var(--color-canvas);
+  --tr-escura: color-mix(in oklab, var(--color-accent) 16%, #1b1b19);
+  color-scheme: light;
+}
+
+/* ---------- marfim: concreto claro, mais frio ---------- */
+html[data-modelo="territorio"][data-tema="marfim"] {
+  --color-canvas: color-mix(in oklab, var(--color-accent) 3%, #f1f1ee);
+  --color-carbon: color-mix(in oklab, var(--color-accent) 6%, #e5e5e1);
+  --color-panel: #fafaf8;
+  --color-panel-hover: color-mix(in oklab, var(--color-accent) 4%, #f4f4f1);
+  --color-hi: color-mix(in oklab, var(--color-accent) 6%, #151617);
+  --color-mid: color-mix(in oklab, var(--color-accent) 6%, #42444a);
+  --color-low: color-mix(in oklab, var(--color-accent) 6%, #56585e);
+  --color-line: color-mix(in oklab, var(--color-hi) 15%, transparent);
+  --color-line-2: color-mix(in oklab, var(--color-hi) 28%, transparent);
+  --color-invert: var(--color-canvas);
+  --tr-escura: color-mix(in oklab, var(--color-accent) 12%, #191a1c);
+  color-scheme: light;
+}
+
+/* ---------- noturno: grafite; a seção invertida vira papel ---------- */
+html[data-modelo="territorio"][data-tema="noturno"] {
+  --color-canvas: color-mix(in oklab, var(--color-accent) 7%, #141413);
+  --color-carbon: color-mix(in oklab, var(--color-accent) 9%, #1c1c1a);
+  --color-panel: color-mix(in oklab, var(--color-accent) 8%, #1f1f1d);
+  --color-panel-hover: color-mix(in oklab, var(--color-accent) 10%, #262624);
+  --color-hi: #eeece6;
+  --color-mid: #c4c2bb;
+  --color-low: #a9a7a0;
+  --color-line: rgb(238 236 230 / 0.16);
+  --color-line-2: rgb(238 236 230 / 0.3);
+  --color-invert: var(--color-canvas);
+  /* no escuro o acento da marca pode ser escuro demais para rótulo: clareia */
+  --color-apoio: color-mix(in oklab, var(--color-accent) 45%, #ffffff);
+  --tr-escura: color-mix(in oklab, var(--color-accent) 6%, #e9e6df);
+  color-scheme: dark;
+}
+
+/* faixa escura da marca no lugar do grafite derivado (só nos temas claros) */
+html[data-modelo="territorio"][data-tema][data-marca]:not([data-tema="noturno"]) {
+  --tr-escura: var(--color-marca-escura);
+}
+
+/* ---------- superfície invertida (destaque, rodapé, menu) ----------
+   Redefine os semânticos: tudo dentro usa as mesmas classes. */
+html[data-modelo="territorio"] [data-inverso] {
+  --color-canvas: var(--tr-escura);
+  --color-carbon: color-mix(in oklab, var(--tr-escura) 90%, #ffffff);
+  --color-panel: color-mix(in oklab, var(--tr-escura) 92%, #ffffff);
+  --color-panel-hover: color-mix(in oklab, var(--tr-escura) 86%, #ffffff);
+  --color-hi: #f2f0ea;
+  --color-mid: #c9cbd0;
+  --color-low: #bcbec4;
+  --color-line: rgb(242 240 234 / 0.18);
+  --color-line-2: rgb(242 240 234 / 0.34);
+  --tr-apoio-inverso: color-mix(in oklab, var(--color-apoio) 40%, #ffffff);
+  background-color: var(--tr-escura);
+  color: var(--color-mid);
+}
+
+html[data-modelo="territorio"][data-tema="noturno"] [data-inverso] {
+  --color-hi: color-mix(in oklab, var(--color-accent) 10%, #181816);
+  --color-mid: color-mix(in oklab, var(--color-accent) 10%, #43413c);
+  --color-low: color-mix(in oklab, var(--color-accent) 10%, #57544e);
+  --color-line: color-mix(in oklab, #181816 16%, transparent);
+  --color-line-2: color-mix(in oklab, #181816 30%, transparent);
+  --tr-apoio-inverso: color-mix(in oklab, var(--color-accent) 70%, #000000);
+}
+
+html[data-modelo="territorio"] [data-inverso] :focus-visible {
+  outline-color: var(--color-hi);
+}
+
+/* ---------- tipografia ---------- */
+html[data-modelo="territorio"] h1,
+html[data-modelo="territorio"] h2,
+html[data-modelo="territorio"] h3,
+html[data-modelo="territorio"] h4 {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+html[data-modelo="territorio"] .tr-mono {
+  font-family: var(--font-mono);
+  font-size: var(--tr-text-mono);
+  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html[data-modelo="territorio"] .tr-rotulo {
+  color: var(--color-apoio);
+}
+
+html[data-modelo="territorio"] [data-inverso] .tr-rotulo {
+  color: var(--tr-apoio-inverso);
+}
+
+html[data-modelo="territorio"] .tr-num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ---------- ficha chave-valor ---------- */
+html[data-modelo="territorio"] .tr-ficha > div {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 34%) 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  border-top: 1px solid var(--color-line);
+  padding-block: 0.7rem;
+}
+
+html[data-modelo="territorio"] .tr-ficha > div:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* ---------- prancha: quadriculado de levantamento ---------- */
+html[data-modelo="territorio"] .tr-prancha {
+  background-color: var(--color-carbon);
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 2.5rem 2.5rem;
+  background-position: -1px -1px;
+}
+
+/* ---------- foto que abre por clip-path ----------
+   A figure ganha data-visto (ui/useAbertura) ao entrar na tela e a moldura
+   abre por transição. Sem JavaScript ou com movimento reduzido, a foto
+   nasce aberta. Só clip-path e transform: nada de layout. */
+html[data-modelo="territorio"] [data-clip] {
+  transition: clip-path var(--tr-dur) var(--tr-ease);
+}
+
+html[data-modelo="territorio"] [data-clip="sobe"] {
+  clip-path: inset(100% 0 0 0);
+}
+
+html[data-modelo="territorio"] [data-clip="lado"] {
+  clip-path: inset(0 100% 0 0);
+}
+
+html[data-modelo="territorio"] [data-visto] > [data-clip] {
+  clip-path: inset(0 0 0 0);
+}
+
+html[data-modelo="territorio"] .tr-assenta {
+  transform: scale(1.12);
+  transition: transform 1.6s var(--tr-ease-saida);
+}
+
+html[data-modelo="territorio"] [data-visto] .tr-assenta {
+  transform: none;
+}
+
+html:not(.js) [data-clip] {
+  clip-path: none !important;
+}
+
+html:not(.js) .tr-assenta {
+  transform: none !important;
+}
+
+/* parallax por dentro da moldura, ligado à rolagem da figure (CSS puro;
+   onde não há suporte, a foto fica parada e centrada) */
+@keyframes tr-parallax {
+  from {
+    transform: translateY(-6%);
+  }
+  to {
+    transform: translateY(6%);
+  }
+}
+
+@keyframes tr-parallax-hero {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(14%);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  html[data-modelo="territorio"] .tr-foto {
+    view-timeline-name: --tr-foto;
+  }
+
+  html[data-modelo="territorio"] .tr-parallax {
+    animation: tr-parallax linear both;
+    animation-timeline: --tr-foto;
+  }
+
+  html[data-modelo="territorio"] .tr-parallax-hero {
+    animation: tr-parallax-hero linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100svh;
+  }
+
+  /* régua do método: desenha enquanto a linha do tempo atravessa a tela */
+  html[data-modelo="territorio"] .tr-desenha-x,
+  html[data-modelo="territorio"] .tr-desenha-y {
+    animation: tr-regua linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 50%;
+  }
+
+  html[data-modelo="territorio"] .tr-desenha-y {
+    animation-name: tr-regua-y;
+  }
+}
+
+@keyframes tr-regua-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-modelo="territorio"] [data-clip] {
+    clip-path: none;
+    transition: none;
+  }
+
+  html[data-modelo="territorio"] .tr-assenta {
+    transform: none;
+    transition: none;
+  }
+
+  html[data-modelo="territorio"] .tr-parallax,
+  html[data-modelo="territorio"] .tr-parallax-hero,
+  html[data-modelo="territorio"] .tr-desenha-x,
+  html[data-modelo="territorio"] .tr-desenha-y {
+    animation: none;
+  }
+}
+
+/* entrada do hero, em CSS puro (não espera hidratação; o LCP já pinta
+   no primeiro quadro porque só o pé da foto nasce coberto) */
+@keyframes tr-abrir-hero {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes tr-assentar {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes tr-subir {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tr-regua {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Entrada curta (tudo pronto em ~1,1 s): o Speed Index do Lighthouse
+   conta cada quadro que muda na primeira tela, e a versão de 2 s levava
+   o SI a 4,8 s no preview público.
+   A "cortina" cobre o pé da foto e recolhe para baixo: transform em vez
+   de clip-path, porque a animação de clip-path do hero rodava na thread
+   principal e custava ~400 ms de estilo/pintura no Lighthouse móvel */
+html[data-modelo="territorio"] .tr-hero-cortina {
+  transform-origin: bottom;
+  animation: tr-abrir-hero 1s var(--tr-ease) both;
+}
+
+html[data-modelo="territorio"] .tr-hero-foto img {
+  animation: tr-assentar 1.1s var(--tr-ease-saida) both;
+}
+
+html[data-modelo="territorio"] .tr-entra {
+  animation: tr-subir 0.6s var(--tr-ease-saida) both;
+  animation-delay: calc(0.05s + 0.05s * var(--i, 0));
+}
+
+html[data-modelo="territorio"] .tr-regua-entra {
+  transform-origin: left;
+  animation: tr-regua 0.8s var(--tr-ease) both;
+  animation-delay: 0.2s;
+}
+
+/* imagem dentro das fichas: zoom lento no hover */
+html[data-modelo="territorio"] .tr-zoom img {
+  transition: scale 1.2s var(--tr-ease-saida);
+}
+
+@media (hover: hover) {
+  html[data-modelo="territorio"] .group:hover .tr-zoom img {
+    scale: 1.04;
+  }
+}
+
+/* seta dos links de ficha */
+html[data-modelo="territorio"] .tr-seta {
+  transition: translate 0.4s var(--tr-ease-saida);
+}
+
+html[data-modelo="territorio"] a:hover .tr-seta,
+html[data-modelo="territorio"] a:focus-visible .tr-seta {
+  translate: 0.25rem 0;
+}
+
+/* menu compacto */
+html[data-modelo="territorio"] .tr-menu {
+  animation: tr-abrir-menu 0.6s var(--tr-ease) both;
+}
+
+@keyframes tr-abrir-menu {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+html[data-modelo="territorio"] .tr-menu-item {
+  animation: tr-subir 0.5s var(--tr-ease-saida) both;
+  animation-delay: calc(0.18s + 0.05s * var(--i, 0));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-modelo="territorio"] .tr-hero-cortina,
+  html[data-modelo="territorio"] .tr-hero-foto img,
+  html[data-modelo="territorio"] .tr-entra,
+  html[data-modelo="territorio"] .tr-regua-entra,
+  html[data-modelo="territorio"] .tr-menu,
+  html[data-modelo="territorio"] .tr-menu-item {
+    animation: none;
+  }
+}
+
+/* botão do menu por cima da cortina: o tom do texto da superfície invertida */
+html[data-modelo="territorio"] .tr-sobre-inverso {
+  color: #f2f0ea;
+}
+
+html[data-modelo="territorio"][data-tema="noturno"] .tr-sobre-inverso {
+  color: #181816;
+}
+
+/* lote marcado da planta de situação */
+html[data-modelo="territorio"] .tr-lote {
+  stroke: var(--color-apoio);
+  fill: color-mix(in oklab, var(--color-apoio) 22%, transparent);
+}
+
+/* marco quadrado na cor de apoio (rótulo de prancha, item ativo do menu) */
+html[data-modelo="territorio"] .tr-marco {
+  background-color: var(--color-apoio);
+}
+
+html[data-modelo="territorio"] [data-inverso] .tr-marco {
+  background-color: var(--tr-apoio-inverso);
+}
+
+/* Página longa e fotográfica: as seções fora da tela não pagam estilo nem
+   layout no carregamento (o maior custo de thread principal no Lighthouse
+   móvel). O tamanho intrínseco lembrado ("auto") evita salto ao rolar. */
+html[data-modelo="territorio"] main > section:not(:first-child) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}
+
+/* ---------- entrada ao rolar (ui/Revela), sem framer-motion ---------- */
+html[data-modelo="territorio"] .tr-revela,
+html[data-modelo="territorio"] .tr-grupo > .tr-item {
+  opacity: 0;
+  transform: translateY(1.75rem);
+  transition:
+    opacity 0.8s var(--tr-ease-saida),
+    transform 0.8s var(--tr-ease-saida);
+  transition-delay: var(--tr-atraso, 0s);
+}
+
+html[data-modelo="territorio"] .tr-revela[data-visto],
+html[data-modelo="territorio"] .tr-grupo[data-visto] > .tr-item {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-modelo="territorio"] .tr-grupo > .tr-item:nth-child(2) {
+  --tr-atraso: 0.08s;
+}
+html[data-modelo="territorio"] .tr-grupo > .tr-item:nth-child(3) {
+  --tr-atraso: 0.16s;
+}
+html[data-modelo="territorio"] .tr-grupo > .tr-item:nth-child(4) {
+  --tr-atraso: 0.24s;
+}
+html[data-modelo="territorio"] .tr-grupo > .tr-item:nth-child(5) {
+  --tr-atraso: 0.32s;
+}
+html[data-modelo="territorio"] .tr-grupo > .tr-item:nth-child(n + 6) {
+  --tr-atraso: 0.4s;
+}
+
+html:not(.js) .tr-revela,
+html:not(.js) .tr-grupo > .tr-item {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-modelo="territorio"] .tr-revela,
+  html[data-modelo="territorio"] .tr-grupo > .tr-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* perguntas: abertura animada onde o navegador interpola height: auto */
+html[data-modelo="territorio"] .tr-pergunta::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.5s var(--tr-ease-saida),
+    content-visibility 0.5s allow-discrete;
+}
+
+html[data-modelo="territorio"] .tr-pergunta[open]::details-content {
+  block-size: auto;
+}
+
+@supports not (interpolate-size: allow-keywords) {
+  html[data-modelo="territorio"] .tr-pergunta::details-content {
+    block-size: auto;
+    transition: none;
+  }
+}
+
+html[data-modelo="territorio"] {
+  interpolate-size: allow-keywords;
+}
+
+html:not(.js) .tr-hero-cortina {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-modelo="territorio"] .tr-hero-cortina {
+    display: none;
+  }
+}
+
+/* seta de cota e escala gráfica por máscara (ui/Seta, ui/Escala) */
+html[data-modelo="territorio"] .tr-seta-icone {
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25'%3E%3Cpath d='M1 8h13M9.5 3.5 14 8l-4.5 4.5' stroke-linecap='square'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+html[data-modelo="territorio"] .tr-escala {
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14'%3E%3Cg fill='black'%3E%3Crect x='0' y='9' width='24' height='3'/%3E%3Crect x='48' y='9' width='24' height='3'/%3E%3Crect x='0' y='4' width='1' height='5'/%3E%3Crect x='47.5' y='4' width='1' height='5'/%3E%3Crect x='118.5' y='4' width='1' height='5'/%3E%3C/g%3E%3Cg fill='none' stroke='black'%3E%3Crect x='24.5' y='9.5' width='23' height='2'/%3E%3Crect x='72.5' y='9.5' width='46' height='2'/%3E%3C/g%3E%3C/svg%3E")
+    left center / contain no-repeat;
+}

@@ -1,0 +1,21 @@
+/* Tema "editorial": marfim quente, serifa de display, acento verde-escuro.
+   Origem: família lp-carloselamego / lp-lodettifabris. É o padrão de
+   globals.css; este bloco existe para o data-tema explícito valer igual. */
+html[data-tema="editorial"] {
+  --color-canvas: #f4f0e8;
+  --color-carbon: #ece7dc;
+  --color-panel: #fbf9f4;
+  --color-panel-hover: #f6f2ea;
+  --color-hi: #1b1a17;
+  --color-mid: #4a4741;
+  --color-low: #6b675f;
+  --color-line: #ddd6c8;
+  --color-line-2: #c9c0ae;
+  --color-invert: #f4f0e8;
+  --color-accent: #1f4d3a;
+  --color-accent-hover: #163a2c;
+  --color-on-accent: #f4f0e8;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  color-scheme: light;
+}

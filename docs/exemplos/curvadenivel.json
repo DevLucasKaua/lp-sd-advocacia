@@ -1,0 +1,453 @@
+{
+  "versao": 1,
+  "site": {
+    "url": "https://lp-template-curvadenivel.vercel.app",
+    "slug": "lp-template-curvadenivel"
+  },
+  "escritorio": {
+    "nome": "Lacerda Prado Advocacia Agrária e Ambiental",
+    "nomeCurto": "Lacerda Prado",
+    "advogado": {
+      "nome": "Rafael Lacerda Prado",
+      "tratamento": "Advogado",
+      "oab": { "numero": "41.287", "uf": "GO" },
+      "tempoExperiencia": "16 anos no campo"
+    },
+    "areas": [
+      "Direito Agrário",
+      "Regularização fundiária",
+      "Direito Ambiental",
+      "Direito Imobiliário",
+      "Sucessão de imóveis rurais"
+    ]
+  },
+  "contato": {
+    "whatsappE164": "+5564999870000",
+    "telefoneExibicao": "(64) 99987-0000",
+    "email": "contato@lacerdaprado.adv.br",
+    "instagramUsuario": "@lacerdaprado.adv",
+    "endereco": {
+      "logradouro": "Rua Augusta, 1250, sala 804",
+      "bairro": "Setor Central",
+      "cidade": "Rio Verde",
+      "uf": "GO",
+      "cep": "75901-030"
+    },
+    "atendimentoOnline": true
+  },
+  "seo": {
+    "titulo": "Advocacia agrária e ambiental em Rio Verde",
+    "descricao": "Contratos agrários, regularização fundiária, usucapião, georreferenciamento e CAR para produtores rurais e famílias com imóvel no campo ou na cidade.",
+    "palavrasChave": [
+      "advogado agrário",
+      "regularização fundiária",
+      "usucapião rural",
+      "georreferenciamento",
+      "CAR",
+      "arrendamento rural",
+      "Rio Verde"
+    ]
+  },
+  "modelo": "curvadenivel",
+  "tema": { "id": "editorial" },
+  "whatsapp": {
+    "padrao": "Olá! Vim pelo site do escritório e gostaria de falar sobre um imóvel.",
+    "porOrigem": {
+      "header": "Olá! Vim pelo site e gostaria de falar sobre um imóvel.",
+      "hero": "Olá! Quero conversar sobre a situação de um imóvel rural ou urbano.",
+      "agrario": "Olá! Preciso de ajuda com um contrato de arrendamento ou parceria.",
+      "regularizacao": "Olá! Quero regularizar a documentação de um imóvel.",
+      "ambiental": "Olá! Preciso de apoio com CAR, licença ou autuação ambiental.",
+      "condominio": "Olá! Quero falar sobre condomínio ou loteamento.",
+      "compra": "Olá! Vou comprar ou vender um imóvel e quero uma análise antes.",
+      "sucessao": "Olá! Preciso de ajuda com inventário ou partilha de imóveis.",
+      "sobre": "Olá! Li sobre o escritório e quero conversar sobre um imóvel.",
+      "diferenciais": "Olá! Quero entender como o escritório acompanha o caso.",
+      "paraQuem": "Olá! Me identifiquei com uma das situações do site.",
+      "metodo": "Olá! Quero começar pela análise da documentação.",
+      "destaque": "Olá! Quero saber o que falta para o meu imóvel ficar em dia.",
+      "faq": "Olá! Fiquei com uma dúvida depois de ler as perguntas frequentes.",
+      "contato": "Olá! Gostaria de falar agora com o escritório.",
+      "rodape": "Olá! Vim pelo site do escritório e gostaria de falar sobre um imóvel.",
+      "flutuante": "Olá! Estou no site e quero tirar uma dúvida sobre um imóvel."
+    }
+  },
+  "imagens": {
+    "hero": {
+      "base": "/img/hero",
+      "larguras": [800, 1280, 1920],
+      "maior": 1920,
+      "altura": 1080,
+      "alt": "Campo de fazenda ao pôr do sol, com nuvens alaranjadas"
+    },
+    "retrato": {
+      "base": "/img/retrato",
+      "larguras": [800, 1200],
+      "maior": 1200,
+      "altura": 1500,
+      "alt": "Rafael Lacerda Prado em seu escritório"
+    },
+    "apoio": [
+      {
+        "base": "/img/apoio-1",
+        "larguras": [800, 1280, 1920],
+        "maior": 1920,
+        "altura": 1080,
+        "alt": "Lavoura vista do alto, cortada por um carreador de terra"
+      },
+      {
+        "base": "/img/apoio-2",
+        "larguras": [800, 1280, 1920],
+        "maior": 1920,
+        "altura": 1080,
+        "alt": "Rio de pedras entre a mata nativa, visto do alto"
+      },
+      {
+        "base": "/img/apoio-3",
+        "larguras": [800, 1280, 1920],
+        "maior": 1920,
+        "altura": 1080,
+        "alt": "Campo verde ao entardecer, visto de drone"
+      }
+    ]
+  },
+  "navegacao": [
+    { "rotulo": "Atuação", "secao": "atuacao" },
+    { "rotulo": "Escritório", "secao": "escritorio" },
+    { "rotulo": "Como trabalhamos", "secao": "metodo" },
+    { "rotulo": "Dúvidas", "secao": "duvidas" },
+    { "rotulo": "Contato", "secao": "contato" }
+  ],
+  "secoes": [
+    {
+      "id": "inicio",
+      "tipo": "hero",
+      "dados": {
+        "eyebrow": "Agrário, fundiário e ambiental",
+        "tituloLinhaUm": "Sua terra em ordem,",
+        "tituloLinhaDois": "da matrícula ao campo",
+        "enfase": "da matrícula ao campo",
+        "subtitulo": "Contratos agrários, regularização, georreferenciamento e questões ambientais para quem produz, herdou ou comprou um imóvel e precisa da documentação em dia.",
+        "cta": { "rotulo": "Falar com o advogado", "origem": "hero" },
+        "ctaSecundario": { "rotulo": "Ver como trabalhamos", "secao": "metodo" }
+      }
+    },
+    {
+      "id": "atuacao",
+      "tipo": "frentes",
+      "dados": {
+        "eyebrow": "Atuação",
+        "titulo": "Seis frentes, um mesmo terreno",
+        "enfase": "um mesmo terreno",
+        "introducao": "Quase todo caso de terra passa por mais de uma frente: o contrato depende da matrícula, a matrícula depende do georreferenciamento, a venda depende do CAR.",
+        "itens": [
+          {
+            "rotulo": "Contratos agrários",
+            "etiqueta": "Arrendamento e parceria",
+            "descricao": "Elaboração e revisão de arrendamento, parceria e comodato rural, com prazo, preço e benfeitorias claros para os dois lados.",
+            "cta": { "rotulo": "Revisar um contrato", "origem": "agrario" }
+          },
+          {
+            "rotulo": "Regularização fundiária",
+            "etiqueta": "Usucapião e georreferência",
+            "descricao": "Usucapião, retificação de área, certificação no SIGEF e REURB para o imóvel que existe no chão e não existe no papel.",
+            "cta": { "rotulo": "Regularizar um imóvel", "origem": "regularizacao" }
+          },
+          {
+            "rotulo": "Direito ambiental",
+            "etiqueta": "CAR e licenciamento",
+            "descricao": "Cadastro Ambiental Rural, reserva legal, APP, licenças e defesa em autos de infração, antes que travem crédito ou venda.",
+            "cta": { "rotulo": "Falar sobre o ambiental", "origem": "ambiental" }
+          },
+          {
+            "rotulo": "Condomínios e loteamentos",
+            "etiqueta": "Urbano e rural",
+            "descricao": "Convenção, regimento, aprovação de loteamento e conflitos entre condôminos, com o síndico e a administradora.",
+            "cta": { "rotulo": "Falar sobre o condomínio", "origem": "condominio" }
+          },
+          {
+            "rotulo": "Compra e venda de imóveis",
+            "etiqueta": "Análise antes de assinar",
+            "descricao": "Leitura da matrícula, das certidões e das pendências ambientais antes do sinal, e a escritura feita do jeito certo.",
+            "cta": { "rotulo": "Analisar uma compra", "origem": "compra" }
+          },
+          {
+            "rotulo": "Inventário e partilha",
+            "etiqueta": "Sucessão de imóveis",
+            "descricao": "Inventário judicial ou em cartório, partilha da fazenda entre herdeiros e planejamento para a próxima geração.",
+            "cta": { "rotulo": "Falar sobre a sucessão", "origem": "sucessao" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeros",
+      "tipo": "numeros",
+      "dados": {
+        "titulo": "O escritório no mapa",
+        "itens": [
+          { "rotulo": "Anos de atuação", "valor": "16", "animar": false },
+          { "rotulo": "Matrículas regularizadas", "valor": "420", "sufixo": "+", "animar": false },
+          {
+            "rotulo": "Hectares georreferenciados",
+            "valor": "38000",
+            "sufixo": "ha",
+            "animar": false
+          },
+          { "rotulo": "Municípios atendidos", "valor": "27", "animar": false }
+        ]
+      }
+    },
+    {
+      "id": "escritorio",
+      "tipo": "sobre",
+      "dados": {
+        "eyebrow": "O escritório",
+        "titulo": "Quem conhece o cartório e a porteira",
+        "enfase": "a porteira",
+        "paragrafos": [
+          "Rafael Lacerda Prado cresceu numa fazenda no sudoeste goiano e fundou o escritório em 2010, depois de anos atendendo produtores numa cooperativa. A equipe reúne advogados e um engenheiro agrimensor parceiro.",
+          "O trabalho começa pela matrícula e termina no campo: conferir se o que está registrado bate com o que existe, e resolver a diferença antes que ela vire problema na venda, no crédito ou na herança."
+        ],
+        "fatos": [
+          { "rotulo": "Fundação", "valor": "2010" },
+          { "rotulo": "Sede", "valor": "Rio Verde, GO" },
+          { "rotulo": "Atendimento", "valor": "Goiás, Mato Grosso e online" }
+        ],
+        "cta": { "rotulo": "Falar com o escritório", "origem": "sobre" }
+      }
+    },
+    {
+      "id": "conducao",
+      "tipo": "diferenciais",
+      "dados": {
+        "eyebrow": "Na prática",
+        "titulo": "O que muda no seu caso",
+        "introducao": "Atendimento pensado para quem está no campo e não tem tempo de ir ao escritório toda semana.",
+        "itens": [
+          {
+            "rotulo": "Documentação lida por inteiro",
+            "descricao": "Matrícula, CCIR, ITR, CAR e certidões conferidos juntos, para nenhuma pendência aparecer só na hora de vender.",
+            "cta": { "rotulo": "Enviar a documentação", "origem": "diferenciais" }
+          },
+          {
+            "rotulo": "Trabalho com o agrimensor",
+            "descricao": "O levantamento de campo e a peça jurídica andam juntos, então o memorial descritivo já sai pronto para o cartório.",
+            "cta": { "rotulo": "Falar sobre o levantamento", "origem": "diferenciais" }
+          },
+          {
+            "rotulo": "Atualização pelo WhatsApp",
+            "descricao": "Cada andamento no cartório, no órgão ambiental ou no processo chega a você em linguagem simples.",
+            "cta": { "rotulo": "Conhecer o acompanhamento", "origem": "diferenciais" }
+          },
+          {
+            "rotulo": "Visita ao imóvel",
+            "descricao": "Quando o caso pede, o advogado vai até a propriedade para entender a divisa, a posse e a história da terra.",
+            "cta": { "rotulo": "Agendar uma visita", "origem": "diferenciais" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "para-quem",
+      "tipo": "paraQuem",
+      "dados": {
+        "eyebrow": "Para quem",
+        "titulo": "Para quem está numa destas situações",
+        "introducao": "A maioria dos casos chega por um destes caminhos.",
+        "situacoes": [
+          {
+            "titulo": "Herdou uma terra sem inventário",
+            "apoio": "O imóvel está no nome de quem já faleceu e a família quer dividir, vender ou financiar."
+          },
+          {
+            "titulo": "A área do papel não bate com a do chão",
+            "apoio": "Divisa diferente da matrícula, vizinho contestando ou certificação no SIGEF travada."
+          },
+          {
+            "titulo": "Vai arrendar ou plantar em parceria",
+            "apoio": "Contrato que proteja quem cede a terra e quem produz, safra após safra."
+          },
+          {
+            "titulo": "Recebeu notificação ambiental",
+            "apoio": "Auto de infração, embargo ou pendência no CAR que bloqueia crédito rural."
+          },
+          {
+            "titulo": "Comprou e não recebeu a escritura",
+            "apoio": "Contrato de gaveta, lote sem registro ou loteamento irregular."
+          }
+        ],
+        "fechamento": "Se o seu caso é outro, conte em poucas linhas. A primeira conversa serve para entender a situação do imóvel.",
+        "cta": { "rotulo": "Contar o meu caso", "origem": "paraQuem" }
+      }
+    },
+    {
+      "id": "metodo",
+      "tipo": "metodo",
+      "dados": {
+        "eyebrow": "Como trabalhamos",
+        "titulo": "Do documento ao marco no chão",
+        "enfase": "ao marco no chão",
+        "introducao": "Quatro etapas, cada uma com o que você recebe ao final. Você sabe onde o caso está e o que vem depois.",
+        "etapas": [
+          {
+            "titulo": "Conversa inicial",
+            "descricao": "Você conta a história do imóvel e envia o que tiver. Saímos com a lista do que falta."
+          },
+          {
+            "titulo": "Leitura dos documentos",
+            "descricao": "Matrícula, certidões, CAR e contratos conferidos. Você recebe um parecer com o caminho e o prazo."
+          },
+          {
+            "titulo": "Levantamento e peças",
+            "descricao": "Agrimensor em campo quando preciso, memorial, contrato ou ação prontos para protocolo."
+          },
+          {
+            "titulo": "Registro e entrega",
+            "descricao": "Acompanhamento no cartório e nos órgãos até a matrícula atualizada chegar às suas mãos."
+          }
+        ],
+        "documentos": {
+          "titulo": "O que separar para a primeira conversa",
+          "itens": [
+            "Matrícula atualizada",
+            "CCIR e último ITR",
+            "Recibo do CAR",
+            "Contratos e recibos",
+            "Mapas ou croquis",
+            "Documentos dos donos"
+          ]
+        },
+        "cta": { "rotulo": "Começar pela conversa", "origem": "metodo" }
+      }
+    },
+    {
+      "id": "credenciais",
+      "tipo": "credenciais",
+      "dados": {
+        "titulo": "Formação e credenciais",
+        "itens": [
+          {
+            "rotulo": "Especialista em Direito Agrário e do Agronegócio",
+            "detalhe": "Universidade Federal de Goiás"
+          },
+          {
+            "rotulo": "Especialista em Direito Ambiental",
+            "detalhe": "Pontifícia Universidade Católica de Goiás"
+          },
+          {
+            "rotulo": "Membro da Comissão de Direito Agrário",
+            "detalhe": "OAB/GO, desde 2017"
+          },
+          {
+            "rotulo": "Curso de registro de imóveis rurais",
+            "detalhe": "Formação em regularização e georreferenciamento"
+          }
+        ]
+      }
+    },
+    {
+      "id": "relatos",
+      "tipo": "depoimentos",
+      "dados": {
+        "titulo": "O que dizem os clientes",
+        "itens": [
+          {
+            "texto": "A fazenda estava no nome do meu avô havia trinta anos. Em um ano e meio a matrícula saiu no nome dos netos, com a área certa.",
+            "autor": "Produtor de soja",
+            "contexto": "Inventário e retificação de área"
+          },
+          {
+            "texto": "Ele leu o contrato de arrendamento linha por linha e explicou cada cláusula. Renovamos com o mesmo arrendatário, agora sem dúvida nenhuma.",
+            "autor": "Proprietária rural",
+            "contexto": "Contrato de arrendamento"
+          },
+          {
+            "texto": "O CAR tinha uma sobreposição que travava o crédito. Resolveram com o agrimensor e o banco liberou na safra seguinte.",
+            "autor": "Pecuarista",
+            "contexto": "Regularização ambiental"
+          }
+        ]
+      }
+    },
+    {
+      "id": "destaque",
+      "tipo": "destaque",
+      "dados": {
+        "frase": "Terra boa é terra com o papel em dia.",
+        "enfase": "o papel em dia",
+        "apoio": "Venda, crédito rural e herança dependem da matrícula e do CAR. Resolver antes custa menos tempo do que resolver na pressa.",
+        "chamada": { "kicker": "Primeira conversa", "valor": "Online ou na sede" },
+        "cta": { "rotulo": "Ver o que falta no meu imóvel", "origem": "destaque" }
+      }
+    },
+    {
+      "id": "duvidas",
+      "tipo": "faq",
+      "dados": {
+        "eyebrow": "Dúvidas",
+        "titulo": "Perguntas frequentes",
+        "cta": { "rotulo": "Enviar outra dúvida", "origem": "faq" },
+        "perguntas": [
+          {
+            "pergunta": "O escritório atende imóveis fora de Goiás?",
+            "resposta": "Sim. O escritório atende em Goiás e Mato Grosso com visitas ao imóvel e, nos outros estados, de forma online, com agrimensores e correspondentes de confiança quando o caso exige presença."
+          },
+          {
+            "pergunta": "Quanto tempo leva uma usucapião ou uma retificação de área?",
+            "resposta": "Depende do cartório, da documentação e de haver ou não contestação. Depois da leitura dos documentos, você recebe uma estimativa por escrito com as etapas e o que pode atrasar cada uma."
+          },
+          {
+            "pergunta": "Preciso contratar o agrimensor separadamente?",
+            "resposta": "O escritório trabalha com profissionais parceiros e coordena o levantamento junto com a parte jurídica. O orçamento do agrimensor é apresentado à parte, antes de começar."
+          },
+          {
+            "pergunta": "Recebi um auto de infração ambiental. Ainda dá tempo?",
+            "resposta": "Há prazo para a defesa, por isso vale enviar o auto assim que ele chegar. A análise mostra se cabe defesa, conversão da multa ou um termo de compromisso."
+          },
+          {
+            "pergunta": "Como funciona a contratação?",
+            "resposta": "Depois da conversa inicial, você recebe uma proposta por escrito com o escopo, as etapas e os honorários, de acordo com a tabela da OAB/GO."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contato",
+      "tipo": "contato",
+      "dados": {
+        "eyebrow": "Contato",
+        "titulo": "Conte a história do seu imóvel",
+        "enfase": "do seu imóvel",
+        "apoio": "Em poucas linhas: onde fica, como chegou até você e o que precisa resolver. A primeira conversa serve para entender o caso e dizer o caminho.",
+        "cta": { "rotulo": "Falar no WhatsApp", "origem": "contato" }
+      }
+    }
+  ],
+  "rodape": {
+    "descricao": "Advocacia agrária, fundiária, ambiental e imobiliária para produtores rurais, famílias com imóvel herdado, síndicos e compradores, com sede em Rio Verde (GO).",
+    "avisoOab": "Este site tem caráter informativo, em conformidade com o Código de Ética e Disciplina da OAB e com o Provimento 205/2021. Não há promessa de resultado. Cada caso é analisado individualmente.",
+    "atendimento": ["Segunda a sexta, das 8h às 18h", "Visitas ao imóvel com agendamento"]
+  },
+  "vieses": [
+    {
+      "nome": "Autoridade",
+      "onde": "seções escritório e credenciais",
+      "copy": "Especializações, comissão da OAB e a origem rural do advogado",
+      "fonte": "Cialdini, Influence, cap. 6"
+    },
+    {
+      "nome": "Redução de incerteza",
+      "onde": "seção método",
+      "copy": "Quatro etapas com o que o cliente recebe em cada uma",
+      "fonte": "Kahneman, Thinking Fast and Slow"
+    },
+    {
+      "nome": "Prova social",
+      "onde": "seção relatos",
+      "copy": "Relatos de produtores com o tipo de caso",
+      "fonte": "Cialdini, Influence, cap. 4"
+    }
+  ],
+  "pendencias": []
+}

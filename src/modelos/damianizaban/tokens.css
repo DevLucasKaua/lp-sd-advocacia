@@ -1,0 +1,295 @@
+/* ============================================================
+   Modelo "damianizaban" (origem: lp-damianizaban-over).
+   Editorial de duas cores: papel claro e uma tinta de marca que
+   também é o texto, o botão e o fundo dos blocos escuros. Bodoni
+   no display (sentence case), Oswald nos rótulos em caixa alta e
+   Archivo no corpo. Fotos sempre em duotone com a tinta da marca.
+
+   Só o que difere do globals.css. Um bloco com `data-escuro`
+   inverte os tokens (fundo tinta, texto papel), então as seções
+   alternam claro/escuro sem classe própria: continuam usando
+   bg-canvas, text-hi, border-line e bg-accent.
+   ============================================================ */
+
+/* `[data-tema]` a mais só para vencer html[data-tema="…"] de src/temas por
+   especificidade, já que a ordem dos CSS no bundle não é garantida. */
+html[data-modelo="damianizaban"][data-tema] {
+  --font-display: "Bodoni Moda Variable", "Bodoni MT", Didot, Georgia, serif;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-caps: "Oswald Variable", "Arial Narrow", Impact, sans-serif;
+
+  --text-display: clamp(2rem, 1.1rem + 3.9vw, 4rem);
+  --text-display--line-height: 1.1;
+  --text-h2: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-h3--line-height: 1.25;
+  --text-numero: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+
+  --radius-cartao: 1rem;
+
+  /* Tema padrão "marfim": papel #e6e1de e tinta bordô. */
+  --cor-marca: #421921;
+  --cor-marca-escura: #30121a;
+  --cor-marca-suave: #c8b3b7;
+
+  --color-canvas: #e6e1de;
+  --color-carbon: #ded7d3;
+  --color-panel: #f8f6f4;
+  --color-panel-hover: #fdfcfb;
+  --color-hi: #421921;
+  --color-mid: #4a3a3c;
+  --color-low: #6b5a5d;
+  --color-line: #d9cfcd;
+  --color-line-2: #c8b3b7;
+  --color-invert: #421921;
+  --color-accent: #421921;
+  --color-accent-hover: #30121a;
+  --color-on-accent: #e6e1de;
+  color-scheme: light;
+}
+
+html[data-modelo="damianizaban"] [data-escuro] {
+  --color-canvas: #421921;
+  --color-carbon: #30121a;
+  --color-panel: #4d232c;
+  --color-panel-hover: #582a34;
+  --color-hi: #e6e1de;
+  --color-mid: #d6c9ca;
+  --color-low: #b39aa0;
+  --color-line: #5f363e;
+  --color-line-2: #7a4f57;
+  --color-invert: #e6e1de;
+  --color-accent: #e6e1de;
+  --color-accent-hover: #f8f6f4;
+  --color-on-accent: #421921;
+  color-scheme: dark;
+}
+
+/* Tema "editorial": marfim quente com tinta verde-escura. */
+html[data-modelo="damianizaban"][data-tema="editorial"] {
+  --cor-marca: #1f4d3a;
+  --cor-marca-escura: #163a2c;
+  --cor-marca-suave: #b7c4ba;
+
+  --color-canvas: #f4f0e8;
+  --color-carbon: #ece7dc;
+  --color-panel: #fbf9f4;
+  --color-panel-hover: #fdfcf9;
+  --color-hi: #1f3d30;
+  --color-mid: #3f4a44;
+  --color-low: #5c6862;
+  --color-line: #d8d2c4;
+  --color-line-2: #bfc9bf;
+  --color-invert: #1f3d30;
+  --color-accent: #1f4d3a;
+  --color-accent-hover: #163a2c;
+  --color-on-accent: #f4f0e8;
+}
+
+html[data-modelo="damianizaban"][data-tema="editorial"] [data-escuro] {
+  --color-canvas: #1f4d3a;
+  --color-carbon: #163a2c;
+  --color-panel: #275a45;
+  --color-panel-hover: #2e6650;
+  --color-hi: #f4f0e8;
+  --color-mid: #d9ded6;
+  --color-low: #bfcbc2;
+  --color-line: #3b6a55;
+  --color-line-2: #5a8470;
+  --color-invert: #f4f0e8;
+  --color-accent: #f4f0e8;
+  --color-accent-hover: #ffffff;
+  --color-on-accent: #1f4d3a;
+}
+
+/* Tema "noturno": preto quente e prata; os blocos "escuros" viram um
+   cinza um tom acima, e o duotone das fotos fica quase monocromático. */
+html[data-modelo="damianizaban"][data-tema="noturno"] {
+  --cor-marca: #1a1a1a;
+  --cor-marca-escura: #070707;
+  --cor-marca-suave: #8c8c8c;
+
+  --color-canvas: #0b0b0b;
+  --color-carbon: #101010;
+  --color-panel: #171717;
+  --color-panel-hover: #1d1d1d;
+  --color-hi: #e6e6e6;
+  --color-mid: #a8a8a8;
+  --color-low: #8c8c8c;
+  --color-line: #2a2a2a;
+  --color-line-2: #3a3a3a;
+  --color-invert: #0b0b0b;
+  --color-accent: #f2f2f2;
+  --color-accent-hover: #ffffff;
+  --color-on-accent: #0b0b0b;
+  color-scheme: dark;
+}
+
+html[data-modelo="damianizaban"][data-tema="noturno"] [data-escuro] {
+  --color-canvas: #1a1a1a;
+  --color-carbon: #111111;
+  --color-panel: #232323;
+  --color-panel-hover: #2a2a2a;
+  --color-hi: #f2f2f2;
+  --color-mid: #b3b3b3;
+  --color-low: #949494;
+  --color-line: #333333;
+  --color-line-2: #454545;
+  --color-invert: #f2f2f2;
+  --color-accent: #f2f2f2;
+  --color-accent-hover: #ffffff;
+  --color-on-accent: #1a1a1a;
+}
+
+/* Rótulo em caixa alta: Oswald, tracking mais curto que o do globals.
+   Vale também para o CTA flutuante e o skip-link, que são compartilhados. */
+html[data-modelo="damianizaban"] .micro {
+  font-family: var(--font-caps);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+/* Caixa alta condensada sem tamanho fixo: o tamanho e o tracking vêm das
+   utilities de quem usa. */
+html[data-modelo="damianizaban"] .caps {
+  font-family: var(--font-caps);
+  text-transform: uppercase;
+}
+
+/* Logo do cliente sobre fundo escuro (cabeçalho transparente sobre o hero
+   e rodapé): vira silhueta clara, qualquer que seja a cor original. O nome
+   curto (fallback sem logo) já herda text-hi invertido. */
+html[data-modelo="damianizaban"] .marca-invertida img {
+  filter: brightness(0) invert(0.92);
+}
+
+/* Véu do destaque sobre a foto em duotone: escurece topo e base
+   com a tinta profunda e concentra a luz no centro, onde vive o texto. */
+html[data-modelo="damianizaban"] .veu-marca {
+  background-image:
+    radial-gradient(
+      ellipse at center,
+      transparent 40%,
+      color-mix(in srgb, var(--cor-marca-escura) 40%, transparent) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--cor-marca-escura) 62%, transparent) 0%,
+      color-mix(in srgb, var(--cor-marca) 28%, transparent) 50%,
+      color-mix(in srgb, var(--cor-marca-escura) 78%, transparent) 100%
+    );
+}
+
+/* Véu do hero: a foto aparece em cor, tingida pela tinta profunda da marca
+   (bordô, verde, preto ou a escura do cliente). Conta do AA no pior pixel
+   (branco puro, já a 85% pelo brightness da foto) com o texto claro dos
+   três temas: 72% de tinta dá ≥ 4.7:1, então toda área com texto fica em
+   72% ou mais. No celular o texto ocupa a largura toda e o véu é chapado; a
+   partir de lg ele afina para 50% nas laterais, longe do texto centralizado,
+   e a foto respira. Topo (cabeçalho) e base (emenda com a faixa de números)
+   ganham uma camada a mais. */
+html[data-modelo="damianizaban"] .dz-veu-hero {
+  --dz-veu: color-mix(in srgb, var(--cor-marca-escura) 72%, transparent);
+  background-image:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--cor-marca-escura) 60%, transparent) 0,
+      color-mix(in srgb, var(--cor-marca-escura) 55%, transparent) 5rem,
+      transparent 10rem
+    ),
+    linear-gradient(
+      to top,
+      color-mix(in srgb, var(--cor-marca-escura) 65%, transparent) 0,
+      transparent 35%
+    ),
+    linear-gradient(var(--dz-veu), var(--dz-veu));
+}
+
+@media (min-width: 64rem) {
+  html[data-modelo="damianizaban"] .dz-veu-hero {
+    background-image:
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--cor-marca-escura) 60%, transparent) 0,
+        color-mix(in srgb, var(--cor-marca-escura) 55%, transparent) 5rem,
+        transparent 10rem
+      ),
+      linear-gradient(
+        to top,
+        color-mix(in srgb, var(--cor-marca-escura) 65%, transparent) 0,
+        transparent 35%
+      ),
+      radial-gradient(
+        ellipse 62% 70% at 50% 52%,
+        var(--dz-veu) 58%,
+        color-mix(in srgb, var(--cor-marca-escura) 50%, transparent) 100%
+      );
+  }
+}
+
+/* Faixa de números abaixo do hero: o trilho tem duas cópias da lista e
+   desliza metade da própria largura em loop, sem emenda. Sob
+   prefers-reduced-motion vira lista estática que quebra linha, e a cópia
+   decorativa some. */
+html[data-modelo="damianizaban"] .faixa-trilho {
+  animation: dz-faixa 44s linear infinite;
+}
+
+html[data-modelo="damianizaban"] .faixa-trilho:hover {
+  animation-play-state: paused;
+}
+
+@keyframes dz-faixa {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-modelo="damianizaban"] .faixa-trilho {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  html[data-modelo="damianizaban"] .faixa-trilho > [aria-hidden] {
+    display: none;
+  }
+
+  html[data-modelo="damianizaban"] .faixa-trilho ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.5rem;
+  }
+}
+
+/* ---- paleta da marca do cliente (tema.paleta.escura → html[data-marca]) ----
+   A tinta bordô/verde/preta do modelo vira a cor escura da marca, inclusive
+   nos blocos [data-escuro], que antes venciam a paleta do <html> (caso
+   lp-lourenco-de-oliveira-advogados 2fefc22). Especificidade acima dos
+   blocos por tema. */
+html[data-modelo="damianizaban"][data-tema][data-marca] {
+  --cor-marca: var(--color-marca-escura);
+  --cor-marca-escura: var(--color-marca-escura-funda);
+  --cor-marca-suave: var(--color-marca-escura-suave);
+}
+
+html[data-modelo="damianizaban"][data-tema]:not([data-tema="noturno"])[data-marca] {
+  --color-hi: var(--color-marca-escura);
+  --color-invert: var(--color-marca-escura);
+  --color-line-2: var(--color-marca-escura-suave);
+}
+
+html[data-modelo="damianizaban"][data-tema][data-marca] [data-escuro] {
+  --color-canvas: var(--color-marca-escura);
+  --color-carbon: var(--color-marca-escura-funda);
+  --color-panel: var(--color-marca-escura-clara);
+  --color-panel-hover: var(--color-marca-escura-linha);
+  --color-line: var(--color-marca-escura-linha);
+  --color-line-2: var(--color-marca-escura-suave);
+  --color-on-accent: var(--color-marca-escura);
+}

@@ -1,0 +1,81 @@
+# Publica a landing page na hospedagem (Hostinger) por FTP a cada push em main.
+#
+# O gate tem duas camadas, porque `secrets.*` não pode entrar em `if:`:
+# 1. a variável de repositório PUBLICAR precisa ser "true" (o worker a liga
+#    quando o cliente aprova e os secrets existem);
+# 2. o passo `gate` confere que FTP_SERVER está preenchido.
+# No próprio lp-template o job nunca roda.
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-producao
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    name: Build e envio por FTP
+    if: vars.PUBLICAR == 'true' && github.repository != 'DevLucasKaua/lp-template'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Conferir secrets de FTP
+        id: gate
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [ -n "$FTP_SERVER" ]; then echo "pronto=true" >> "$GITHUB_OUTPUT"; else echo "pronto=false" >> "$GITHUB_OUTPUT"; fi
+
+      - if: steps.gate.outputs.pronto != 'true'
+        run: echo "::notice::secrets de FTP ausentes; publicação pulada"
+
+      - name: Conteúdo e build
+        if: steps.gate.outputs.pronto == 'true'
+        run: |
+          npm run validar
+          npm run build
+
+      - name: Conferir que o build saiu inteiro
+        if: steps.gate.outputs.pronto == 'true'
+        run: |
+          test -f out/index.html || { echo "out/index.html não foi gerado"; exit 1; }
+          test -f out/.htaccess  || { echo ".htaccess não foi para out/"; exit 1; }
+          test -f out/sitemap.xml || { echo "sitemap.xml não foi gerado"; exit 1; }
+          echo "$(find out -type f | wc -l) arquivos, $(du -sh out | cut -f1) no total"
+
+      - name: Enviar por FTP
+        if: steps.gate.outputs.pronto == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          local-dir: ./out/
+          # O certificado da Hostinger é emitido para *.hstgr.io: transporte
+          # cifrado, sem validar o nome do servidor.
+          protocol: ftps
+          security: loose
+          port: 21
+          state-name: .deploy-estado.json
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/.well-known/**
+            **/cgi-bin/**

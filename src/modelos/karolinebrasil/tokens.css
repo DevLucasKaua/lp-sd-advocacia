@@ -1,0 +1,210 @@
+/* Modelo "karolinebrasil": paleta da origem (lp-alternativakarolinebrasil).
+   Creme #fbf3e4 como tela, cartões quase brancos, vinho #571317 no CTA,
+   carmim #a81e2c nos rótulos e números, faixas escuras de ameixa. Prata nos
+   títulos, Nunito Sans no corpo.
+
+   As cores do modelo saem de três variáveis que a paleta do cliente pode
+   trocar (accent, apoio e canvas, postas inline no <html> pelo layout): a
+   faixa escura é o acento escurecido, o selo é o apoio clareado, o creme
+   suave é a tela clareada. Assim um cliente de roxo e petróleo ganha faixas
+   roxas e rótulos petróleo sem tocar no layout.
+
+   O seletor leva [data-tema] porque este arquivo entra no bundle antes de
+   globals.css (que importa src/temas/*.css): com a mesma especificidade o
+   tema venceria, e a paleta do modelo precisa vencer o tema. */
+html[data-modelo="karolinebrasil"][data-tema] {
+  --color-canvas: #fbf3e4;
+  /* superfícies e fios saem da tela (a do cliente, se houver) */
+  --color-carbon: color-mix(in oklab, var(--color-canvas) 96%, var(--color-hi));
+  --color-panel: color-mix(in oklab, var(--color-canvas) 35%, #ffffff);
+  --color-panel-hover: color-mix(in oklab, var(--color-canvas) 60%, #ffffff);
+  --color-hi: #55504a;
+  --color-mid: #5f5b56;
+  --color-low: #66625d;
+  --color-line: color-mix(in oklab, var(--color-canvas) 84%, var(--color-hi));
+  --color-line-2: color-mix(in oklab, var(--color-canvas) 72%, var(--color-hi));
+  --color-invert: #fbf3e4;
+  --color-accent: #571317;
+  --color-accent-hover: #6a181d;
+  --color-on-accent: #ffffff;
+  --color-apoio: #a81e2c;
+
+  --font-display: "Prata", Georgia, "Times New Roman", serif;
+  --font-sans: "Nunito Sans Variable", "Helvetica Neue", Arial, sans-serif;
+
+  /* A origem usa serifa leve em caixa normal, títulos longos em frase. */
+  --text-display: clamp(2.1rem, 1.35rem + 2.6vw, 3.35rem);
+  --text-display--line-height: 1.12;
+  --text-h2: clamp(2rem, 1.55rem + 1.6vw, 3rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: clamp(1.45rem, 1.25rem + 0.7vw, 2rem);
+  --text-h3--line-height: 1.2;
+  --text-numero: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+
+  --radius-cartao: 8px;
+
+  /* Derivadas: acompanham a paleta do cliente. */
+  --kb-banda: color-mix(in oklab, var(--color-accent) 44%, #12020a);
+  --kb-banda-funda: color-mix(in oklab, var(--kb-banda) 78%, #000000);
+  --kb-banda-borda: color-mix(in oklab, var(--color-accent) 62%, #12020a);
+  --kb-creme-suave: color-mix(in oklab, var(--color-canvas) 45%, #ffffff);
+  --kb-creme-tinta: color-mix(in oklab, var(--color-canvas) 94%, var(--color-apoio));
+  --kb-luz: color-mix(in oklab, var(--color-canvas) 55%, #ffffff);
+  --kb-luz-mid: color-mix(in oklab, var(--color-canvas) 80%, var(--kb-banda));
+  --kb-destaque: var(--color-apoio);
+  --kb-destaque-escuro: color-mix(in oklab, var(--color-apoio) 72%, #140306);
+  --kb-destaque-claro: color-mix(in oklab, var(--color-apoio) 45%, #ffffff);
+  --kb-selo: color-mix(in oklab, var(--color-apoio) 58%, var(--color-canvas));
+  --kb-selo-escuro: color-mix(in oklab, var(--color-apoio) 40%, #ffffff);
+
+  color-scheme: light;
+}
+
+html[data-modelo="karolinebrasil"] :is(h1, h2, h3, h4) {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* A marca em texto (sem logo) sai clara sobre o rodapé escuro. */
+html[data-modelo="karolinebrasil"] #rodape [title] {
+  color: var(--kb-luz);
+}
+
+/* Logo no rodapé escuro: versão monocromática clara (o "PB" dos manuais de
+   marca), em vez da placa branca que o Marca põe atrás de logo escura. */
+html[data-modelo="karolinebrasil"] #rodape .kb-marca-clara img {
+  filter: brightness(0) invert(1);
+  opacity: 0.94;
+}
+
+html[data-modelo="karolinebrasil"] ::selection {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Faixa das áreas (hero) e fitas diagonais: a trilha tem o conteúdo duas
+   vezes e anda metade dela, então o laço não tem emenda. Com movimento
+   reduzido o globals.css zera a duração e a trilha fica parada. */
+html[data-modelo="karolinebrasil"] .kb-trilha {
+  display: flex;
+  width: max-content;
+  animation: kb-marquee 40s linear infinite;
+}
+
+html[data-modelo="karolinebrasil"] .kb-trilha-rapida {
+  display: flex;
+  width: max-content;
+  animation: kb-marquee 28s linear infinite;
+}
+
+html[data-modelo="karolinebrasil"] .kb-trilha-reversa {
+  display: flex;
+  width: max-content;
+  animation: kb-marquee-reversa 32s linear infinite;
+}
+
+@keyframes kb-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes kb-marquee-reversa {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Botão de conversa da origem: bloco cheio no acento, caixa alta pesada. */
+html[data-modelo="karolinebrasil"] .kb-cta {
+  display: inline-flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 1.1rem 2.4rem;
+  border-radius: 0.8rem;
+  box-shadow: 0 18px 35px -18px color-mix(in srgb, var(--color-accent) 60%, transparent);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+html[data-modelo="karolinebrasil"] .kb-cta:hover {
+  transform: translateY(-2px);
+  background-color: var(--color-accent-hover);
+  box-shadow: 0 22px 40px -18px color-mix(in srgb, var(--color-accent) 70%, transparent);
+}
+
+/* Etiqueta de seção ("// Sobre"): fio fino e serifa em caixa alta. */
+html[data-modelo="karolinebrasil"] .kb-etiqueta {
+  display: inline-block;
+  border: 1px solid var(--kb-selo);
+  color: var(--kb-destaque);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.3rem;
+  border-radius: 0.45rem;
+}
+
+html[data-modelo="karolinebrasil"] .kb-etiqueta-escura {
+  border-color: color-mix(in oklab, var(--kb-selo-escuro) 55%, var(--kb-banda));
+  color: var(--kb-destaque-claro);
+}
+
+/* Blush do acento na base do hero, de lado a lado. */
+html[data-modelo="karolinebrasil"] .kb-blush {
+  background-image: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-accent) 30%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent) 12%, transparent) 45%,
+    transparent 100%
+  );
+}
+
+/* Cunha escura que inicia as faixas escuras depois de uma seção clara. */
+html[data-modelo="karolinebrasil"] .kb-cunha {
+  clip-path: polygon(0 32%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Revelação circular da foto do contato (a origem usava WebGL; aqui é
+   clip-path, sem three.js no bundle). Sem JavaScript a foto aparece inteira. */
+html:not(.js) [data-kb-revelar] {
+  clip-path: none !important;
+}
+
+/* Trilha do carrossel do método: rolagem nativa com encaixe, sem barra. */
+html[data-modelo="karolinebrasil"] .kb-carrossel {
+  scrollbar-width: none;
+}
+
+html[data-modelo="karolinebrasil"] .kb-carrossel::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---- paleta da marca do cliente (tema.paleta.escura → html[data-marca]) ----
+   A faixa era o acento misturado com um preto avermelhado (#12020a): com um
+   acento azul ou dourado saía uma cor barrenta. Com a cor escura da marca,
+   a faixa é ela. */
+html[data-modelo="karolinebrasil"][data-tema][data-marca] {
+  --kb-banda: var(--color-marca-escura);
+  --kb-banda-borda: var(--color-marca-escura-linha);
+}

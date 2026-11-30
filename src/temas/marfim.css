@@ -1,0 +1,21 @@
+/* Tema "marfim": claro, sans geométrica no display, acento vinho.
+   Origem: lp-cassiomeneghetti / lp-alexandregusmao (claro com um acento
+   saturado). Pares de texto em AA contra as três superfícies. */
+html[data-tema="marfim"] {
+  --color-canvas: #f7f5f0;
+  --color-carbon: #efece5;
+  --color-panel: #ffffff;
+  --color-panel-hover: #faf8f4;
+  --color-hi: #17171a;
+  --color-mid: #45444a;
+  --color-low: #67666c;
+  --color-line: #e2ded6;
+  --color-line-2: #cdc8bd;
+  --color-invert: #f7f5f0;
+  --color-accent: #7a1f2b;
+  --color-accent-hover: #5e1520;
+  --color-on-accent: #fbf7f2;
+  --font-display: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  color-scheme: light;
+}

@@ -1,0 +1,253 @@
+@import "tailwindcss";
+@import "../temas/editorial.css";
+@import "../temas/noturno.css";
+@import "../temas/marfim.css";
+
+/* ============================================================
+   Tokens semânticos. A página inteira só conhece estes nomes;
+   cada tema em src/temas/ redefine os valores em
+   html[data-tema="…"], e a paleta do cliente entra como estilo
+   inline no <html>, que vence os dois. Os valores abaixo são o
+   tema "editorial", que também serve de fallback.
+   ============================================================ */
+@theme {
+  /* Superfícies */
+  --color-canvas: #f4f0e8;
+  --color-carbon: #ece7dc;
+  --color-panel: #fbf9f4;
+  --color-panel-hover: #f6f2ea;
+
+  /* Texto e régua: os três níveis passam em AA contra as três superfícies. */
+  --color-hi: #1b1a17;
+  --color-mid: #4a4741;
+  --color-low: #6b675f;
+  --color-line: #ddd6c8;
+  --color-line-2: #c9c0ae;
+  --color-invert: #f4f0e8;
+
+  /* Acento: fundo de CTA, fio de foco, sublinhado. Texto sobre ele é on-accent. */
+  --color-accent: #1f4d3a;
+  --color-accent-hover: #163a2c;
+  --color-on-accent: #f4f0e8;
+
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Escala tipográfica fluida. Piso de 17px no corpo: público inclui pessoas
+     idosas e com baixa visão. */
+  --text-display: clamp(1.75rem, 0.5rem + 5.2vw, 4.75rem);
+  --text-h2: clamp(1.6rem, 1rem + 2.6vw, 3rem);
+  --text-h3: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --text-numero: clamp(2rem, 1.2rem + 3.4vw, 3.75rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+  --text-body: clamp(1.0625rem, 1.03rem + 0.16vw, 1.125rem);
+  --text-small: 0.9375rem;
+  --text-micro: 0.75rem;
+
+  --text-display--line-height: 1.02;
+  --text-h2--line-height: 1.1;
+  --text-h3--line-height: 1.25;
+  --text-numero--line-height: 1;
+  --text-lead--line-height: 1.6;
+  --text-body--line-height: 1.7;
+  --text-small--line-height: 1.65;
+  --text-micro--line-height: 1.4;
+
+  --radius-cartao: 6px;
+
+  --ease-dvsy: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  /* Rede de segurança para quem chega sem JavaScript, ou antes de a hidratação
+     terminar: o estado inicial do reveal é opacidade zero. A classe `js` é
+     posta pelo script síncrono do layout, antes da primeira pintura. */
+  html:not(.js) [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Sem JavaScript não há como clicar no acordeão: todas as respostas abertas. */
+  html:not(.js) [data-painel] {
+    height: auto !important;
+    opacity: 1 !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    /* clip, e não hidden, para não quebrar position: sticky */
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-mid);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-hi);
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    transition-property: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .gutter {
+    padding-inline: clamp(1.125rem, 0.5rem + 2.6vw, 3.5rem);
+  }
+
+  /* Rótulo em caixa alta com tracking largo. Nunca acima de um título. */
+  .micro {
+    font-size: var(--text-micro);
+    line-height: var(--text-micro--line-height);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* Título display do hero. Cada linha do conteúdo é um bloco, mas pode
+     quebrar por dentro: com nowrap, uma linha de 25 caracteres sumia atrás
+     do overflow em 375px e em 1440px. O tracking é contido pelo mesmo motivo. */
+  .display {
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 40rem) {
+    .display {
+      letter-spacing: 0.05em;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .display {
+      letter-spacing: 0.07em;
+    }
+  }
+
+  /* Véu do hero: scrim curto atrás da barra e rampa opaca na base, onde moram
+     título e subtítulo. Sai de --color-canvas via color-mix para acompanhar o
+     tema. Fica fora do parallax de propósito. */
+  .veu-hero {
+    background-image:
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-canvas) 78%, transparent) 0%,
+        color-mix(in srgb, var(--color-canvas) 68%, transparent) 30%,
+        color-mix(in srgb, var(--color-canvas) 40%, transparent) 62%,
+        color-mix(in srgb, var(--color-canvas) 0%, transparent) 100%
+      ),
+      linear-gradient(
+        to top,
+        color-mix(in srgb, var(--color-canvas) 96%, transparent) 0%,
+        color-mix(in srgb, var(--color-canvas) 92%, transparent) 10%,
+        color-mix(in srgb, var(--color-canvas) 84%, transparent) 20%,
+        color-mix(in srgb, var(--color-canvas) 72%, transparent) 32%,
+        color-mix(in srgb, var(--color-canvas) 58%, transparent) 45%,
+        color-mix(in srgb, var(--color-canvas) 44%, transparent) 58%,
+        color-mix(in srgb, var(--color-canvas) 32%, transparent) 70%,
+        color-mix(in srgb, var(--color-canvas) 23%, transparent) 81%,
+        color-mix(in srgb, var(--color-canvas) 17%, transparent) 91%,
+        color-mix(in srgb, var(--color-canvas) 14%, transparent) 100%
+      );
+    background-repeat: no-repeat, no-repeat;
+    background-position:
+      top center,
+      center;
+    background-size:
+      100% 11rem,
+      100% 100%;
+  }
+
+  /* Painel translúcido do bloco de contato. Backdrop-filter cria bloco de
+     contenção: nada `fixed` mora dentro dele. */
+  .vidro {
+    position: relative;
+    background-color: color-mix(in srgb, var(--color-panel) 62%, transparent);
+    backdrop-filter: blur(26px) saturate(145%);
+    border: 1px solid color-mix(in srgb, var(--color-hi) 14%, transparent);
+    box-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.35);
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    .vidro {
+      background-color: color-mix(in srgb, var(--color-panel) 94%, transparent);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .vidro {
+      backdrop-filter: none;
+      background-color: var(--color-panel);
+    }
+  }
+
+  /* Sublinhado que cresce da esquerda no hover. */
+  .link-regua {
+    position: relative;
+  }
+
+  .link-regua::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: var(--regua-offset, -0.3em);
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease-dvsy);
+  }
+
+  .link-regua:hover::after,
+  .link-regua:focus-visible::after,
+  .link-regua[data-ativo="true"]::after {
+    transform: scaleX(1);
+  }
+}

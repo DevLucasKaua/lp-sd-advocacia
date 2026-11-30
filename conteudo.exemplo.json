@@ -1,0 +1,386 @@
+{
+  "versao": 1,
+  "site": { "url": "https://lp-template.vercel.app", "slug": "lp-template" },
+  "escritorio": {
+    "nome": "Almeida e Prado Advocacia",
+    "nomeCurto": "Almeida e Prado",
+    "advogado": {
+      "nome": "Helena Almeida Prado",
+      "tratamento": "Advogada",
+      "oab": { "numero": "123.456", "uf": "SP" },
+      "tempoExperiencia": "12 anos em Direito Previdenciário"
+    },
+    "areas": [
+      "Direito Previdenciário",
+      "Aposentadoria por tempo de contribuição",
+      "Benefício por incapacidade",
+      "Revisão de benefício do INSS"
+    ]
+  },
+  "contato": {
+    "whatsappE164": "+5511999990000",
+    "telefoneExibicao": "(11) 99999-0000",
+    "email": "contato@almeidaeprado.adv.br",
+    "instagramUsuario": "@almeidaeprado.adv",
+    "endereco": {
+      "logradouro": "Rua Augusta, 1200, sala 84",
+      "bairro": "Consolação",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "cep": "01304-001"
+    },
+    "atendimentoOnline": true
+  },
+  "seo": {
+    "titulo": "Advogada previdenciária em São Paulo",
+    "descricao": "Análise do seu caso no INSS antes de qualquer pedido: aposentadoria, benefício por incapacidade e revisão. Presencial em São Paulo e online no Brasil.",
+    "palavrasChave": [
+      "advogada previdenciária",
+      "aposentadoria INSS",
+      "benefício por incapacidade",
+      "revisão de benefício",
+      "São Paulo"
+    ]
+  },
+  "tema": { "id": "editorial" },
+  "whatsapp": {
+    "padrao": "Olá! Vim pelo site do escritório e gostaria de falar sobre o meu caso no INSS.",
+    "porOrigem": {
+      "header": "Olá! Vim pelo site e gostaria de conversar sobre o meu caso no INSS.",
+      "hero": "Olá! Quero entender se tenho direito a algum benefício do INSS.",
+      "aposentadoria": "Olá! Quero saber se já posso me aposentar e qual a melhor regra para mim.",
+      "incapacidade": "Olá! Estou sem condições de trabalhar e quero saber sobre benefício por incapacidade.",
+      "revisao": "Olá! Acho que o meu benefício foi calculado errado e quero uma revisão.",
+      "negado": "Olá! O INSS negou o meu pedido e preciso de orientação.",
+      "sobre": "Olá! Li sobre o escritório no site e quero conversar sobre o meu caso.",
+      "diferenciais": "Olá! Quero que o meu caso seja analisado antes de qualquer pedido no INSS.",
+      "paraQuem": "Olá! Me identifiquei com uma das situações do site e quero conversar.",
+      "metodo": "Olá! Vi como funciona o atendimento e quero começar pela análise inicial.",
+      "destaque": "Olá! Quero agendar a análise do meu caso no INSS.",
+      "faq": "Olá! Fiquei com uma dúvida depois de ler as perguntas frequentes.",
+      "contato": "Olá! Gostaria de falar agora sobre o meu caso no INSS.",
+      "rodape": "Olá! Vim pelo site do escritório e gostaria de falar sobre um benefício do INSS.",
+      "flutuante": "Olá! Estou no site do escritório e quero tirar uma dúvida sobre o INSS."
+    }
+  },
+  "imagens": {
+    "hero": {
+      "base": "/img/hero",
+      "larguras": [800, 1280, 1920],
+      "maior": 1920,
+      "altura": 1080,
+      "alt": "Mesa de trabalho com documentos e caneta, em luz natural"
+    },
+    "retrato": {
+      "base": "/img/retrato",
+      "larguras": [800, 1200],
+      "maior": 1200,
+      "altura": 1500,
+      "alt": "Helena Almeida Prado em seu escritório"
+    },
+    "apoio": [
+      {
+        "base": "/img/apoio-1",
+        "larguras": [800, 1280],
+        "maior": 1280,
+        "altura": 1600,
+        "alt": "Mãos de uma pessoa idosa segurando documentos"
+      },
+      {
+        "base": "/img/apoio-2",
+        "larguras": [800, 1280, 1920],
+        "maior": 1920,
+        "altura": 1080,
+        "alt": "Corredor de um prédio público em contraluz"
+      },
+      {
+        "base": "/img/apoio-3",
+        "larguras": [800, 1280, 1920],
+        "maior": 1920,
+        "altura": 960,
+        "alt": "Detalhe de uma mesa de reunião"
+      }
+    ]
+  },
+  "navegacao": [
+    { "rotulo": "Início", "secao": "inicio" },
+    { "rotulo": "Atuação", "secao": "atuacao" },
+    { "rotulo": "Escritório", "secao": "escritorio" },
+    { "rotulo": "Para quem", "secao": "para-quem" },
+    { "rotulo": "Dúvidas", "secao": "duvidas" },
+    { "rotulo": "Contato", "secao": "contato" }
+  ],
+  "secoes": [
+    {
+      "id": "inicio",
+      "tipo": "hero",
+      "dados": {
+        "tituloLinhaUm": "Seu direito no INSS,",
+        "tituloLinhaDois": "analisado antes",
+        "subtitulo": "Aposentadoria, benefício por incapacidade e revisão. O caso é estudado antes de qualquer pedido, para você saber o que esperar.",
+        "cta": { "rotulo": "Analisar o meu caso", "origem": "hero" }
+      }
+    },
+    {
+      "id": "atuacao",
+      "tipo": "frentes",
+      "dados": {
+        "titulo": "Frentes de atuação",
+        "itens": [
+          {
+            "rotulo": "Aposentadoria",
+            "descricao": "Tempo de contribuição, idade, especial e por pontos. Simulação das regras de transição para escolher a melhor data.",
+            "cta": { "rotulo": "Falar sobre aposentadoria", "origem": "aposentadoria" }
+          },
+          {
+            "rotulo": "Benefício por incapacidade",
+            "descricao": "Auxílio por incapacidade temporária e aposentadoria por incapacidade permanente, com preparação para a perícia.",
+            "cta": { "rotulo": "Falar sobre incapacidade", "origem": "incapacidade" }
+          },
+          {
+            "rotulo": "Revisão de benefício",
+            "descricao": "Conferência do cálculo do INSS e pedido de revisão quando há salários ou períodos deixados de fora.",
+            "cta": { "rotulo": "Pedir uma revisão", "origem": "revisao" }
+          },
+          {
+            "rotulo": "Benefício negado",
+            "descricao": "Recurso administrativo ou ação judicial quando o INSS indefere ou cessa o benefício.",
+            "cta": { "rotulo": "Recorrer da negativa", "origem": "negado" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeros",
+      "tipo": "numeros",
+      "dados": {
+        "titulo": "O escritório em números",
+        "itens": [
+          { "rotulo": "Anos de atuação", "valor": "12", "animar": true },
+          { "rotulo": "Casos analisados", "valor": "1400", "sufixo": "+", "animar": true },
+          { "rotulo": "Cidades atendidas", "valor": "38", "animar": true },
+          { "rotulo": "Ano de fundação", "valor": "2014", "animar": false }
+        ]
+      }
+    },
+    {
+      "id": "escritorio",
+      "tipo": "sobre",
+      "dados": {
+        "titulo": "Quem cuida do seu caso",
+        "paragrafos": [
+          "Helena Almeida Prado atua exclusivamente em Direito Previdenciário desde 2014. O escritório nasceu do atendimento a trabalhadores rurais e hoje acompanha segurados de todo o país.",
+          "Cada caso passa por uma análise documental antes de qualquer pedido ao INSS. É esse estudo que evita indeferimentos evitáveis e define a melhor estratégia."
+        ],
+        "cta": { "rotulo": "Falar com o escritório", "origem": "sobre" }
+      }
+    },
+    {
+      "id": "credenciais",
+      "tipo": "credenciais",
+      "dados": {
+        "titulo": "Formação e credenciais",
+        "itens": [
+          {
+            "rotulo": "Especialista em Direito Previdenciário",
+            "detalhe": "Pós-graduação pela Escola Paulista de Direito"
+          },
+          {
+            "rotulo": "Membro da Comissão de Direito Previdenciário",
+            "detalhe": "OAB/SP, desde 2019"
+          },
+          {
+            "rotulo": "Instrutora de cálculo previdenciário",
+            "detalhe": "Cursos para advogados e contadores"
+          },
+          {
+            "rotulo": "Atendimento em todo o Brasil",
+            "detalhe": "Processos eletrônicos no INSS e na Justiça Federal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "conducao",
+      "tipo": "diferenciais",
+      "dados": {
+        "titulo": "Como o caso é conduzido",
+        "itens": [
+          {
+            "rotulo": "Análise antes do pedido",
+            "descricao": "O CNIS, a carteira e os laudos são estudados antes de protocolar. Pedido mal instruído é a principal causa de negativa.",
+            "cta": { "rotulo": "Começar pela análise", "origem": "diferenciais" }
+          },
+          {
+            "rotulo": "Documentos organizados",
+            "descricao": "Uma lista do que reunir e em que ordem, para o processo não parar por exigência.",
+            "cta": { "rotulo": "Organizar meus documentos", "origem": "diferenciais" }
+          },
+          {
+            "rotulo": "Preparação para a perícia",
+            "descricao": "Orientação sobre o que levar e como relatar a limitação, sem exagero e sem omissão.",
+            "cta": { "rotulo": "Preparar a perícia", "origem": "incapacidade" }
+          },
+          {
+            "rotulo": "Acompanhamento até o fim",
+            "descricao": "Você recebe atualização a cada movimentação, do protocolo à implantação do benefício.",
+            "cta": { "rotulo": "Acompanhar meu processo", "origem": "diferenciais" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "para-quem",
+      "tipo": "paraQuem",
+      "dados": {
+        "titulo": "Para quem é este atendimento",
+        "situacoes": [
+          {
+            "titulo": "Quem quer saber quando pode se aposentar",
+            "apoio": "E qual regra de transição dá o melhor valor."
+          },
+          {
+            "titulo": "Quem está afastado e sem renda",
+            "apoio": "Com atestado, laudo ou perícia marcada."
+          },
+          {
+            "titulo": "Quem teve o pedido negado pelo INSS",
+            "apoio": "Indeferimento, cessação ou exigência não cumprida."
+          },
+          {
+            "titulo": "Quem desconfia do valor do benefício",
+            "apoio": "Salários ou períodos que não entraram no cálculo."
+          },
+          {
+            "titulo": "Quem trabalhou no campo ou em atividade especial",
+            "apoio": "Tempo rural e insalubridade contam a mais."
+          }
+        ],
+        "cta": { "rotulo": "Contar a minha situação", "origem": "paraQuem" }
+      }
+    },
+    {
+      "id": "como-funciona",
+      "tipo": "metodo",
+      "dados": {
+        "titulo": "Como funciona o atendimento",
+        "etapas": [
+          {
+            "titulo": "Conversa inicial",
+            "descricao": "Você conta a situação pelo WhatsApp e recebe a lista de documentos."
+          },
+          {
+            "titulo": "Análise do caso",
+            "descricao": "Estudo do CNIS, dos vínculos e dos laudos, com parecer sobre o direito."
+          },
+          {
+            "titulo": "Pedido ou ação",
+            "descricao": "Protocolo no INSS ou ajuizamento, com todos os documentos organizados."
+          },
+          {
+            "titulo": "Acompanhamento",
+            "descricao": "Atualização a cada movimentação até a implantação do benefício."
+          }
+        ],
+        "cta": { "rotulo": "Começar pela conversa inicial", "origem": "metodo" }
+      }
+    },
+    {
+      "id": "relatos",
+      "tipo": "depoimentos",
+      "dados": {
+        "titulo": "O que dizem os clientes",
+        "itens": [
+          {
+            "texto": "Meu pedido tinha sido negado duas vezes. Depois da análise, entendi o que faltava e o benefício foi concedido.",
+            "autor": "M. S.",
+            "contexto": "Aposentadoria por tempo de contribuição"
+          },
+          {
+            "texto": "Fui orientada sobre a perícia com calma e clareza. Cheguei preparada e sem medo.",
+            "autor": "R. F.",
+            "contexto": "Benefício por incapacidade"
+          },
+          {
+            "texto": "Descobri que dois anos de trabalho não estavam no cálculo. A revisão mudou o valor.",
+            "autor": "J. C.",
+            "contexto": "Revisão de benefício"
+          }
+        ]
+      }
+    },
+    {
+      "id": "destaque",
+      "tipo": "destaque",
+      "dados": {
+        "frase": "Nenhum pedido sai antes de o caso ser estudado.",
+        "apoio": "É a análise prévia que separa um benefício concedido de um indeferimento que poderia ter sido evitado.",
+        "cta": { "rotulo": "Agendar a análise do meu caso", "origem": "destaque" }
+      }
+    },
+    {
+      "id": "duvidas",
+      "tipo": "faq",
+      "dados": {
+        "titulo": "Perguntas frequentes",
+        "cta": { "rotulo": "Tirar uma dúvida", "origem": "faq" },
+        "perguntas": [
+          {
+            "pergunta": "Preciso ir ao escritório para ser atendido?",
+            "resposta": "Não. O atendimento é feito online em todo o Brasil, e os processos no INSS e na Justiça Federal são eletrônicos. Quem prefere pode ser atendido presencialmente em São Paulo."
+          },
+          {
+            "pergunta": "Quanto tempo leva a análise do caso?",
+            "resposta": "Depois que os documentos chegam, a análise leva em média cinco dias úteis. Você recebe um parecer por escrito dizendo se há direito, qual o caminho e o que falta."
+          },
+          {
+            "pergunta": "Já pedi no INSS e foi negado. Ainda dá para fazer algo?",
+            "resposta": "Na maioria dos casos, sim. Existe prazo para recurso administrativo e, mesmo depois dele, é possível entrar com ação judicial. O primeiro passo é entender o motivo da negativa."
+          },
+          {
+            "pergunta": "Quais documentos devo reunir?",
+            "resposta": "Documento com foto, CPF, carteira de trabalho, extrato do CNIS e, no caso de incapacidade, laudos e exames. A lista completa é enviada na conversa inicial, adaptada ao seu caso."
+          },
+          {
+            "pergunta": "Trabalhei na roça sem carteira assinada. Esse tempo conta?",
+            "resposta": "Pode contar. O tempo rural é comprovado por documentos da época e por testemunhas, e há regras próprias para o segurado especial."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contato",
+      "tipo": "contato",
+      "dados": {
+        "titulo": "Fale com o escritório",
+        "apoio": "Conte a sua situação pelo WhatsApp. A primeira conversa serve para entender o caso e enviar a lista de documentos.",
+        "cta": { "rotulo": "Falar no WhatsApp", "origem": "contato" }
+      }
+    }
+  ],
+  "rodape": {
+    "descricao": "Escritório de advocacia dedicado ao Direito Previdenciário, com atendimento presencial em São Paulo e online em todo o Brasil.",
+    "avisoOab": "Este site tem caráter informativo, em conformidade com o Código de Ética e Disciplina da OAB e com o Provimento 205/2021. Não há promessa de resultado. Cada caso é analisado individualmente."
+  },
+  "vieses": [
+    {
+      "nome": "Prova social",
+      "onde": "seção relatos",
+      "copy": "Relatos curtos e concretos de clientes, com o tipo de caso",
+      "fonte": "Cialdini, Influence, cap. 4"
+    },
+    {
+      "nome": "Autoridade",
+      "onde": "seção credenciais e rodapé",
+      "copy": "OAB, pós-graduação e comissão da OAB visíveis",
+      "fonte": "Cialdini, Influence, cap. 6"
+    },
+    {
+      "nome": "Redução de incerteza",
+      "onde": "hero e seção destaque",
+      "copy": "Análise antes do pedido: você sabe o que esperar",
+      "fonte": "Kahneman, Thinking Fast and Slow"
+    }
+  ],
+  "pendencias": []
+}

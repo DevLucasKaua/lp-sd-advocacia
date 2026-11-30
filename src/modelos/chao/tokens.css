@@ -1,0 +1,443 @@
+/* ============================================================
+   Modelo "chao": editorial de terra e material para advocacia
+   imobiliária, agrária, condominial e de regularização. A página é a
+   vista de cima de um loteamento: blocos grandes de cor chapada (terra,
+   cerrado, barro, grafite, palha) encaixados com uma estrada estreita
+   entre eles, e a fotografia só onde é forte (hero e destaque), sempre
+   num lote de borda reta, sem véu nem degradê.
+
+   Voz: Fraunces (eixo SOFT, peso 600) nos títulos, DM Sans no corpo e
+   Archivo semiexpandida em caixa alta nos rótulos curtos.
+
+   Contrato de cor: as cores dos lotes e o texto de cada um NÃO estão
+   aqui. Saem de ui/lotes.ts no build (faixa escura da marca = terra,
+   apoio = palha clareada, acento = botão) com o texto claro ou escuro
+   escolhido por contraste medido, e entram como CSS por ui/EstiloLotes.
+   Aqui ficam a página (canvas e texto por tema), a tipografia e o motion.
+
+   Especificidade (0,2,1) em html[data-modelo][data-tema] para vencer os
+   temas sem depender da ordem dos imports.
+   ============================================================ */
+
+/* Fraunces com os eixos de peso e SOFT (o arquivo "soft" do fontsource):
+   o SOFT arredonda os terminais e dá à serifa o calor de barro. Família
+   própria do modelo para não disputar a face "Fraunces Variable". Sem
+   preload de propósito: pré-carregada, ela dividia a banda com a foto do
+   hero (o LCP) e o LCP móvel subia de ~2,1 s para ~2,7 s. */
+@font-face {
+  font-family: "Fraunces Chao";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-soft-normal.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Archivo (OFL, fonte/OFL.txt) recortada: largura 100% a 114%, peso 400 a
+   600, só latin (32 KB). A mesma instância do consultivo, copiada para o
+   modelo ficar inteiro na própria pasta. Só nos rótulos curtos. */
+@font-face {
+  font-family: "Archivo Chao";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 600;
+  font-stretch: 100% 114%;
+  src: url("./fonte/archivo-chao.woff2") format("woff2-variations");
+  unicode-range:
+    U+0020-007E, U+00A0-00FF, U+00B7, U+2013-2014, U+2018-201D, U+2022, U+2026, U+20AC, U+2190,
+    U+2192;
+}
+
+html[data-modelo="chao"][data-tema] {
+  --font-display: "Fraunces Chao", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-rotulo: "Archivo Chao", "Arial", sans-serif;
+
+  --text-display: clamp(2.5rem, 1.25rem + 3.9vw, 5rem);
+  --text-display--line-height: 1;
+  --text-h2: clamp(2rem, 1.3rem + 2.5vw, 3.5rem);
+  --text-h2--line-height: 1.04;
+  --text-h3: clamp(1.45rem, 1.2rem + 0.9vw, 2rem);
+  --text-h3--line-height: 1.1;
+  --text-numero: clamp(3rem, 2rem + 3.6vw, 5.5rem);
+  --text-numero--line-height: 0.92;
+  --text-lead: clamp(1.125rem, 1.06rem + 0.3vw, 1.3rem);
+  --text-lead--line-height: 1.55;
+  --text-body: clamp(1.0625rem, 1.03rem + 0.16vw, 1.125rem);
+  --text-body--line-height: 1.65;
+
+  --radius-cartao: 0px;
+
+  /* acento padrão (sem paleta): a própria terra roxa */
+  --color-accent: #6e2f1f;
+  --color-accent-hover: color-mix(in oklab, var(--color-accent) 84%, black);
+  --color-on-accent: #faf5ec;
+  --color-apoio: var(--color-accent);
+
+  --ch-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ch-estrada: 0.375rem;
+}
+
+/* ---------- editorial: barro claro (padrão) ---------- */
+html[data-modelo="chao"][data-tema="editorial"] {
+  --color-canvas: #ebe0cf;
+  --color-carbon: #e1d4bf;
+  --color-panel: #f3ebdf;
+  --color-panel-hover: #ede3d4;
+  --color-hi: #1f1a16;
+  --color-mid: #4a4037;
+  --color-low: #5a4f45;
+  --color-line: rgb(31 26 22 / 0.18);
+  --color-line-2: rgb(31 26 22 / 0.34);
+  --color-invert: var(--color-canvas);
+  color-scheme: light;
+}
+
+/* ---------- marfim: cal, mais claro e mais frio ---------- */
+html[data-modelo="chao"][data-tema="marfim"] {
+  --color-canvas: #f4f0e8;
+  --color-carbon: #e9e3d8;
+  --color-panel: #faf8f3;
+  --color-panel-hover: #f1ece3;
+  --color-hi: #1f1b17;
+  --color-mid: #4a443d;
+  --color-low: #5b544c;
+  --color-line: rgb(31 27 23 / 0.16);
+  --color-line-2: rgb(31 27 23 / 0.32);
+  --color-invert: var(--color-canvas);
+  color-scheme: light;
+}
+
+/* ---------- noturno: grafite; os lotes seguem em terra e cerrado ---------- */
+html[data-modelo="chao"][data-tema="noturno"] {
+  --color-canvas: #1b1815;
+  --color-carbon: #231f1b;
+  --color-panel: #26221e;
+  --color-panel-hover: #2d2823;
+  --color-hi: #f4ede2;
+  --color-mid: #cbc1b4;
+  --color-low: #b3a99c;
+  --color-line: rgb(244 237 226 / 0.16);
+  --color-line-2: rgb(244 237 226 / 0.32);
+  --color-invert: var(--color-canvas);
+  color-scheme: dark;
+}
+
+/* ---------- tipografia ---------- */
+html[data-modelo="chao"] h1,
+html[data-modelo="chao"] h2,
+html[data-modelo="chao"] h3,
+html[data-modelo="chao"] h4 {
+  font-weight: 600;
+  font-variation-settings: "SOFT" 70;
+  letter-spacing: -0.022em;
+}
+
+html[data-modelo="chao"] .ch-rotulo {
+  font-family: var(--font-rotulo);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+html[data-modelo="chao"] .ch-enfase {
+  color: var(--ch-enfase);
+}
+
+html[data-modelo="chao"] .ch-num {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+html[data-modelo="chao"] ::selection {
+  background-color: var(--ch-palha, var(--color-accent));
+  color: #1c1814;
+}
+
+/* ---------- lotes ----------
+   O fundo e os tokens de texto de cada lote vêm de ui/EstiloLotes
+   (.ch-lote-terra…). Aqui só o comportamento comum. */
+html[data-modelo="chao"] .ch-lote {
+  position: relative;
+  isolation: isolate;
+}
+
+html[data-modelo="chao"] .ch-lote :focus-visible {
+  outline-color: var(--color-hi);
+}
+
+/* sulcos: a lavoura vista de cima, em linhas finas no tom do texto do
+   lote; o ângulo muda por lote (--ch-angulo) como talhões vizinhos */
+html[data-modelo="chao"] .ch-sulco::before {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  z-index: -1;
+  pointer-events: none;
+  /* o esmaecimento do alto é a própria cor do lote por cima das linhas
+     (uma camada de fundo a mais, sem mask-image, que custava uma camada de
+     composição por lote) */
+  background-image:
+    linear-gradient(to bottom, var(--ch-lote), transparent 70%),
+    repeating-linear-gradient(
+      var(--ch-angulo, 90deg),
+      color-mix(in oklab, var(--color-hi) 7%, transparent) 0 1px,
+      transparent 1px 11px
+    );
+}
+
+/* lote clicável: escurece 6% e a seta avança */
+html[data-modelo="chao"] .ch-lote-acao {
+  transition: background-color 0.45s var(--ch-ease);
+}
+
+@media (hover: hover) {
+  html[data-modelo="chao"] .ch-lote-acao:hover {
+    --ch-lote: var(--ch-lote-hover);
+    background-color: var(--ch-lote-hover);
+  }
+}
+
+html[data-modelo="chao"] .ch-seta-icone {
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.8'%3E%3Cpath d='M2 10h15M11.5 4.5 17 10l-5.5 5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition: translate 0.45s var(--ch-ease);
+}
+
+html[data-modelo="chao"] a:hover .ch-seta-icone,
+html[data-modelo="chao"] a:focus-visible .ch-seta-icone,
+html[data-modelo="chao"] .ch-lote-acao:hover .ch-seta-icone {
+  translate: 0.3rem 0;
+}
+
+/* botão: a cor que o lote escolheu (ui/lotes: acento, palha ou grafite,
+   o que se destacar); fora de lote, o acento da marca */
+html[data-modelo="chao"] .ch-botao {
+  background-color: var(--ch-botao, var(--color-accent));
+  color: var(--ch-botao-texto, var(--color-on-accent));
+  transition:
+    background-color 0.4s var(--ch-ease),
+    box-shadow 0.4s var(--ch-ease);
+}
+
+html[data-modelo="chao"] .ch-botao:hover {
+  background-color: color-mix(in oklab, var(--ch-botao, var(--color-accent)) 86%, black);
+}
+
+html[data-modelo="chao"] .ch-botao-contorno {
+  box-shadow: inset 0 0 0 1.5px var(--color-line-2);
+  color: var(--color-hi);
+  transition: box-shadow 0.4s var(--ch-ease);
+}
+
+html[data-modelo="chao"] .ch-botao-contorno:hover {
+  box-shadow: inset 0 0 0 1.5px var(--color-hi);
+}
+
+/* marco quadrado (item ativo do menu, situações) */
+html[data-modelo="chao"] .ch-marco {
+  background-color: var(--ch-enfase);
+}
+
+/* cerca entre as etapas do método: mourões e dois fios */
+html[data-modelo="chao"] .ch-cerca {
+  background-image:
+    linear-gradient(var(--color-line-2), var(--color-line-2)),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 18px,
+      var(--color-line-2) 18px 20px,
+      transparent 20px 28px,
+      var(--color-line-2) 28px 30px
+    );
+  background-size:
+    2px 100%,
+    12px 100%;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat-y;
+}
+
+html[data-modelo="chao"] .ch-cerca-x {
+  background-image:
+    linear-gradient(var(--color-line-2), var(--color-line-2)),
+    repeating-linear-gradient(
+      to right,
+      transparent 0 18px,
+      var(--color-line-2) 18px 20px,
+      transparent 20px 28px,
+      var(--color-line-2) 28px 30px
+    );
+  background-size:
+    100% 2px,
+    100% 12px;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat-x;
+}
+
+/* ---------- entrada do hero, em CSS (não espera hidratação) ----------
+   Os lotes encaixam: a foto chega 24px da direita, a faixa de palha 12px de
+   baixo, o texto em cascata. Só transform no lote da foto (nada de
+   opacidade no LCP). */
+@keyframes ch-encaixa-x {
+  from {
+    transform: translateX(1.5rem);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes ch-encaixa-y {
+  from {
+    transform: translateY(0.75rem);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes ch-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html[data-modelo="chao"] .ch-hero-foto {
+  animation: ch-encaixa-x 0.9s var(--ch-ease) both;
+}
+
+html[data-modelo="chao"] .ch-hero-faixa {
+  animation: ch-encaixa-y 0.8s var(--ch-ease) 0.15s both;
+}
+
+html[data-modelo="chao"] .ch-entra {
+  animation: ch-sobe 0.7s var(--ch-ease) both;
+  animation-delay: calc(0.04s + 0.06s * var(--i, 0));
+}
+
+/* ---------- entrada ao rolar (ui/Revela) ----------
+   Os lotes de uma grade entram deslizando pouco, em cascata pela ordem,
+   como peças encaixando. */
+html[data-modelo="chao"] .ch-revela,
+html[data-modelo="chao"] .ch-grupo > .ch-item {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 0.7s var(--ch-ease),
+    transform 0.8s var(--ch-ease);
+  transition-delay: var(--ch-atraso, 0s);
+}
+
+html[data-modelo="chao"] .ch-revela[data-visto],
+html[data-modelo="chao"] .ch-grupo[data-visto] > .ch-item {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-modelo="chao"] .ch-grupo > .ch-item:nth-child(2) {
+  --ch-atraso: 0.07s;
+}
+html[data-modelo="chao"] .ch-grupo > .ch-item:nth-child(3) {
+  --ch-atraso: 0.14s;
+}
+html[data-modelo="chao"] .ch-grupo > .ch-item:nth-child(4) {
+  --ch-atraso: 0.21s;
+}
+html[data-modelo="chao"] .ch-grupo > .ch-item:nth-child(5) {
+  --ch-atraso: 0.28s;
+}
+html[data-modelo="chao"] .ch-grupo > .ch-item:nth-child(n + 6) {
+  --ch-atraso: 0.35s;
+}
+
+html:not(.js) .ch-revela,
+html:not(.js) .ch-grupo > .ch-item {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* menu compacto: o lote de terra desce */
+@keyframes ch-abre-menu {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+html[data-modelo="chao"] .ch-menu {
+  animation: ch-abre-menu 0.55s var(--ch-ease) both;
+}
+
+html[data-modelo="chao"] .ch-menu-item {
+  animation: ch-sobe 0.5s var(--ch-ease) both;
+  animation-delay: calc(0.15s + 0.05s * var(--i, 0));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-modelo="chao"] .ch-hero-foto,
+  html[data-modelo="chao"] .ch-hero-faixa,
+  html[data-modelo="chao"] .ch-entra,
+  html[data-modelo="chao"] .ch-menu,
+  html[data-modelo="chao"] .ch-menu-item {
+    animation: none;
+  }
+
+  html[data-modelo="chao"] .ch-revela,
+  html[data-modelo="chao"] .ch-grupo > .ch-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html[data-modelo="chao"] .ch-seta-icone {
+    transition: none;
+  }
+}
+
+/* perguntas: abertura animada onde o navegador interpola height: auto */
+html[data-modelo="chao"] {
+  interpolate-size: allow-keywords;
+}
+
+html[data-modelo="chao"] .ch-pergunta::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.45s var(--ch-ease),
+    content-visibility 0.45s allow-discrete;
+}
+
+html[data-modelo="chao"] .ch-pergunta[open]::details-content {
+  block-size: auto;
+}
+
+@supports not (interpolate-size: allow-keywords) {
+  html[data-modelo="chao"] .ch-pergunta::details-content {
+    block-size: auto;
+    transition: none;
+  }
+}
+
+/* seções fora da tela não pagam estilo nem layout no carregamento */
+html[data-modelo="chao"] main > section:not(:first-child) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* no grafite o acento padrão (terra) quase some como anel de foco: palha */
+html[data-modelo="chao"][data-tema="noturno"] :focus-visible {
+  outline-color: var(--ch-palha);
+}

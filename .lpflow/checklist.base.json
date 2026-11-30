@@ -1,0 +1,291 @@
+{
+  "specVersion": "1.0.0",
+  "geradoPor": "lp-template@0.1.0 (scripts/extrair-base.mjs)",
+  "geradoEm": "2026-09-26T21:38:43.462Z",
+  "conceito": {
+    "template": "lp-template@0.1.0"
+  },
+  "blocos": {
+    "reutilizados": [
+      {
+        "nome": "secao Contato",
+        "path": "src/modelos/base/secoes/Contato.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Credenciais",
+        "path": "src/modelos/base/secoes/Credenciais.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Depoimentos",
+        "path": "src/modelos/base/secoes/Depoimentos.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Destaque",
+        "path": "src/modelos/base/secoes/Destaque.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Diferenciais",
+        "path": "src/modelos/base/secoes/Diferenciais.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Faq",
+        "path": "src/modelos/base/secoes/Faq.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Frentes",
+        "path": "src/modelos/base/secoes/Frentes.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Hero",
+        "path": "src/modelos/base/secoes/Hero.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Metodo",
+        "path": "src/modelos/base/secoes/Metodo.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Numeros",
+        "path": "src/modelos/base/secoes/Numeros.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao ParaQuem",
+        "path": "src/modelos/base/secoes/ParaQuem.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Sobre",
+        "path": "src/modelos/base/secoes/Sobre.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Unidades",
+        "path": "src/modelos/base/secoes/Unidades.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "Header",
+        "path": "src/modelos/base/Header.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "Footer",
+        "path": "src/modelos/base/Footer.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "JsonLd",
+        "path": "src/components/JsonLd.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "SkipLink",
+        "path": "src/components/SkipLink.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "WhatsAppFlutuante",
+        "path": "src/components/WhatsAppFlutuante.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "ui Botao",
+        "path": "src/ui/Botao.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "ui Cartao",
+        "path": "src/ui/Cartao.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "ui Acordeao",
+        "path": "src/ui/Acordeao.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "ui Contador",
+        "path": "src/ui/Contador.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "ui Reveal",
+        "path": "src/ui/Reveal.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "ui Parallax",
+        "path": "src/ui/Parallax.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "ui Figura",
+        "path": "src/ui/Figura.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "ui FundoImagem",
+        "path": "src/ui/FundoImagem.tsx",
+        "origem": "lp-template"
+      }
+    ],
+    "criados": [],
+    "sugeridos": []
+  },
+  "itens": [
+    {
+      "id": "sem.contraste-aa",
+      "status": "ok",
+      "metodo": "atestado",
+      "verificadoEm": "2026-09-26T21:37:31.813Z",
+      "verificadoPor": "template",
+      "evidencia": {
+        "texto": "Pares de texto medidos nos três temas em src/lib/contraste.ts e scripts/validar-conteudo.ts: hi sobre canvas 14.9:1 (editorial), 15.6:1 (noturno), 15.3:1 (marfim); mid e low acima de 6:1 nas três superfícies; on-accent sobre accent acima de 7:1. Sobre foto, o hero e o destaque usam véu de color-mix ancorado na base (globals.css .veu-hero) e camada dupla em FundoImagem, que garantem o pior pixel independentemente da foto. A paleta do cliente só troca accent, canvas e hi e é recusada abaixo de 4.5:1.",
+        "refs": [
+          "src/lib/contraste.ts:L1",
+          "scripts/validar-conteudo.ts:L20",
+          "src/app/globals.css:L120",
+          "src/ui/FundoImagem.tsx:L30",
+          "[U9]"
+        ]
+      }
+    },
+    {
+      "id": "resp.mobile-first",
+      "status": "ok",
+      "metodo": "atestado",
+      "verificadoEm": "2026-09-26T21:37:31.854Z",
+      "verificadoPor": "template",
+      "evidencia": {
+        "texto": "Cada seção nasce em uma coluna e ganha grade a partir de sm/lg/xl (grid-cols por breakpoint em src/modelos/base/secoes/*). Menu compacto abaixo de lg com dialog, inert e Escape (Header.tsx); CTA flutuante entra depois do hero e sai no rodapé (WhatsAppFlutuante.tsx); hero em 100svh com título em duas linhas de até 26 caracteres, limite imposto pelo schema para caber em 375px. [U9] alvos de 44px em Botao e Header.",
+        "refs": [
+          "[U9]",
+          "src/modelos/base/Header.tsx:L1",
+          "src/components/WhatsAppFlutuante.tsx:L1",
+          "src/modelos/base/secoes/Hero.tsx:L1",
+          "src/conteudo/schema.ts:L60"
+        ]
+      }
+    },
+    {
+      "id": "ux.dobra",
+      "status": "ok",
+      "metodo": "atestado",
+      "verificadoEm": "2026-09-26T21:37:31.889Z",
+      "verificadoPor": "template",
+      "evidencia": {
+        "texto": "[U20] Acima da dobra em 375 e 1440: a marca no cabeçalho fixo (Marca.tsx), a proposta em uma frase (h1 de duas linhas + subtítulo de até 180 caracteres) e a ação primária (Botao com origem hero). O hero ocupa 100svh e o conteúdo fica ancorado na base com o véu opaco, sem falso piso: a próxima seção começa logo abaixo, sem faixa vazia.",
+        "refs": [
+          "[U20]",
+          "src/modelos/base/secoes/Hero.tsx:L17",
+          "src/ui/Marca.tsx:L1",
+          "src/conteudo/schema.ts:L60"
+        ]
+      }
+    },
+    {
+      "id": "ux.ponto-focal",
+      "status": "ok",
+      "metodo": "atestado",
+      "verificadoEm": "2026-09-26T21:37:31.925Z",
+      "verificadoPor": "template",
+      "evidencia": {
+        "texto": "[T1] Squint test aplicado seção a seção no conteúdo de exemplo: hero (h1 display), frentes (grade de cartões iguais, um CTA por cartão em link-regua e nenhum botão cheio), números (quatro valores em text-numero), sobre (retrato), destaque (frase única sobre foto), contato (painel de vidro com um botão primário). [U15] só um elemento de destaque máximo por tela: o botão accent aparece uma vez por seção.",
+        "refs": [
+          "[T1]",
+          "[U15]",
+          "src/modelos/base/secoes/Frentes.tsx:L1",
+          "src/modelos/base/secoes/Destaque.tsx:L1",
+          "src/modelos/base/secoes/Contato.tsx:L1"
+        ]
+      }
+    },
+    {
+      "id": "ux.5s",
+      "status": "ok",
+      "metodo": "atestado",
+      "verificadoEm": "2026-09-26T21:37:31.960Z",
+      "verificadoPor": "template",
+      "evidencia": {
+        "texto": "[T3] Teste dos 5 segundos com o conteúdo de exemplo: do que trata? Direito previdenciário com análise do caso antes do pedido ao INSS (h1 'Seu direito no INSS, analisado antes' + subtítulo). Qual era a ação? Falar no WhatsApp para analisar o caso (botão do hero). A resposta bate com a tese do briefing, e o schema obriga hero.subtitulo e cta.rotulo a dizerem isso em toda página gerada.",
+        "refs": [
+          "[T3]",
+          "src/modelos/base/secoes/Hero.tsx:L27",
+          "conteudo.exemplo.json:L1"
+        ]
+      }
+    },
+    {
+      "id": "ux.grayscale",
+      "status": "ok",
+      "metodo": "atestado",
+      "verificadoEm": "2026-09-26T21:37:31.999Z",
+      "verificadoPor": "template",
+      "evidencia": {
+        "texto": "[T4] Em escala de cinza o CTA segue o mais forte nos três temas: accent é a cor de maior contraste contra canvas (verde-escuro sobre marfim, prata sobre preto, vinho sobre marfim) e o botão é o único bloco cheio da seção. Estado ativo do menu e foco usam borda e outline, não só cor (aria-current com border-accent, :focus-visible com outline de 2px).",
+        "refs": [
+          "[T4]",
+          "src/temas/editorial.css:L1",
+          "src/temas/noturno.css:L1",
+          "src/temas/marfim.css:L1",
+          "src/app/globals.css:L96"
+        ]
+      }
+    },
+    {
+      "id": "ux.nielsen",
+      "status": "ok",
+      "metodo": "atestado",
+      "verificadoEm": "2026-09-26T21:37:32.040Z",
+      "verificadoPor": "template",
+      "evidencia": {
+        "texto": "Heurísticas aplicadas: [U10] Hick, um CTA primário por seção e navegação de 6 itens (schema limita navegacao a 7); visibilidade do estado do sistema, seção ativa destacada no menu por IntersectionObserver e acordeão com aria-expanded; consistência e padrões, todo CTA abre WhatsApp com mensagem por origem (linkWhatsApp em carregar.ts); prevenção de erro, links externos com rel noopener e mailto/wa.me válidos medidos em ux.cta-funciona; flexibilidade, skip-link e navegação por teclado com foco visível.",
+        "refs": [
+          "[U10]",
+          "src/modelos/base/Header.tsx:L40",
+          "src/ui/Acordeao.tsx:L1",
+          "src/conteudo/carregar.ts:L20",
+          "src/components/SkipLink.tsx:L1"
+        ]
+      }
+    },
+    {
+      "id": "ux.autonomia-secao",
+      "status": "ok",
+      "metodo": "atestado",
+      "verificadoEm": "2026-09-26T21:37:32.074Z",
+      "verificadoPor": "template",
+      "evidencia": {
+        "texto": "Cada seção se sustenta sozinha: título próprio (TituloSecao) que nomeia o assunto, corpo que não depende da seção anterior e CTA próprio com mensagem de WhatsApp específica da origem, então quem chega por âncora ou rolando rápido entende e age sem voltar. [U10] mantém um CTA por seção.",
+        "refs": [
+          "[U10]",
+          "src/ui/TituloSecao.tsx:L1",
+          "src/conteudo/carregar.ts:L20"
+        ]
+      }
+    },
+    {
+      "id": "entrega.acessos",
+      "status": "bloqueado-cliente",
+      "metodo": "atestado",
+      "verificadoEm": "2026-09-26T21:37:32.124Z",
+      "verificadoPor": "template",
+      "justificativa": "Template de referência: não há cliente. Nos repos gerados o worker marca este item pelos verdicts dos campos de acesso da task do ClickUp em 26/09/2026.",
+      "evidencia": {
+        "texto": "Prova do template, sem cliente real; item herdado é sobrescrito pelo worker a cada repo gerado.",
+        "refs": [
+          "scripts/provar-template.mjs:L1"
+        ]
+      }
+    }
+  ]
+}

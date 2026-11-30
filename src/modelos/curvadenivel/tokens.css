@@ -1,0 +1,604 @@
+/* ============================================================
+   Modelo "curvadenivel": cartografia para advocacia agrária, fundiária,
+   ambiental, imobiliária e de regularização. A terra desenhada em
+   linhas, não fotografada: curvas de nível geradas por semente (o nome
+   do escritório) no hero, no destaque, no sobre e no mapa do contato;
+   pictogramas de levantamento nas frentes; escala gráfica nos números.
+
+   Vozes: Instrument Sans 500 com tracking negativo nos títulos, Manrope
+   no corpo e IBM Plex Mono 500 só no dado de medição (inscrição, sede,
+   coordenada, etapa).
+
+   Contrato de cor: a mata (--cn-mata) é a faixa escura e vira a
+   tema.paleta.escura da marca (html[data-marca]); a sépia das curvas e
+   dos rótulos é o apoio (tema.paleta.apoio); o acento é o botão. O papel
+   e os neutros puxam um pouco da mata, para a página inteira mudar de
+   tom com a marca. Azul de hidrografia só no rio do mapa.
+
+   Especificidade (0,2,1) em html[data-modelo][data-tema] para vencer os
+   temas sem depender da ordem dos imports. A paleta do cliente entra
+   inline no <html> e vence tudo.
+   ============================================================ */
+
+/* Instrument Sans e Manrope (OFL, fonte/OFL-*.txt) recortadas para este
+   modelo: só o latim do português e os pesos que a página usa, estáticos
+   (fonttools varLib.instancer + pyftsubset). O LCP é texto (título e
+   subtítulo do hero), então a fonte pesa no LCP: de 55 KB (os dois
+   arquivos variáveis do fontsource) para 28 KB pré-carregados
+   (ui/PreloadFontes). Instrument Sans só em 500 (títulos, números e o nome
+   no cabeçalho); Manrope em 400 (corpo) e 600 (botões e menu). */
+@font-face {
+  font-family: "Instrument Sans Curva";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 500;
+  src: url("./fonte/instrument-sans-curva-500.woff2") format("woff2");
+  unicode-range:
+    U+0020-007E, U+00A0-00FF, U+00B7, U+2009, U+2013-2014, U+2018-201D, U+2022, U+2026, U+20AC,
+    U+2190, U+2192;
+}
+
+@font-face {
+  font-family: "Manrope Curva";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("./fonte/manrope-curva-400.woff2") format("woff2");
+  unicode-range:
+    U+0020-007E, U+00A0-00FF, U+00B7, U+2009, U+2013-2014, U+2018-201D, U+2022, U+2026, U+20AC,
+    U+2190, U+2192;
+}
+
+@font-face {
+  font-family: "Manrope Curva";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("./fonte/manrope-curva-600.woff2") format("woff2");
+  unicode-range:
+    U+0020-007E, U+00A0-00FF, U+00B7, U+2009, U+2013-2014, U+2018-201D, U+2022, U+2026, U+20AC,
+    U+2190, U+2192;
+}
+
+html[data-modelo="curvadenivel"][data-tema] {
+  --font-display: "Instrument Sans Curva", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Manrope Curva", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --text-display: clamp(2.5rem, 1.45rem + 3.9vw, 4.75rem);
+  --text-display--line-height: 1;
+  --text-h2: clamp(2rem, 1.3rem + 2.5vw, 3.5rem);
+  --text-h2--line-height: 1.04;
+  --text-h3: clamp(1.3rem, 1.15rem + 0.55vw, 1.625rem);
+  --text-h3--line-height: 1.18;
+  --text-numero: clamp(3rem, 2rem + 3.6vw, 5.25rem);
+  --text-numero--line-height: 0.95;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+  --text-lead--line-height: 1.55;
+  --text-body: clamp(1.0625rem, 1.03rem + 0.16vw, 1.125rem);
+  --text-body--line-height: 1.68;
+  --cn-text-mono: 0.8125rem;
+  --cn-text-frase: clamp(2.125rem, 1.2rem + 3.4vw, 4.5rem);
+
+  --radius-cartao: 2px;
+
+  /* mata, sépia e água: a carta topográfica */
+  --cn-mata: #1e3b2f;
+  --cn-agua: #2f6f8f;
+  --color-apoio: #8a6d3b;
+  /* acento padrão (sem paleta do cliente): a própria mata */
+  --color-accent: #1e3b2f;
+  --color-accent-hover: color-mix(in oklab, var(--color-accent) 80%, black);
+  --color-on-accent: #f3f3ec;
+
+  --cn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cn-ease-traco: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* a faixa escura da marca é a mata */
+html[data-modelo="curvadenivel"][data-tema][data-marca] {
+  --cn-mata: var(--color-marca-escura);
+}
+
+/* ---------- editorial: papel de carta topográfica (padrão) ---------- */
+html[data-modelo="curvadenivel"][data-tema="editorial"],
+html[data-modelo="curvadenivel"][data-tema="marfim"] {
+  --color-canvas: color-mix(in oklab, var(--cn-mata) 4%, #f0f1e9);
+  --color-carbon: color-mix(in oklab, var(--cn-mata) 8%, #e6e8de);
+  --color-panel: color-mix(in oklab, var(--cn-mata) 2%, #f7f8f2);
+  --color-panel-hover: color-mix(in oklab, var(--cn-mata) 6%, #eceee5);
+  --color-hi: color-mix(in oklab, var(--cn-mata) 30%, #101412);
+  --color-mid: color-mix(in oklab, var(--cn-mata) 22%, #3a3f3b);
+  --color-low: color-mix(in oklab, var(--cn-mata) 18%, #525853);
+  --color-line: color-mix(in oklab, var(--color-hi) 15%, transparent);
+  --color-line-2: color-mix(in oklab, var(--color-hi) 30%, transparent);
+  --color-invert: var(--color-canvas);
+  /* sépia legível como texto pequeno sobre o papel */
+  --cn-apoio-texto: color-mix(in oklab, var(--color-apoio) 58%, var(--color-hi));
+  /* curvas sobre o papel */
+  --cn-curva: color-mix(in oklab, var(--cn-mata) 22%, transparent);
+  --cn-curva-destaque: var(--color-apoio);
+  /* superfície da mata (hero, destaque, rodapé, menu) */
+  --cn-superficie: var(--cn-mata);
+  color-scheme: light;
+}
+
+/* ---------- noturno: mata quase preta, curvas em sépia clara ---------- */
+html[data-modelo="curvadenivel"][data-tema="noturno"] {
+  --color-canvas: color-mix(in oklab, var(--cn-mata) 22%, #0b100d);
+  --color-carbon: color-mix(in oklab, var(--cn-mata) 30%, #0e1511);
+  --color-panel: color-mix(in oklab, var(--cn-mata) 34%, #111a15);
+  --color-panel-hover: color-mix(in oklab, var(--cn-mata) 42%, #15201a);
+  --color-hi: #eef0e7;
+  --color-mid: #c4cbc2;
+  --color-low: #a5aea6;
+  --color-line: rgb(238 240 231 / 0.15);
+  --color-line-2: rgb(238 240 231 / 0.3);
+  --color-invert: var(--color-canvas);
+  --cn-apoio-texto: color-mix(in oklab, var(--color-apoio) 50%, #ffffff);
+  --cn-curva: rgb(238 240 231 / 0.13);
+  --cn-curva-destaque: color-mix(in oklab, var(--color-apoio) 62%, #ffffff);
+  --cn-superficie: color-mix(in oklab, var(--cn-mata) 62%, #0b110e);
+  color-scheme: dark;
+}
+
+/* ---------- superfície da mata ----------
+   Redefine os semânticos: tudo dentro usa as mesmas classes. */
+html[data-modelo="curvadenivel"] [data-inverso] {
+  --color-canvas: var(--cn-superficie);
+  --color-carbon: color-mix(in oklab, var(--cn-superficie) 88%, #ffffff);
+  --color-panel: color-mix(in oklab, var(--cn-superficie) 92%, #ffffff);
+  --color-panel-hover: color-mix(in oklab, var(--cn-superficie) 85%, #ffffff);
+  --color-hi: #f3f3ec;
+  --color-mid: #cdd3cb;
+  --color-low: #b3bbb3;
+  --color-line: rgb(243 243 236 / 0.17);
+  --color-line-2: rgb(243 243 236 / 0.34);
+  --cn-apoio-texto: color-mix(in oklab, var(--color-apoio) 45%, #ffffff);
+  --cn-curva: rgb(243 243 236 / 0.13);
+  --cn-curva-destaque: color-mix(in oklab, var(--color-apoio) 62%, #ffffff);
+  background-color: var(--cn-superficie);
+  color: var(--color-mid);
+}
+
+html[data-modelo="curvadenivel"] [data-inverso] :focus-visible {
+  outline-color: var(--color-hi);
+}
+
+/* ---------- tipografia ---------- */
+html[data-modelo="curvadenivel"] h1,
+html[data-modelo="curvadenivel"] h2,
+html[data-modelo="curvadenivel"] h3,
+html[data-modelo="curvadenivel"] h4 {
+  font-weight: 500;
+  letter-spacing: -0.028em;
+}
+
+html[data-modelo="curvadenivel"] h1 {
+  letter-spacing: -0.038em;
+}
+
+html[data-modelo="curvadenivel"] .cn-mono {
+  font-family: var(--font-mono);
+  font-size: var(--cn-text-mono);
+  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+html[data-modelo="curvadenivel"] .cn-apoio {
+  color: var(--cn-apoio-texto);
+}
+
+html[data-modelo="curvadenivel"] .cn-num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+html[data-modelo="curvadenivel"] ::selection {
+  background-color: var(--cn-curva-destaque);
+  color: #101412;
+}
+
+/* ---------- curvas de nível ---------- */
+html[data-modelo="curvadenivel"] .cn-curvas {
+  stroke: var(--cn-curva);
+}
+
+html[data-modelo="curvadenivel"] .cn-curva-destaque {
+  stroke: var(--cn-curva-destaque);
+}
+
+html[data-modelo="curvadenivel"] .cn-agua {
+  stroke: var(--cn-agua);
+}
+
+html[data-modelo="curvadenivel"] [data-inverso] .cn-agua,
+html[data-modelo="curvadenivel"][data-tema="noturno"] .cn-agua {
+  stroke: color-mix(in oklab, var(--cn-agua) 60%, #ffffff);
+}
+
+/* respiração: 1 a 2 px em 12 s, só transform; as camadas andam em
+   sentidos opostos, então o relevo parece assentar e não deslizar */
+@keyframes cn-respira {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(1.5px, -1px, 0);
+  }
+}
+
+@keyframes cn-respira-2 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-1px, 1.5px, 0);
+  }
+}
+
+html[data-modelo="curvadenivel"] .cn-respira {
+  animation: cn-respira 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+html[data-modelo="curvadenivel"] .cn-respira-2 {
+  animation: cn-respira-2 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* a linha de destaque do hero se desenha uma vez na chegada (CSS puro, não
+   espera hidratação); o resto do relevo já está lá */
+@keyframes cn-desenha {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+html[data-modelo="curvadenivel"] .cn-desenha-entrada {
+  stroke-dasharray: 1;
+  animation: cn-desenha 1.6s var(--cn-ease-traco) 0.2s both;
+}
+
+/* ---------- pictogramas que se desenham ao entrar ----------
+   pathLength=1 em cada traço; o observador único (ui/useAbertura) põe
+   data-visto no grupo quando ele entra na tela. */
+html[data-modelo="curvadenivel"] .cn-picto :is(path, circle, rect, line, polyline, polygon) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.1s var(--cn-ease-traco);
+}
+
+html[data-modelo="curvadenivel"]
+  [data-visto]
+  .cn-picto
+  :is(path, circle, rect, line, polyline, polygon),
+html[data-modelo="curvadenivel"]
+  .cn-picto[data-visto]
+  :is(path, circle, rect, line, polyline, polygon) {
+  stroke-dashoffset: 0;
+}
+
+html[data-modelo="curvadenivel"] .cn-picto :nth-child(2) {
+  transition-delay: 0.12s;
+}
+html[data-modelo="curvadenivel"] .cn-picto :nth-child(3) {
+  transition-delay: 0.24s;
+}
+html[data-modelo="curvadenivel"] .cn-picto :nth-child(n + 4) {
+  transition-delay: 0.36s;
+}
+
+html:not(.js) .cn-picto :is(path, circle, rect, line, polyline, polygon) {
+  stroke-dashoffset: 0 !important;
+}
+
+/* ---------- escala gráfica (números) ---------- */
+html[data-modelo="curvadenivel"] .cn-escala {
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1.2s var(--cn-ease-traco);
+}
+
+html[data-modelo="curvadenivel"] [data-visto] .cn-escala {
+  transform: none;
+}
+
+html:not(.js) .cn-escala {
+  transform: none !important;
+}
+
+html[data-modelo="curvadenivel"] .cn-escala-trecho {
+  border: 1px solid currentColor;
+}
+
+html[data-modelo="curvadenivel"] .cn-escala-trecho:nth-child(odd) {
+  background-color: currentColor;
+}
+
+/* ---------- trilha do método, desenhada pela rolagem ---------- */
+html[data-modelo="curvadenivel"] .cn-trilha-y {
+  background-image: radial-gradient(circle, currentColor 1.3px, transparent 1.8px);
+  background-size: 4px 11px;
+  background-repeat: repeat-y;
+  background-position: center top;
+}
+
+@keyframes cn-trilha-x {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes cn-trilha-y {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  html[data-modelo="curvadenivel"] .cn-percorre-x {
+    animation: cn-trilha-x linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 55%;
+  }
+
+  html[data-modelo="curvadenivel"] .cn-percorre-y {
+    animation: cn-trilha-y linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 70%;
+  }
+}
+
+/* ---------- foto na lupa (hero) ---------- */
+@keyframes cn-foca {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: none;
+  }
+}
+
+html[data-modelo="curvadenivel"] .cn-lupa img {
+  animation: cn-foca 1.4s var(--cn-ease) 0.1s both;
+}
+
+/* ---------- entrada do hero, em CSS puro ---------- */
+@keyframes cn-subir {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html[data-modelo="curvadenivel"] .cn-entra {
+  animation: cn-subir 0.7s var(--cn-ease) both;
+  animation-delay: calc(0.06s + 0.06s * var(--i, 0));
+}
+
+/* ---------- entrada ao rolar (ui/Revela), sem framer-motion ---------- */
+html[data-modelo="curvadenivel"] .cn-revela,
+html[data-modelo="curvadenivel"] .cn-grupo > .cn-item {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 0.8s var(--cn-ease),
+    transform 0.8s var(--cn-ease);
+  transition-delay: var(--cn-atraso, 0s);
+}
+
+html[data-modelo="curvadenivel"] .cn-revela[data-visto],
+html[data-modelo="curvadenivel"] .cn-grupo[data-visto] > .cn-item {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-modelo="curvadenivel"] .cn-grupo > .cn-item:nth-child(2) {
+  --cn-atraso: 0.08s;
+}
+html[data-modelo="curvadenivel"] .cn-grupo > .cn-item:nth-child(3) {
+  --cn-atraso: 0.16s;
+}
+html[data-modelo="curvadenivel"] .cn-grupo > .cn-item:nth-child(4) {
+  --cn-atraso: 0.24s;
+}
+html[data-modelo="curvadenivel"] .cn-grupo > .cn-item:nth-child(5) {
+  --cn-atraso: 0.32s;
+}
+html[data-modelo="curvadenivel"] .cn-grupo > .cn-item:nth-child(n + 6) {
+  --cn-atraso: 0.4s;
+}
+
+html:not(.js) .cn-revela,
+html:not(.js) .cn-grupo > .cn-item {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ---------- movimento reduzido: tudo nasce pronto e parado ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-modelo="curvadenivel"] .cn-respira,
+  html[data-modelo="curvadenivel"] .cn-respira-2,
+  html[data-modelo="curvadenivel"] .cn-desenha-entrada,
+  html[data-modelo="curvadenivel"] .cn-lupa img,
+  html[data-modelo="curvadenivel"] .cn-entra,
+  html[data-modelo="curvadenivel"] .cn-percorre-x,
+  html[data-modelo="curvadenivel"] .cn-percorre-y,
+  html[data-modelo="curvadenivel"] .cn-menu,
+  html[data-modelo="curvadenivel"] .cn-menu-item {
+    animation: none;
+  }
+
+  html[data-modelo="curvadenivel"] .cn-desenha-entrada {
+    stroke-dasharray: none;
+  }
+
+  html[data-modelo="curvadenivel"] .cn-picto :is(path, circle, rect, line, polyline, polygon) {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  html[data-modelo="curvadenivel"] .cn-escala {
+    transform: none;
+    transition: none;
+  }
+
+  html[data-modelo="curvadenivel"] .cn-revela,
+  html[data-modelo="curvadenivel"] .cn-grupo > .cn-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- fichas das frentes: malha de quadrícula ---------- */
+html[data-modelo="curvadenivel"] .cn-quadricula {
+  border-top: 1px solid var(--color-line);
+  border-left: 1px solid var(--color-line);
+}
+
+html[data-modelo="curvadenivel"] .cn-quadricula > * {
+  border-right: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+html[data-modelo="curvadenivel"] .cn-ficha {
+  transition: background-color 0.5s var(--cn-ease);
+}
+
+@media (hover: hover) {
+  html[data-modelo="curvadenivel"] .cn-ficha:hover {
+    background-color: var(--color-panel);
+  }
+}
+
+/* ---------- seta (máscara, sem SVG repetido no HTML) ---------- */
+html[data-modelo="curvadenivel"] .cn-seta-icone {
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4'%3E%3Cpath d='M1.5 8h12M9 3.5 13.5 8 9 12.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+html[data-modelo="curvadenivel"] .cn-seta {
+  transition: translate 0.4s var(--cn-ease);
+}
+
+html[data-modelo="curvadenivel"] a:hover .cn-seta,
+html[data-modelo="curvadenivel"] a:focus-visible .cn-seta {
+  translate: 0.25rem 0;
+}
+
+/* ---------- perguntas: abertura animada onde há interpolate-size ---------- */
+html[data-modelo="curvadenivel"] {
+  interpolate-size: allow-keywords;
+}
+
+html[data-modelo="curvadenivel"] .cn-pergunta::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.5s var(--cn-ease),
+    content-visibility 0.5s allow-discrete;
+}
+
+html[data-modelo="curvadenivel"] .cn-pergunta[open]::details-content {
+  block-size: auto;
+}
+
+@supports not (interpolate-size: allow-keywords) {
+  html[data-modelo="curvadenivel"] .cn-pergunta::details-content {
+    block-size: auto;
+    transition: none;
+  }
+}
+
+/* ---------- menu compacto ---------- */
+@keyframes cn-abrir-menu {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+html[data-modelo="curvadenivel"] .cn-menu {
+  animation: cn-abrir-menu 0.55s var(--cn-ease-traco) both;
+}
+
+html[data-modelo="curvadenivel"] .cn-menu-item {
+  animation: cn-subir 0.5s var(--cn-ease) both;
+  animation-delay: calc(0.16s + 0.05s * var(--i, 0));
+}
+
+html[data-modelo="curvadenivel"] .cn-sobre-mata {
+  color: #f3f3ec;
+}
+
+/* Seções fora da primeira tela não pagam estilo nem layout no
+   carregamento; o tamanho lembrado ("auto") evita salto ao rolar. */
+html[data-modelo="curvadenivel"] main > section:not(:first-child) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+}
+
+/* ---------- botões ---------- */
+html[data-modelo="curvadenivel"] .cn-botao-cheio {
+  border-color: transparent;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+html[data-modelo="curvadenivel"] .cn-botao-cheio:hover {
+  background-color: var(--color-accent-hover);
+}
+
+/* sobre a mata e no noturno: papel tingido do acento, texto quase preto */
+html[data-modelo="curvadenivel"] [data-inverso] .cn-botao-cheio,
+html[data-modelo="curvadenivel"][data-tema="noturno"] .cn-botao-cheio {
+  background-color: color-mix(in oklab, var(--color-accent) 14%, #f3f3ec);
+  color: #101412;
+}
+
+html[data-modelo="curvadenivel"] [data-inverso] .cn-botao-cheio:hover,
+html[data-modelo="curvadenivel"][data-tema="noturno"] .cn-botao-cheio:hover {
+  background-color: #ffffff;
+}
+
+html[data-modelo="curvadenivel"] .cn-botao-contorno {
+  border-color: var(--color-line-2);
+  color: var(--color-hi);
+}
+
+html[data-modelo="curvadenivel"] .cn-botao-contorno:hover {
+  border-color: var(--color-hi);
+  background-color: var(--color-panel-hover);
+}
+
+/* traço de destaque dos pictogramas, na sépia */
+html[data-modelo="curvadenivel"] .cn-apoio-traco {
+  stroke: var(--cn-curva-destaque);
+}
+
+/* a cota de destaque sobre o texto do hero e do destaque fica mais baixa */
+html[data-modelo="curvadenivel"] .cn-destaque-suave {
+  stroke-opacity: 0.6;
+}

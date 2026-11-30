@@ -1,0 +1,553 @@
+{
+  "versao": 1,
+  "site": {
+    "url": "https://lp-template-chao.vercel.app",
+    "slug": "lp-template-chao"
+  },
+  "escritorio": {
+    "nome": "Bastos Rezende Advocacia",
+    "nomeCurto": "Bastos Rezende",
+    "advogado": {
+      "nome": "Marina Bastos Rezende",
+      "tratamento": "Advogada",
+      "oab": {
+        "numero": "148.327",
+        "uf": "MG"
+      },
+      "tempoExperiencia": "15 anos em imóveis e terra"
+    },
+    "areas": [
+      "Direito Imobiliário",
+      "Direito Agrário",
+      "Direito Condominial",
+      "Inventário e partilha de imóveis",
+      "Regularização fundiária"
+    ]
+  },
+  "contato": {
+    "whatsappE164": "+5534999990000",
+    "telefoneExibicao": "(34) 99999-0000",
+    "email": "contato@bastosrezende.adv.br",
+    "instagramUsuario": "@bastosrezende.adv",
+    "endereco": {
+      "logradouro": "Avenida Rondon Pacheco, 4600, sala 1203",
+      "bairro": "Tibery",
+      "cidade": "Uberlândia",
+      "uf": "MG",
+      "cep": "38405-142"
+    },
+    "atendimentoOnline": true
+  },
+  "seo": {
+    "titulo": "Advocacia imobiliária e agrária em Uberlândia",
+    "descricao": "Inventário de imóveis, usucapião, contratos rurais, regularização e condomínio. Atendimento em Uberlândia, no Triângulo Mineiro e online.",
+    "palavrasChave": [
+      "advogada imobiliária Uberlândia",
+      "direito agrário",
+      "usucapião",
+      "inventário de imóveis",
+      "arrendamento rural",
+      "advocacia condominial",
+      "regularização fundiária"
+    ]
+  },
+  "tema": {
+    "id": "editorial"
+  },
+  "whatsapp": {
+    "padrao": "Olá! Vim pelo site do escritório e gostaria de falar sobre um imóvel.",
+    "porOrigem": {
+      "header": "Olá! Vim pelo site e gostaria de conversar sobre um imóvel.",
+      "hero": "Olá! Quero organizar a documentação de um imóvel e entender o que falta.",
+      "inventario": "Olá! Temos um imóvel de herança para inventariar e quero entender o caminho.",
+      "usucapiao": "Olá! Moro (ou produzo) num imóvel sem escritura e quero saber sobre usucapião.",
+      "rural": "Olá! Preciso de ajuda com um contrato de arrendamento ou parceria rural.",
+      "regularizacao": "Olá! Tenho um imóvel com matrícula irregular e quero regularizar.",
+      "condominio": "Olá! Sou síndico (ou administro um condomínio) e preciso de orientação.",
+      "compra": "Olá! Vou comprar um imóvel e quero que a documentação seja conferida antes.",
+      "sobre": "Olá! Li sobre o escritório no site e quero conversar sobre o meu caso.",
+      "diferenciais": "Olá! Quero começar pela análise da matrícula e dos documentos do imóvel.",
+      "paraQuem": "Olá! Me identifiquei com uma das situações do site e quero conversar.",
+      "metodo": "Olá! Vi como funciona o atendimento e quero começar pela primeira conversa.",
+      "destaque": "Olá! Quero que alguém leia a matrícula do meu imóvel antes de eu decidir.",
+      "faq": "Olá! Fiquei com uma dúvida depois de ler as perguntas frequentes.",
+      "contato": "Olá! Gostaria de falar agora sobre um imóvel.",
+      "rodape": "Olá! Vim pelo site do escritório e gostaria de falar sobre um imóvel.",
+      "flutuante": "Olá! Estou no site do escritório e quero tirar uma dúvida sobre um imóvel."
+    }
+  },
+  "imagens": {
+    "hero": {
+      "base": "/img/hero",
+      "larguras": [800, 1280, 1920],
+      "maior": 1920,
+      "altura": 1080,
+      "alt": "Colinas com lavouras e pastos em retalhos, vistas do alto sob céu de chuva"
+    },
+    "retrato": {
+      "base": "/img/retrato",
+      "larguras": [800, 1200],
+      "maior": 1200,
+      "altura": 1500,
+      "alt": ""
+    },
+    "apoio": [
+      {
+        "base": "/img/apoio-1",
+        "larguras": [800, 1280, 1920],
+        "maior": 1920,
+        "altura": 960,
+        "alt": "Faixas de lavoura em curvas de nível, vistas de cima"
+      }
+    ],
+    "retratoReal": false
+  },
+  "navegacao": [
+    {
+      "rotulo": "Início",
+      "secao": "inicio"
+    },
+    {
+      "rotulo": "Atuação",
+      "secao": "atuacao"
+    },
+    {
+      "rotulo": "Escritório",
+      "secao": "escritorio"
+    },
+    {
+      "rotulo": "Como funciona",
+      "secao": "como-funciona"
+    },
+    {
+      "rotulo": "Dúvidas",
+      "secao": "duvidas"
+    },
+    {
+      "rotulo": "Contato",
+      "secao": "contato"
+    }
+  ],
+  "secoes": [
+    {
+      "id": "inicio",
+      "tipo": "hero",
+      "dados": {
+        "tituloLinhaUm": "Seu imóvel e a sua terra",
+        "tituloLinhaDois": "com os papéis em ordem",
+        "enfase": "em ordem",
+        "subtitulo": "Inventário de imóveis, usucapião, contratos rurais e condomínio. Cada caso começa pela matrícula e pelos documentos, para você saber o que é seu e o que falta.",
+        "cta": {
+          "rotulo": "Conversar sobre o meu imóvel",
+          "origem": "hero"
+        },
+        "ctaSecundario": {
+          "rotulo": "Ver as frentes",
+          "secao": "atuacao"
+        }
+      }
+    },
+    {
+      "id": "atuacao",
+      "tipo": "frentes",
+      "dados": {
+        "titulo": "Do lote urbano à fazenda",
+        "enfase": "à fazenda",
+        "introducao": "Seis frentes com o mesmo ponto de partida: ler a matrícula, conferir a posse e só então escolher o caminho.",
+        "itens": [
+          {
+            "rotulo": "Inventário de imóveis",
+            "etiqueta": "Herança",
+            "descricao": "Partilha de casa, terreno ou fazenda entre herdeiros, em cartório quando há acordo e na Justiça quando não há, com o ITCD calculado antes.",
+            "cta": {
+              "rotulo": "Falar sobre inventário",
+              "origem": "inventario"
+            }
+          },
+          {
+            "rotulo": "Usucapião",
+            "etiqueta": "Posse",
+            "descricao": "Para quem mora ou produz há anos num imóvel sem escritura: levantamento da posse, planta, memorial e pedido em cartório ou judicial.",
+            "cta": {
+              "rotulo": "Falar sobre usucapião",
+              "origem": "usucapiao"
+            }
+          },
+          {
+            "rotulo": "Contratos rurais",
+            "etiqueta": "Agrário",
+            "descricao": "Arrendamento, parceria agrícola, CPR e compra de safra redigidos e revisados com prazo, preço e saída claros para os dois lados.",
+            "cta": {
+              "rotulo": "Revisar um contrato rural",
+              "origem": "rural"
+            }
+          },
+          {
+            "rotulo": "Regularização do imóvel",
+            "etiqueta": "Matrícula",
+            "descricao": "Georreferenciamento, CAR, retificação de área, desmembramento e REURB, para o imóvel poder ser vendido, financiado ou dado em garantia.",
+            "cta": {
+              "rotulo": "Regularizar meu imóvel",
+              "origem": "regularizacao"
+            }
+          },
+          {
+            "rotulo": "Condomínio",
+            "etiqueta": "Síndicos",
+            "descricao": "Convenção, regimento, assembleias, cobrança de inadimplentes e conflitos entre vizinhos, com orientação ao síndico e à administradora.",
+            "cta": {
+              "rotulo": "Falar sobre o condomínio",
+              "origem": "condominio"
+            }
+          },
+          {
+            "rotulo": "Compra e venda segura",
+            "etiqueta": "Negócio",
+            "descricao": "Análise de certidões e da matrícula antes de assinar, contrato de compra e venda e acompanhamento até o registro em nome do comprador.",
+            "cta": {
+              "rotulo": "Conferir antes de comprar",
+              "origem": "compra"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeros",
+      "tipo": "numeros",
+      "dados": {
+        "titulo": "Quinze anos lendo matrículas",
+        "itens": [
+          {
+            "rotulo": "Anos de atuação em imóveis e terra",
+            "valor": "15",
+            "animar": true
+          },
+          {
+            "rotulo": "Imóveis regularizados",
+            "valor": "420",
+            "sufixo": "+",
+            "animar": true
+          },
+          {
+            "rotulo": "Municípios atendidos no Triângulo",
+            "valor": "27",
+            "animar": true
+          },
+          {
+            "rotulo": "Condomínios assessorados",
+            "valor": "34",
+            "animar": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "escritorio",
+      "tipo": "sobre",
+      "dados": {
+        "titulo": "Uma advogada que conhece o cartório e a porteira",
+        "enfase": "a porteira",
+        "paragrafos": [
+          "Marina Bastos Rezende cresceu numa propriedade de café no Triângulo Mineiro e advoga desde 2011 em imóveis, terra e condomínio. O escritório atende famílias, produtores de porte médio e síndicos de Uberlândia e região.",
+          "O trabalho começa sempre pelo papel: matrícula, certidões, contratos e a situação real da posse. Com isso na mão, você recebe por escrito o que é seu, o que falta e quanto tempo leva para resolver."
+        ],
+        "fatos": [
+          {
+            "rotulo": "Inscrição",
+            "valor": "OAB/MG 148.327"
+          },
+          {
+            "rotulo": "Formação",
+            "valor": "Pós em Direito Agrário e do Agronegócio"
+          },
+          {
+            "rotulo": "Sede",
+            "valor": "Uberlândia/MG"
+          }
+        ],
+        "cta": {
+          "rotulo": "Falar com a Marina",
+          "origem": "sobre"
+        }
+      }
+    },
+    {
+      "id": "conducao",
+      "tipo": "diferenciais",
+      "dados": {
+        "titulo": "Como o caso é conduzido",
+        "introducao": "O mesmo cuidado para um apartamento na cidade e para quinhentos hectares de lavoura.",
+        "itens": [
+          {
+            "rotulo": "Matrícula lida antes de tudo",
+            "descricao": "Ônus, averbações, área registrada e área real: o que está no papel é conferido antes de qualquer proposta ou pedido.",
+            "cta": {
+              "rotulo": "Começar pela matrícula",
+              "origem": "diferenciais"
+            }
+          },
+          {
+            "rotulo": "Linguagem de gente",
+            "descricao": "Você recebe um parecer curto, em português claro, com o caminho, os custos de cartório e os prazos de cada etapa.",
+            "cta": {
+              "rotulo": "Pedir um parecer",
+              "origem": "diferenciais"
+            }
+          },
+          {
+            "rotulo": "Cartório e campo juntos",
+            "descricao": "Topógrafo, engenheiro e cartório coordenados pelo escritório, para o georreferenciamento não travar o registro.",
+            "cta": {
+              "rotulo": "Regularizar com apoio",
+              "origem": "regularizacao"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "para-quem",
+      "tipo": "paraQuem",
+      "dados": {
+        "titulo": "Para quem é este atendimento",
+        "introducao": "Gente que tem um imóvel ou uma terra e quer dormir sabendo que está tudo certo.",
+        "situacoes": [
+          {
+            "titulo": "Família com imóvel herdado e sem inventário",
+            "apoio": "Casa, terreno ou sítio ainda no nome de quem faleceu, com herdeiros espalhados."
+          },
+          {
+            "titulo": "Produtor que arrenda ou toma terra em parceria",
+            "apoio": "Contrato verbal, prazo vencido ou safra em disputa."
+          },
+          {
+            "titulo": "Quem mora ou planta há anos sem escritura",
+            "apoio": "Posse antiga, mansa e sem documento em nome próprio."
+          },
+          {
+            "titulo": "Síndico e administradora de condomínio",
+            "apoio": "Inadimplência, convenção desatualizada ou assembleia contestada."
+          },
+          {
+            "titulo": "Quem vai comprar ou vender um imóvel",
+            "apoio": "Antes de assinar, a certeza de que a matrícula e as certidões estão limpas."
+          }
+        ],
+        "fechamento": "Se a sua situação não está na lista, conte mesmo assim: a primeira conversa serve para entender o caso.",
+        "cta": {
+          "rotulo": "Contar a minha situação",
+          "origem": "paraQuem"
+        }
+      }
+    },
+    {
+      "id": "como-funciona",
+      "tipo": "metodo",
+      "dados": {
+        "titulo": "Do primeiro contato à escritura",
+        "enfase": "à escritura",
+        "etapas": [
+          {
+            "titulo": "Primeira conversa",
+            "descricao": "Você conta o caso pelo WhatsApp e recebe a lista do que separar."
+          },
+          {
+            "titulo": "Leitura dos documentos",
+            "descricao": "Matrícula, certidões, contratos e posse conferidos, com parecer por escrito."
+          },
+          {
+            "titulo": "Cartório ou Justiça",
+            "descricao": "O pedido vai pelo caminho mais curto: extrajudicial quando a lei permite."
+          },
+          {
+            "titulo": "Registro",
+            "descricao": "Acompanhamento até o imóvel aparecer certo na matrícula, no seu nome."
+          }
+        ],
+        "documentos": {
+          "titulo": "O que separar para a primeira conversa",
+          "itens": [
+            "Matrícula ou escritura",
+            "IPTU ou ITR e CCIR",
+            "Contratos já assinados",
+            "Documentos dos donos",
+            "Planta ou croqui, se houver",
+            "Certidão de óbito, no inventário"
+          ]
+        },
+        "cta": {
+          "rotulo": "Começar pela primeira conversa",
+          "origem": "metodo"
+        }
+      }
+    },
+    {
+      "id": "credenciais",
+      "tipo": "credenciais",
+      "dados": {
+        "titulo": "Formação e registros",
+        "itens": [
+          {
+            "rotulo": "Pós-graduação em Direito Agrário e do Agronegócio",
+            "detalhe": "Universidade Federal de Uberlândia"
+          },
+          {
+            "rotulo": "Especialização em Direito Imobiliário e Registral",
+            "detalhe": "Escola Mineira de Direito"
+          },
+          {
+            "rotulo": "Comissão de Direito Imobiliário",
+            "detalhe": "OAB/MG, subseção Uberlândia, desde 2018"
+          },
+          {
+            "rotulo": "Atendimento em cartórios do Triângulo",
+            "detalhe": "Registro de imóveis e notas em 27 municípios"
+          }
+        ]
+      }
+    },
+    {
+      "id": "relatos",
+      "tipo": "depoimentos",
+      "dados": {
+        "titulo": "Quem já resolveu",
+        "itens": [
+          {
+            "texto": "A fazenda do meu pai estava no nome do meu avô havia trinta anos. Em oito meses o inventário saiu e a matrícula ficou certa para os quatro irmãos.",
+            "autor": "C. R.",
+            "contexto": "Inventário de imóvel rural"
+          },
+          {
+            "texto": "O arrendamento era de boca. Hoje temos contrato com prazo e preço por saca, e ninguém discute na colheita.",
+            "autor": "J. P.",
+            "contexto": "Arrendamento rural"
+          },
+          {
+            "texto": "Como síndica, eu não sabia por onde começar com a inadimplência. Saí da primeira reunião com um plano.",
+            "autor": "A. L.",
+            "contexto": "Condomínio residencial"
+          }
+        ]
+      }
+    },
+    {
+      "id": "destaque",
+      "tipo": "destaque",
+      "dados": {
+        "frase": "Antes de assinar, alguém precisa ler a matrícula.",
+        "enfase": "ler a matrícula",
+        "apoio": "É ali que aparecem a hipoteca esquecida, a área que não bate e o herdeiro que ninguém lembrou.",
+        "chamada": {
+          "kicker": "Primeira conversa",
+          "valor": "Pelo WhatsApp"
+        },
+        "cta": {
+          "rotulo": "Pedir a leitura da matrícula",
+          "origem": "destaque"
+        }
+      }
+    },
+    {
+      "id": "duvidas",
+      "tipo": "faq",
+      "dados": {
+        "titulo": "Perguntas frequentes",
+        "cta": {
+          "rotulo": "Tirar uma dúvida",
+          "origem": "faq"
+        },
+        "perguntas": [
+          {
+            "pergunta": "O inventário pode ser feito em cartório?",
+            "resposta": "Pode, quando todos os herdeiros são maiores e capazes e estão de acordo. É mais rápido que o judicial. Com menor de idade ou desacordo, o caminho é a Justiça."
+          },
+          {
+            "pergunta": "Quanto tempo de posse preciso para usucapião?",
+            "resposta": "Depende da modalidade: vai de 2 a 15 anos, conforme o imóvel seja urbano ou rural, a posse tenha justo título e o imóvel sirva de moradia ou produção. A conversa inicial diz qual se aplica."
+          },
+          {
+            "pergunta": "Meu contrato de arrendamento é verbal. Vale?",
+            "resposta": "Vale, e a lei garante prazos mínimos mesmo sem papel. Mas colocar por escrito evita disputa sobre preço, prazo e benfeitorias na hora de sair."
+          },
+          {
+            "pergunta": "O que é georreferenciamento e quando é obrigatório?",
+            "resposta": "É a medição do imóvel rural com coordenadas certificadas no INCRA. Já é exigido para vender, desmembrar ou unificar a maioria dos imóveis rurais."
+          },
+          {
+            "pergunta": "Atendem fora de Uberlândia?",
+            "resposta": "Sim. O escritório atende presencialmente no Triângulo Mineiro e online em todo o Brasil; os cartórios e tribunais aceitam a maior parte dos atos por meio eletrônico."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unidades",
+      "tipo": "unidades",
+      "dados": {
+        "titulo": "Onde atendemos pessoalmente",
+        "apoio": "A sede fica em Uberlândia; em Uberaba e Araguari o atendimento é por agendamento.",
+        "unidades": [
+          {
+            "cidade": "Uberlândia",
+            "uf": "MG",
+            "endereco": "Avenida Rondon Pacheco, 4600, sala 1203, Tibery",
+            "consultaMapa": "Avenida Rondon Pacheco, 4600, Uberlândia, MG"
+          },
+          {
+            "cidade": "Uberaba",
+            "uf": "MG",
+            "endereco": "Avenida Leopoldino de Oliveira, 3200, sala 504, Centro",
+            "consultaMapa": "Avenida Leopoldino de Oliveira, 3200, Uberaba, MG"
+          },
+          {
+            "cidade": "Araguari",
+            "uf": "MG",
+            "endereco": "Rua Coronel José Ferreira Alves, 410, Centro",
+            "consultaMapa": "Rua Coronel José Ferreira Alves, 410, Araguari, MG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contato",
+      "tipo": "contato",
+      "dados": {
+        "titulo": "Conte o que está acontecendo com o seu imóvel",
+        "enfase": "o seu imóvel",
+        "apoio": "A primeira conversa é pelo WhatsApp: você conta o caso e recebe a lista do que separar para a leitura dos documentos.",
+        "cta": {
+          "rotulo": "Falar no WhatsApp",
+          "origem": "contato"
+        }
+      }
+    }
+  ],
+  "rodape": {
+    "descricao": "Advocacia imobiliária, agrária e condominial em Uberlândia, para famílias, produtores e condomínios do Triângulo Mineiro.",
+    "avisoOab": "Este site tem caráter informativo, em conformidade com o Código de Ética e Disciplina da OAB e com o Provimento 205/2021. Não há promessa de resultado. Cada caso é analisado individualmente.",
+    "atendimento": ["Segunda a sexta, das 8h às 18h"]
+  },
+  "vieses": [
+    {
+      "nome": "Prova social",
+      "onde": "seção relatos",
+      "copy": "Relatos concretos de família, produtor e síndica, com o tipo de caso",
+      "fonte": "Cialdini, Influence, cap. 4"
+    },
+    {
+      "nome": "Autoridade",
+      "onde": "seção credenciais e sobre",
+      "copy": "OAB, pós em Direito Agrário e comissão da OAB visíveis",
+      "fonte": "Cialdini, Influence, cap. 6"
+    },
+    {
+      "nome": "Aversão à perda",
+      "onde": "seção destaque",
+      "copy": "A hipoteca esquecida e a área que não bate aparecem na matrícula",
+      "fonte": "Kahneman e Tversky, Prospect Theory, 1979"
+    }
+  ],
+  "pendencias": [],
+  "modelo": "chao"
+}

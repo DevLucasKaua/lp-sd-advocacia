@@ -1,0 +1,156 @@
+/* Modelo "bezemarinho": paleta da origem (lp-endybeze). Ameixa #3e2a39 como
+   texto de destaque, marfim #f6f1ec como tela, cartões brancos, champanhe e
+   terracota como acentos secundários; o CTA é o verde do WhatsApp com texto
+   escuro (9:1). Só o que difere de globals.css entra aqui.
+
+   O seletor leva [data-tema] porque este arquivo entra no bundle antes de
+   globals.css (que importa src/temas/*.css): com a mesma especificidade o tema
+   venceria, e a paleta do modelo precisa vencer o tema. */
+html[data-modelo="bezemarinho"][data-tema] {
+  --color-canvas: #f6f1ec;
+  --color-carbon: #ece4da;
+  --color-panel: #ffffff;
+  --color-panel-hover: #fbf8f5;
+  --color-hi: #3e2a39;
+  --color-mid: #625460;
+  --color-low: #6b5e68;
+  --color-line: #e6dfda;
+  --color-line-2: #d3c8c2;
+  --color-invert: #f6f1ec;
+  --color-accent: #25d366;
+  --color-accent-hover: #20ba59;
+  --color-on-accent: #1b1218;
+
+  --font-display: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* A origem usa títulos pesados (800) em caixa normal, sem tracking largo. */
+  --text-display: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+  --text-display--line-height: 1.15;
+  --text-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --text-h2--line-height: 1.2;
+  --text-h3: clamp(1.125rem, 1.05rem + 0.35vw, 1.35rem);
+  --text-h3--line-height: 1.3;
+  --text-numero: clamp(2.25rem, 1.5rem + 2.6vw, 3.25rem);
+
+  --radius-cartao: 14px;
+
+  /* Paleta própria das faixas escuras e dos acentos secundários. */
+  --bm-plum: #3e2a39;
+  --bm-plum-dark: #2c1b27;
+  --bm-plum-deep: #20131c;
+  --bm-surface: #4b3445;
+  --bm-champagne: #dcc8b3;
+  --bm-terracotta: #d98a73;
+  --bm-terracotta-texto: #a9563f;
+  --bm-luz: #faf7f4;
+  --bm-luz-mid: #c4b5bf;
+
+  color-scheme: light;
+}
+
+/* Variante escura: as seções claras passam para as superfícies de ameixa da
+   origem; as faixas que já eram escuras continuam iguais. */
+html[data-modelo="bezemarinho"][data-tema="noturno"] {
+  --color-canvas: #2c1b27;
+  --color-carbon: #20131c;
+  --color-panel: #3e2a39;
+  --color-panel-hover: #4b3445;
+  --color-hi: #faf7f4;
+  --color-mid: #c4b5bf;
+  --color-low: #a89aa3;
+  --color-line: #4a3a45;
+  --color-line-2: #5e4c58;
+  --color-invert: #2c1b27;
+  --bm-terracotta-texto: #e8a08a;
+  color-scheme: dark;
+}
+
+html[data-modelo="bezemarinho"] :is(h1, h2) {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+html[data-modelo="bezemarinho"] :is(h3, h4) {
+  font-weight: 700;
+}
+
+/* A marca em texto (sem logo) sai clara sobre o cabeçalho escuro. */
+html[data-modelo="bezemarinho"] #marca-topo span {
+  color: var(--bm-luz);
+}
+
+html[data-modelo="bezemarinho"] .bm-fundo-hero {
+  background-image: linear-gradient(
+    135deg,
+    var(--bm-plum-dark) 0%,
+    var(--bm-plum) 60%,
+    var(--bm-surface) 100%
+  );
+}
+
+html[data-modelo="bezemarinho"] .bm-halo {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--bm-terracotta) 15%, transparent),
+    transparent 70%
+  );
+}
+
+html[data-modelo="bezemarinho"] .bm-fundo-banner {
+  background-color: var(--bm-plum);
+  background-image: radial-gradient(
+    circle at top right,
+    color-mix(in srgb, var(--bm-terracotta) 25%, transparent),
+    transparent 60%
+  );
+}
+
+html[data-modelo="bezemarinho"] .bm-avatar {
+  background-image: linear-gradient(135deg, var(--bm-terracotta), #8fa998);
+}
+
+@keyframes bm-pulso {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.5;
+  }
+}
+
+html[data-modelo="bezemarinho"] .bm-ponto {
+  animation: bm-pulso 2s infinite;
+}
+
+/* ---- paleta da marca do cliente (tema.paleta.escura → html[data-marca]) ----
+   Ameixa das faixas e terracota dos detalhes viram a cor escura e a
+   secundária da marca (caso lp-roxo-e-possente-advocacia: "roxo e dourado
+   da logo no lugar do ameixa, lilás e terracota do modelo"). */
+html[data-modelo="bezemarinho"][data-tema][data-marca] {
+  --bm-plum: var(--color-marca-escura);
+  --bm-plum-dark: var(--color-marca-escura-funda);
+  --bm-plum-deep: color-mix(in oklab, var(--color-marca-escura) 55%, black);
+  --bm-surface: var(--color-marca-escura-clara);
+  --bm-terracotta: color-mix(in oklab, var(--color-apoio) 75%, white);
+  --bm-terracotta-texto: var(--color-apoio);
+  --bm-champagne: color-mix(in oklab, var(--color-apoio) 35%, #faf7f4);
+  --bm-luz-mid: color-mix(in oklab, var(--color-marca-escura) 22%, #e6e2e6);
+}
+
+html[data-modelo="bezemarinho"][data-tema]:not([data-tema="noturno"])[data-marca] {
+  --color-hi: var(--color-marca-escura);
+}
+
+html[data-modelo="bezemarinho"][data-tema="noturno"][data-marca] {
+  --color-canvas: var(--color-marca-escura-funda);
+  --color-carbon: color-mix(in oklab, var(--color-marca-escura) 55%, black);
+  --color-panel: var(--color-marca-escura);
+  --color-panel-hover: var(--color-marca-escura-clara);
+  --color-line: var(--color-marca-escura-clara);
+  --color-line-2: var(--color-marca-escura-linha);
+  --color-invert: var(--color-marca-escura-funda);
+}

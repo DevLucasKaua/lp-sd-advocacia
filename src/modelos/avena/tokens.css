@@ -1,0 +1,344 @@
+/* ============================================================
+   Modelo "avena" (Selo de cera). Quatro superfícies alternadas:
+   papel claro (marfim ou editorial), musgo, veludo quase preto e névoa
+   fria, com a areia nas caixas de destaque e no botão sobre fundo
+   escuro, todas tiradas da marca (ui/paleta.ts). Instrument Serif
+   condensada no display (sentence case, tracking negativo), Poppins no
+   corpo e Sacramento só nos acentos "// …"; selo de cera com a inicial
+   do escritório e fios finos que correm até ele.
+   ============================================================ */
+
+html[data-modelo="avena"][data-tema] {
+  --font-display: "Instrument Serif", "Bodoni Moda Variable", Didot, Georgia, serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Sacramento", "Segoe Script", cursive;
+
+  /* cada linha do hero (até 26 caracteres) mede ~8,3x o corpo nesta serifa:
+     o corpo sai da largura útil para a linha nunca quebrar (sem CLS quando a
+     fonte chega) */
+  --text-display: clamp(1.9rem, calc((100vw - 3rem) / 8.6), 5.75rem);
+  --text-display--line-height: 0.94;
+  --text-h2: clamp(2.35rem, 1.45rem + 3.9vw, 4.75rem);
+  --text-h2--line-height: 0.98;
+  --text-h3: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --text-h3--line-height: 1.1;
+  --text-numero: clamp(2.6rem, 1.8rem + 3.2vw, 4.5rem);
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+  --text-body: clamp(1.0625rem, 1.03rem + 0.16vw, 1.125rem);
+
+  --radius-cartao: 14px;
+  --ease-dvsy: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
+}
+
+/* As cores (papel, musgo, veludo, névoa, areia e a cera do selo) não moram
+   aqui: saem da marca no build (ui/paleta.ts) e entram num <style> içado
+   para o <head> (ui/EstiloAvena), com a mesma especificidade deste bloco.
+   Um bloco com `data-tom="musgo|veludo|nevoa|areia"` redefine os tokens,
+   então as seções continuam usando bg-canvas, text-hi, border-line e
+   bg-accent. */
+
+@media (min-width: 64rem) {
+  html[data-modelo="avena"][data-tema] {
+    --text-display: clamp(3rem, calc((100vw - 7rem) * 0.53 / 8.6), 5.75rem);
+  }
+}
+
+html[data-modelo="avena"] .display > span {
+  white-space: nowrap;
+}
+
+/* Título display: serifa condensada em caixa normal, como nas artes. */
+html[data-modelo="avena"] .display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  letter-spacing: -0.025em;
+  text-transform: none;
+  overflow-wrap: normal;
+}
+
+html[data-modelo="avena"] h1,
+html[data-modelo="avena"] h2 {
+  letter-spacing: -0.02em;
+}
+
+html[data-modelo="avena"] .micro {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+}
+
+/* Acento manuscrito "// Quem somos?" das artes. Decorativo: o texto que
+   importa nunca mora só nele. */
+html[data-modelo="avena"] .script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+/* Negrito do corpo, como nas artes (Poppins 600 nas palavras-chave). */
+html[data-modelo="avena"] strong {
+  font-weight: 600;
+  color: var(--color-hi);
+}
+
+/* ---- textura ---------------------------------------------------------
+   Grão de filme estático (insp-grao-noise, variante sem animação: o
+   público é 50+ e loop infinito não entra) e a caligrafia em relevo das
+   artes de fundo musgo e névoa. */
+html[data-modelo="avena"] .grao {
+  position: relative;
+  isolation: isolate;
+}
+
+html[data-modelo="avena"] .grao::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* sem mix-blend-mode: o overlay obrigava a compor cada seção com grão de
+     novo a cada quadro de animação; a opacidade baixa dá o mesmo grão */
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html[data-modelo="avena"] .caligrafia {
+  position: relative;
+  isolation: isolate;
+}
+
+html[data-modelo="avena"] .caligrafia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900' fill='none'%3E%3Cg stroke-width='2.2' stroke-linecap='round'%3E%3Cg stroke='%23ffffff' stroke-opacity='.10' transform='translate(-1.2 -1.2)'%3E%3Cpath d='M-40 620c180-40 300-210 260-300-36-80-170-20-150 90 26 150 290 190 470 90 190-106 230-330 380-330 120 0 120 150 30 190-120 52-150-120-40-190 150-96 330 30 330 210'/%3E%3Cpath d='M120 980c90-150 260-250 430-230 150 18 210 140 120 190-80 44-150-60-60-130 140-110 420-20 620-160'/%3E%3C/g%3E%3Cg stroke='%23000000' stroke-opacity='.16'%3E%3Cpath d='M-40 620c180-40 300-210 260-300-36-80-170-20-150 90 26 150 290 190 470 90 190-106 230-330 380-330 120 0 120 150 30 190-120 52-150-120-40-190 150-96 330 30 330 210'/%3E%3Cpath d='M120 980c90-150 260-250 430-230 150 18 210 140 120 190-80 44-150-60-60-130 140-110 420-20 620-160'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+}
+
+/* ---- motion ----------------------------------------------------------
+   Título por máscara de palavra (insp-texto-letras-mascara, por palavra:
+   1250 ms, power3.out ≈ cubic-bezier(.25,1,.5,1), 50 ms de stagger). No
+   hero roda no carregamento, só com CSS: o h1 não depende da hidratação.
+   Nas seções, espera o `data-visto` que o Observador põe no bloco. */
+html[data-modelo="avena"] .mascara {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+html[data-modelo="avena"] .mascara > span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-modelo="avena"] .mascara-carga .mascara > span {
+    animation: avena-sobe 1250ms cubic-bezier(0.25, 1, 0.5, 1) both;
+    animation-delay: calc(120ms + var(--i, 0) * 50ms);
+  }
+
+  html[data-modelo="avena"].js [data-observar]:not([data-visto]) .mascara > span {
+    transform: translateY(108%);
+  }
+
+  html[data-modelo="avena"].js [data-observar][data-visto] .mascara > span {
+    animation: avena-sobe 1250ms cubic-bezier(0.25, 1, 0.5, 1) both;
+    animation-delay: calc(var(--i, 0) * 50ms);
+  }
+}
+
+@keyframes avena-sobe {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Fio fino que corre até o selo de cera e desce até o texto (artes 2, 3,
+   5 e 6). Traço que cresce de uma ponta (stroke-dashoffset em versão de
+   borda: scale a partir da origem), curva in-out longa do perfil P7. */
+html[data-modelo="avena"] .fio-h,
+html[data-modelo="avena"] .fio-v {
+  background-color: color-mix(in srgb, var(--color-accent) 75%, transparent);
+}
+
+html[data-modelo="avena"] .fio-h {
+  height: 1px;
+  transform-origin: left center;
+}
+
+html[data-modelo="avena"] .fio-v {
+  width: 1px;
+  transform-origin: center top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-modelo="avena"].js [data-observar] .fio-h {
+    transform: scaleX(0);
+    transition: transform 1100ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  html[data-modelo="avena"].js [data-observar] .fio-v {
+    transform: scaleY(0);
+    transition: transform 1300ms cubic-bezier(0.65, 0, 0.35, 1) 900ms;
+  }
+
+  html[data-modelo="avena"].js [data-observar] .selo-entra {
+    opacity: 0;
+    transform: scale(0.82) rotate(-12deg);
+    transition:
+      opacity 500ms ease-out 650ms,
+      transform 900ms cubic-bezier(0.16, 1, 0.3, 1) 650ms;
+  }
+
+  html[data-modelo="avena"].js [data-observar][data-visto] .fio-h {
+    transform: scaleX(1);
+  }
+
+  html[data-modelo="avena"].js [data-observar][data-visto] .fio-v {
+    transform: scaleY(1);
+  }
+
+  html[data-modelo="avena"].js [data-observar][data-visto] .selo-entra {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Foto do hero abrindo por recorte no carregamento e foto do destaque
+   abrindo com a rolagem (insp-scroll-reveal-clip: inset 45%/20% → 0,
+   entry 25% → cover 50%, linear). Sem suporte a view(), fica aberta. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-modelo="avena"] .recorte-carga {
+    animation: avena-recorte 1400ms cubic-bezier(0.65, 0, 0.35, 1) 200ms both;
+  }
+
+  html[data-modelo="avena"] .recorte-carga img {
+    animation: avena-assenta 2200ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+  }
+
+  @supports (animation-timeline: view()) {
+    html[data-modelo="avena"] .recorte-rolagem {
+      animation: avena-recorte-rolagem linear both;
+      animation-timeline: view();
+      animation-range: entry 25% cover 50%;
+    }
+  }
+}
+
+@keyframes avena-recorte {
+  from {
+    clip-path: inset(10% 14% 10% 14% round 220px 220px 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 220px 220px 0 0);
+  }
+}
+
+@keyframes avena-assenta {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes avena-recorte-rolagem {
+  from {
+    clip-path: inset(45% 20% 45% 20%);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}
+
+/* Botão: pílula fina, como as caixas arredondadas das artes. */
+html[data-modelo="avena"] .botao-avena {
+  border-radius: 999px;
+}
+
+/* Seta "→" das listas das artes, desenhada em CSS para não ler como texto. */
+html[data-modelo="avena"] .seta::before {
+  content: "";
+  display: inline-block;
+  width: 1.1em;
+  height: 1px;
+  margin-right: 0.6em;
+  vertical-align: 0.32em;
+  background: currentColor;
+}
+
+/* ---- entradas ao rolar (ui/Revela) ---------------------------------
+   O mesmo movimento do Reveal de @/ui (sobe 28 px e acende, 0,8 s, curva
+   dvsy), em CSS: o vigia único do cabeçalho põe data-visto. Grupos em
+   cascata de 0,1 s por item. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-modelo="avena"].js .av-revela,
+  html[data-modelo="avena"].js .av-grupo > .av-item {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.8s var(--ease-dvsy),
+      transform 0.8s var(--ease-dvsy);
+    transition-delay: var(--av-atraso, 0s);
+  }
+
+  html[data-modelo="avena"].js .av-revela[data-visto],
+  html[data-modelo="avena"].js .av-grupo[data-visto] > .av-item {
+    opacity: 1;
+    transform: none;
+  }
+
+  html[data-modelo="avena"] .av-grupo > .av-item:nth-child(2) {
+    --av-atraso: 0.1s;
+  }
+  html[data-modelo="avena"] .av-grupo > .av-item:nth-child(3) {
+    --av-atraso: 0.2s;
+  }
+  html[data-modelo="avena"] .av-grupo > .av-item:nth-child(4) {
+    --av-atraso: 0.3s;
+  }
+  html[data-modelo="avena"] .av-grupo > .av-item:nth-child(5) {
+    --av-atraso: 0.4s;
+  }
+  html[data-modelo="avena"] .av-grupo > .av-item:nth-child(n + 6) {
+    --av-atraso: 0.5s;
+  }
+
+  /* resposta do FAQ entrando ao abrir */
+  html[data-modelo="avena"] .av-pergunta[open] > p {
+    animation: avena-resposta 600ms var(--ease-dvsy) both;
+  }
+}
+
+@keyframes avena-resposta {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* seções fora da tela não pagam estilo nem layout no carregamento (como no
+   chao); o tamanho lembrado (auto) evita salto quando a seção se desenha */
+html[data-modelo="avena"] main > section:not(:first-child) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

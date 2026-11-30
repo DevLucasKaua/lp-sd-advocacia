@@ -1,0 +1,328 @@
+/* ============================================================
+   Modelo "manifesto". Estúdio tipográfico escuro para advocacia de defesa e
+   contencioso: a tipografia é o desenho.
+   - página no quase-preto com grão fino, texto osso, uma só cor de sinal;
+   - Archivo de largura variável numa família só: condensada e pesada
+     (font-stretch 62%) no display, normal no corpo, expandida (125%) nos
+     rótulos técnicos. Um arquivo de 90 KB serve a página inteira;
+   - motion ligado à rolagem: linhas do hero sobem por máscara, textos-chave
+     acendem palavra por palavra, frentes andam num trilho preso.
+
+   Contrato de cor da fábrica: o acento do cliente (tema.paleta.accent, posto
+   inline no <html>) é o botão, o ponteiro, os sufixos e a ênfase dos
+   títulos e o fundo cheio da faixa do destaque; o apoio (tema.paleta.apoio)
+   vai em texto pequeno; a faixa escura (tema.paleta.escura, html[data-marca])
+   tinge o quase-preto. Sem paleta, sai o osso dourado do modelo.
+
+   O seletor leva [data-tema] porque este arquivo entra no bundle antes de
+   globals.css (que importa src/temas/*.css): com a mesma especificidade o
+   tema venceria.
+   ============================================================ */
+
+/* Archivo com os eixos de peso e largura. Família própria (e não a
+   "Archivo Variable" do fontes.ts, que só tem o eixo de peso) para o modelo
+   pedir font-stretch sem disputar a face com o leonardoantar. */
+@font-face {
+  font-family: "Archivo Manifesto";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url("../../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html[data-modelo="manifesto"][data-tema] {
+  --font-display: "Archivo Manifesto", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Archivo Manifesto", ui-sans-serif, system-ui, sans-serif;
+
+  --text-h2: clamp(2.5rem, 1rem + 5.6vw, 7rem);
+  --text-h2--line-height: 0.92;
+  --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-body: clamp(1.0625rem, 1.03rem + 0.16vw, 1.125rem);
+
+  --color-canvas: #0b0b0c;
+  --color-hi: #f3f0ea;
+  --color-accent: #cdb68a;
+  --color-accent-hover: #e2d3b2;
+  --color-on-accent: #0b0b0c;
+
+  --color-carbon: color-mix(in oklab, var(--color-canvas) 70%, #000000);
+  --color-panel: color-mix(in oklab, var(--color-canvas) 94%, #ffffff);
+  --color-panel-hover: color-mix(in oklab, var(--color-canvas) 90%, #ffffff);
+  --color-mid: #bcb7ae;
+  --color-low: #949086;
+  --color-line: color-mix(in srgb, var(--color-hi) 12%, transparent);
+  --color-line-2: color-mix(in srgb, var(--color-hi) 26%, transparent);
+  --color-invert: var(--color-canvas);
+
+  /* Derivadas: acompanham a paleta do cliente. */
+  --mf-tela: var(--color-canvas);
+  /* ênfase em texto grande: o acento puxado para o osso (o validador só
+     garante 3:1 do acento puro no fundo) */
+  --mf-enfase: color-mix(in oklab, var(--color-accent) 82%, var(--color-hi));
+  /* texto pequeno em cor: o apoio da marca (4,5:1 garantido) ou a ênfase */
+  --mf-apoio: var(--color-apoio, var(--mf-enfase));
+  --mf-luz: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  color-scheme: dark;
+}
+
+/* Quase-preto tingido pela faixa escura da marca. A mistura (30% da versão
+   funda) mantém o texto baixo acima de 4,5:1 no pior caso que o validador
+   aceita (escura com 4,5:1 contra #b8bcc5). */
+html[data-modelo="manifesto"][data-tema][data-marca] {
+  --color-canvas: color-mix(in oklab, var(--color-marca-escura-funda) 30%, #0b0b0c);
+}
+
+/* Faixa do destaque: o próprio acento cheio, com a tinta do on-accent por
+   cima (o layout escolhe branco ou quase-preto pelo contraste). O botão
+   inverte (tinta cheia, acento no texto) e a ênfase vira contorno. É o único
+   bloco de cor cheia da página: o momento do manifesto. */
+html[data-modelo="manifesto"][data-tema] {
+  --mf-acento-orig: var(--color-accent);
+  --mf-tinta-orig: var(--color-on-accent);
+}
+html[data-modelo="manifesto"] [data-faixa] {
+  --color-hi: var(--mf-tinta-orig);
+  --color-mid: var(--mf-tinta-orig);
+  --color-low: var(--color-mid);
+  --color-line: color-mix(in srgb, var(--mf-tinta-orig) 22%, transparent);
+  --color-line-2: color-mix(in srgb, var(--mf-tinta-orig) 40%, transparent);
+  --color-accent: var(--mf-tinta-orig);
+  --color-accent-hover: color-mix(in oklab, var(--mf-tinta-orig) 82%, var(--mf-acento-orig));
+  --color-on-accent: var(--mf-acento-orig);
+  --mf-apoio: var(--mf-tinta-orig);
+  background-color: var(--mf-acento-orig);
+  color: var(--color-mid);
+}
+html[data-modelo="manifesto"] [data-faixa] .mf-enfase {
+  color: transparent;
+  -webkit-text-stroke: 0.03em var(--mf-tinta-orig);
+}
+
+/* Display condensado: caixa alta, peso alto, entrelinha fechada. */
+html[data-modelo="manifesto"] .mf-display {
+  font-family: var(--font-display);
+  font-stretch: 62%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.9;
+}
+html[data-modelo="manifesto"] .mf-titulo {
+  font-family: var(--font-display);
+  font-stretch: 66%;
+  font-weight: 780;
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--color-hi);
+}
+/* Voz técnica: a mesma família expandida, pequena e espaçada. */
+html[data-modelo="manifesto"] .mf-tecnico {
+  font-stretch: 125%;
+  font-weight: 560;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+html[data-modelo="manifesto"] .mf-enfase {
+  color: var(--mf-enfase);
+}
+html[data-modelo="manifesto"] .mf-contorno {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-hi) 38%, transparent);
+}
+
+/* Grão fino sobre o preto, para não ficar chapado. */
+html[data-modelo="manifesto"] .mf-grao::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  z-index: 0;
+}
+
+/* Foto do hero: cor real da pessoa. A marca entra como luz (um halo do
+   acento por trás, em screen) e o véu que funde a foto no preto sai da tela,
+   nunca como duotone na pessoa. */
+html[data-modelo="manifesto"] .mf-veu-hero {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--mf-tela) 55%, transparent) 0%,
+      transparent 18%,
+      transparent 28%,
+      color-mix(in srgb, var(--mf-tela) 72%, transparent) 50%,
+      color-mix(in srgb, var(--mf-tela) 92%, transparent) 70%,
+      var(--mf-tela) 84%
+    ),
+    linear-gradient(90deg, color-mix(in srgb, var(--mf-tela) 40%, transparent) 0%, transparent 40%);
+}
+@media (min-width: 64rem) {
+  html[data-modelo="manifesto"] .mf-veu-hero {
+    background:
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent 48%,
+        color-mix(in srgb, var(--mf-tela) 78%, transparent) 76%,
+        var(--mf-tela) 100%
+      ),
+      linear-gradient(90deg, var(--mf-tela) 0%, transparent 34%);
+  }
+}
+html[data-modelo="manifesto"] .mf-luz {
+  background: radial-gradient(60% 55% at 62% 30%, var(--mf-luz), transparent 70%);
+}
+
+/* Linhas do hero: cada uma sobe de trás da própria máscara. CSS puro e já
+   no primeiro quadro (a classe .js entra antes da primeira pintura), para o
+   título não esperar a hidratação. */
+html.js[data-modelo="manifesto"] .mf-linha {
+  animation: mf-sobe 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(0.08s + var(--i, 0) * 0.11s);
+}
+@keyframes mf-sobe {
+  from {
+    transform: translate3d(0, 108%, 0);
+  }
+}
+html.js[data-modelo="manifesto"] .mf-surge {
+  animation: mf-surge 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--atraso, 0.5s);
+}
+@keyframes mf-surge {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+}
+html.js[data-modelo="manifesto"] .mf-assenta {
+  animation: mf-assenta 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes mf-assenta {
+  from {
+    transform: scale(1.1);
+  }
+}
+
+/* Indicador de rolagem: um traço que desce dentro do fio. */
+html[data-modelo="manifesto"] .mf-descer {
+  animation: mf-descer 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes mf-descer {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+/* Letreiro: duas cópias lado a lado andando meia largura. Pausa no ponteiro,
+   no foco e no botão (data-pausado). */
+html[data-modelo="manifesto"] .mf-letreiro {
+  animation: mf-letreiro var(--duracao, 80s) linear infinite;
+}
+html[data-modelo="manifesto"] .mf-letreiro-reverso {
+  animation-direction: reverse;
+}
+html[data-modelo="manifesto"] [data-pausado="true"] .mf-letreiro,
+html[data-modelo="manifesto"] .mf-pausa-hover:hover .mf-letreiro,
+html[data-modelo="manifesto"] .mf-pausa-hover:focus-within .mf-letreiro {
+  animation-play-state: paused;
+}
+@keyframes mf-letreiro {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Linha que acende o fio de acento ao passar o ponteiro ou o foco. */
+html[data-modelo="manifesto"] .mf-fio {
+  position: relative;
+}
+html[data-modelo="manifesto"] .mf-fio::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto 0;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-modelo="manifesto"] .mf-fio:hover::before,
+html[data-modelo="manifesto"] .mf-fio:focus-within::before {
+  transform: scaleX(1);
+}
+
+/* Trilho preso das frentes (desktop): o bloco tem a altura do percurso e o
+   palco gruda no topo. No celular e com movimento reduzido vira lista. */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  html.js[data-modelo="manifesto"] [data-trilho="ativo"] {
+    height: var(--altura-trilho, 300vh);
+  }
+  html.js[data-modelo="manifesto"] [data-trilho="ativo"] .mf-palco {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  html.js[data-modelo="manifesto"] [data-trilho="ativo"] .mf-faixa-trilho {
+    flex-wrap: nowrap;
+    width: max-content;
+  }
+}
+
+/* Cursor do modelo: só com ponteiro fino; o cursor do sistema continua. */
+html[data-modelo="manifesto"] .mf-cursor {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  html.js[data-modelo="manifesto"] .mf-cursor {
+    display: block;
+  }
+}
+
+/* Sem JavaScript, tudo que anima nasce no lugar. */
+html:not(.js)[data-modelo="manifesto"] [data-palavra] {
+  transform: none !important;
+}
+html:not(.js)[data-modelo="manifesto"] [data-clip] {
+  clip-path: none !important;
+}
+html:not(.js)[data-modelo="manifesto"] [data-acende] {
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-modelo="manifesto"] .mf-linha,
+  html[data-modelo="manifesto"] .mf-surge,
+  html[data-modelo="manifesto"] .mf-assenta,
+  html[data-modelo="manifesto"] .mf-descer,
+  html[data-modelo="manifesto"] .mf-letreiro {
+    animation: none !important;
+  }
+  html[data-modelo="manifesto"] .mf-cursor {
+    display: none !important;
+  }
+}
+
+/* Nome curto no lugar da logo (cabeçalho e rodapé): na display condensada. */
+html[data-modelo="manifesto"] #marca-topo > span,
+html[data-modelo="manifesto"] #rodape span[title] {
+  font-family: var(--font-display);
+  font-stretch: 66%;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}

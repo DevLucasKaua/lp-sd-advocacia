@@ -1,0 +1,57 @@
+# Roda em pull request e em branch que não seja a de produção: confere que o
+# conteúdo é válido, o projeto compila e está no padrão, sem publicar nada.
+
+name: Verificar
+
+# Só em pull request: o worker sempre abre PR, e rodar também no push da branch
+# duplicava a execução (e um dos dois podia falhar por instabilidade do build).
+on:
+  pull_request:
+
+jobs:
+  verificar:
+    name: Conteúdo, tipos, padrão e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Conteúdo
+        run: npm run validar
+
+      # O build vem antes das checagens de propósito: o Next 16 gera tipos em
+      # .next/types (é de lá que sai o LayoutProps usado no layout).
+      - name: Build
+        run: npm run build
+
+      - name: Tipos
+        run: npx tsc --noEmit
+
+      - name: Padrão de código
+        run: |
+          npm run lint
+          npx prettier --check "src/**/*.{ts,tsx,css}" "scripts/**/*.mjs" conteudo.json
+
+      - name: Commits semânticos
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            npx commitlint --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.event.pull_request.head.sha }}" --verbose
+          else
+            npx commitlint --last --verbose
+          fi
+
+      - name: Conferir que o build saiu inteiro
+        run: |
+          test -f out/index.html || { echo "out/index.html não foi gerado"; exit 1; }
+          test -f out/.htaccess  || { echo ".htaccess não foi para out/"; exit 1; }
+          test -f out/sitemap.xml || { echo "sitemap.xml não foi gerado"; exit 1; }

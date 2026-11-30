@@ -1,0 +1,453 @@
+{
+  "versao": 1,
+  "site": { "url": "https://lp-template-consultivo.vercel.app", "slug": "lp-template-consultivo" },
+  "escritorio": {
+    "nome": "Valença Moraes Advocacia Empresarial",
+    "nomeCurto": "Valença Moraes",
+    "advogado": {
+      "nome": "Rafael Valença Moraes",
+      "tratamento": "Advogado",
+      "oab": { "numero": "234.567", "uf": "SP" },
+      "tempoExperiencia": "15 anos em advocacia empresarial"
+    },
+    "areas": [
+      "Direito Tributário",
+      "Direito do Trabalho empresarial",
+      "Contratos empresariais",
+      "Compliance e LGPD",
+      "Direito Societário"
+    ]
+  },
+  "contato": {
+    "whatsappE164": "+5511988880000",
+    "telefoneExibicao": "(11) 98888-0000",
+    "email": "contato@valencamoraes.adv.br",
+    "linkedinUrl": "https://www.linkedin.com/company/valenca-moraes",
+    "endereco": {
+      "logradouro": "Av. Brigadeiro Faria Lima, 3400, 12º andar",
+      "bairro": "Itaim Bibi",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "cep": "04538-132"
+    },
+    "atendimentoOnline": true
+  },
+  "seo": {
+    "titulo": "Advocacia empresarial em São Paulo",
+    "descricao": "Consultoria tributária, trabalhista, contratual e de compliance para empresas. Reunião inicial online ou na Faria Lima, com atendimento em todo o Brasil.",
+    "palavrasChave": [
+      "advocacia empresarial",
+      "advogado tributário",
+      "trabalhista empresarial",
+      "contratos empresariais",
+      "compliance LGPD",
+      "São Paulo"
+    ]
+  },
+  "modelo": "consultivo",
+  "tema": { "id": "marfim" },
+  "whatsapp": {
+    "padrao": "Olá! Vim pelo site do escritório e gostaria de falar sobre a minha empresa.",
+    "porOrigem": {
+      "header": "Olá! Vim pelo site e gostaria de conversar sobre a minha empresa.",
+      "hero": "Olá! Quero agendar uma reunião inicial sobre a minha empresa.",
+      "tributario": "Olá! Quero falar sobre a carga tributária e o planejamento da minha empresa.",
+      "trabalhista": "Olá! Preciso de apoio trabalhista do lado da empresa.",
+      "contratos": "Olá! Preciso revisar ou estruturar contratos da minha empresa.",
+      "compliance": "Olá! Quero estruturar compliance e adequação à LGPD na empresa.",
+      "societario": "Olá! Quero falar sobre a estrutura societária da empresa.",
+      "sobre": "Olá! Li sobre o escritório e quero conversar sobre a minha empresa.",
+      "diferenciais": "Olá! Quero entender como seria o acompanhamento da minha empresa.",
+      "paraQuem": "Olá! Me identifiquei com uma das situações do site e quero conversar.",
+      "metodo": "Olá! Quero começar pelo diagnóstico da minha empresa.",
+      "destaque": "Olá! Quero agendar uma reunião para avaliar riscos da empresa.",
+      "faq": "Olá! Fiquei com uma dúvida depois de ler as perguntas frequentes.",
+      "contato": "Olá! Gostaria de falar agora sobre a minha empresa.",
+      "formulario": "Olá! Sou {nome}, telefone {telefone}. {mensagem}",
+      "rodape": "Olá! Vim pelo site do escritório e gostaria de falar sobre a minha empresa.",
+      "flutuante": "Olá! Estou no site do escritório e quero tirar uma dúvida sobre a minha empresa."
+    }
+  },
+  "imagens": {
+    "hero": {
+      "base": "/img/hero",
+      "larguras": [800, 1280, 1920],
+      "maior": 1920,
+      "altura": 1080,
+      "alt": "Fachada de vidro de um edifício comercial refletindo o céu"
+    },
+    "retrato": {
+      "base": "/img/retrato",
+      "larguras": [800, 1200],
+      "maior": 1200,
+      "altura": 1500,
+      "alt": "Rafael Valença Moraes em seu escritório"
+    },
+    "apoio": [
+      {
+        "base": "/img/apoio-1",
+        "larguras": [800, 1280],
+        "maior": 1280,
+        "altura": 1600,
+        "alt": "Torres de escritórios vistas de baixo"
+      },
+      {
+        "base": "/img/apoio-2",
+        "larguras": [800, 1280, 1920],
+        "maior": 1920,
+        "altura": 1080,
+        "alt": "Edifícios corporativos de vidro contra o céu"
+      },
+      {
+        "base": "/img/apoio-3",
+        "larguras": [800, 1280, 1920],
+        "maior": 1920,
+        "altura": 960,
+        "alt": "Torre comercial isolada em fundo claro"
+      }
+    ]
+  },
+  "navegacao": [
+    { "rotulo": "Atuação", "secao": "atuacao" },
+    { "rotulo": "Escritório", "secao": "escritorio" },
+    { "rotulo": "Método", "secao": "metodo" },
+    { "rotulo": "Dúvidas", "secao": "duvidas" },
+    { "rotulo": "Contato", "secao": "contato" }
+  ],
+  "secoes": [
+    {
+      "id": "inicio",
+      "tipo": "hero",
+      "dados": {
+        "eyebrow": "Advocacia para empresas",
+        "tituloLinhaUm": "Decisões jurídicas",
+        "tituloLinhaDois": "no ritmo da empresa",
+        "enfase": "no ritmo da empresa",
+        "subtitulo": "Consultoria tributária, trabalhista, contratual e de compliance para empresas que precisam de respostas objetivas, com prazo e um responsável definido.",
+        "cta": { "rotulo": "Agendar uma reunião", "origem": "hero" },
+        "ctaSecundario": { "rotulo": "Ver como trabalhamos", "secao": "metodo" },
+        "fatos": [
+          { "rotulo": "Sede", "valor": "Faria Lima, São Paulo" },
+          { "rotulo": "Atendimento", "valor": "Empresas em todo o Brasil" }
+        ]
+      }
+    },
+    {
+      "id": "atuacao",
+      "tipo": "frentes",
+      "dados": {
+        "eyebrow": "Atuação",
+        "titulo": "Cinco frentes, um só interlocutor",
+        "enfase": "um só interlocutor",
+        "introducao": "Cada frente tem um advogado responsável e conversa com as outras: a cláusula do contrato já sai pensada para o tributo e para a folha.",
+        "itens": [
+          {
+            "rotulo": "Tributário",
+            "etiqueta": "Consultivo e contencioso",
+            "descricao": "Planejamento, revisão de enquadramento, recuperação de créditos e defesa em autuações federais, estaduais e municipais.",
+            "cta": { "rotulo": "Falar sobre tributos", "origem": "tributario" }
+          },
+          {
+            "rotulo": "Trabalhista empresarial",
+            "etiqueta": "Do lado da empresa",
+            "descricao": "Prevenção de passivo, políticas internas, negociação coletiva e defesa em reclamações trabalhistas.",
+            "cta": { "rotulo": "Falar sobre a folha", "origem": "trabalhista" }
+          },
+          {
+            "rotulo": "Contratos",
+            "etiqueta": "Elaboração e revisão",
+            "descricao": "Contratos com clientes, fornecedores e parceiros, com cláusulas de risco revisadas antes da assinatura.",
+            "cta": { "rotulo": "Revisar um contrato", "origem": "contratos" }
+          },
+          {
+            "rotulo": "Compliance e LGPD",
+            "etiqueta": "Programa contínuo",
+            "descricao": "Mapeamento de riscos, código de conduta, canal de denúncias e adequação do tratamento de dados pessoais.",
+            "cta": { "rotulo": "Estruturar o compliance", "origem": "compliance" }
+          },
+          {
+            "rotulo": "Societário",
+            "etiqueta": "Estrutura e sucessão",
+            "descricao": "Acordos de sócios, reorganizações, entrada de investidores e planejamento da sucessão na empresa familiar.",
+            "cta": { "rotulo": "Falar sobre a sociedade", "origem": "societario" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeros",
+      "tipo": "numeros",
+      "dados": {
+        "titulo": "O escritório em números",
+        "itens": [
+          { "rotulo": "Anos de atuação", "valor": "15", "animar": true },
+          { "rotulo": "Empresas atendidas", "valor": "220", "sufixo": "+", "animar": true },
+          { "rotulo": "Contratos revisados", "valor": "1800", "sufixo": "+", "animar": true },
+          { "rotulo": "Ano de fundação", "valor": "2011", "animar": false }
+        ]
+      }
+    },
+    {
+      "id": "escritorio",
+      "tipo": "sobre",
+      "dados": {
+        "eyebrow": "O escritório",
+        "titulo": "Um escritório pensado para quem decide",
+        "enfase": "para quem decide",
+        "paragrafos": [
+          "Rafael Valença Moraes fundou o escritório em 2011 depois de uma década em departamentos jurídicos de indústrias. A equipe atende empresas de médio porte que não têm jurídico interno ou que precisam de reforço especializado.",
+          "O trabalho começa por entender o negócio: margens, contratos que sustentam a operação, folha e obrigações fiscais. É assim que o parecer chega com recomendação clara, e não com uma lista de riscos sem prioridade."
+        ],
+        "fatos": [
+          { "rotulo": "Fundação", "valor": "2011" },
+          { "rotulo": "Equipe", "valor": "9 advogados e 3 analistas" },
+          { "rotulo": "Idiomas", "valor": "Português, inglês e espanhol" }
+        ],
+        "cta": { "rotulo": "Falar com o escritório", "origem": "sobre" }
+      }
+    },
+    {
+      "id": "conducao",
+      "tipo": "diferenciais",
+      "dados": {
+        "eyebrow": "Na rotina",
+        "titulo": "O que muda na rotina da sua empresa",
+        "introducao": "Atendimento desenhado para gestores: menos reuniões, mais decisão.",
+        "itens": [
+          {
+            "rotulo": "Um responsável por empresa",
+            "descricao": "Você fala sempre com o mesmo advogado, que conhece o histórico e aciona as outras frentes quando precisa.",
+            "cta": { "rotulo": "Conhecer o acompanhamento", "origem": "diferenciais" }
+          },
+          {
+            "rotulo": "Pareceres com recomendação",
+            "descricao": "Cada análise termina com o caminho recomendado, o custo estimado e o prazo, em linguagem de gestão.",
+            "cta": { "rotulo": "Pedir um parecer", "origem": "diferenciais" }
+          },
+          {
+            "rotulo": "Agenda de riscos",
+            "descricao": "Um calendário com obrigações, vencimentos de contratos e mudanças de lei que afetam o seu setor.",
+            "cta": { "rotulo": "Montar a agenda de riscos", "origem": "diferenciais" }
+          },
+          {
+            "rotulo": "Relatório mensal",
+            "descricao": "Situação de cada processo e de cada demanda consultiva numa página, pronta para levar à diretoria.",
+            "cta": { "rotulo": "Ver um relatório modelo", "origem": "diferenciais" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "para-quem",
+      "tipo": "paraQuem",
+      "dados": {
+        "eyebrow": "Para quem",
+        "titulo": "Para empresas nestes momentos",
+        "introducao": "O escritório costuma entrar quando a empresa muda de tamanho ou de risco.",
+        "situacoes": [
+          {
+            "titulo": "Empresa em expansão",
+            "apoio": "Nova filial, novo estado ou nova linha de produto, com impacto fiscal e trabalhista."
+          },
+          {
+            "titulo": "Entrada de sócio ou investidor",
+            "apoio": "Acordo de sócios, auditoria jurídica e ajustes de governança."
+          },
+          {
+            "titulo": "Fiscalização ou autuação",
+            "apoio": "Defesa administrativa e revisão do que gerou o auto."
+          },
+          {
+            "titulo": "Passivo trabalhista crescendo",
+            "apoio": "Diagnóstico das causas e políticas para estancar novas reclamações."
+          }
+        ],
+        "fechamento": "Se a sua empresa está em um desses momentos, a primeira reunião serve para mapear o que é urgente.",
+        "cta": { "rotulo": "Contar o momento da empresa", "origem": "paraQuem" }
+      }
+    },
+    {
+      "id": "metodo",
+      "tipo": "metodo",
+      "dados": {
+        "eyebrow": "Como trabalhamos",
+        "titulo": "Do diagnóstico ao acompanhamento",
+        "enfase": "ao acompanhamento",
+        "introducao": "Três etapas, cada uma com entregável definido. Você sabe o que recebe e quando.",
+        "etapas": [
+          {
+            "titulo": "Diagnóstico",
+            "descricao": "Reunião com a diretoria e leitura de contratos, folha e obrigações fiscais. Entregável: mapa de riscos com prioridade."
+          },
+          {
+            "titulo": "Plano de ação",
+            "descricao": "Para cada risco, a medida recomendada, o responsável, o custo estimado e o prazo, aprovados com você."
+          },
+          {
+            "titulo": "Acompanhamento",
+            "descricao": "Execução do plano, revisão trimestral e relatório mensal, com o mesmo advogado responsável."
+          }
+        ],
+        "documentos": {
+          "titulo": "O que levar à primeira reunião",
+          "itens": [
+            "Contrato social e alterações",
+            "Últimas demonstrações contábeis",
+            "Principais contratos vigentes",
+            "Relação de processos em curso"
+          ]
+        },
+        "cta": { "rotulo": "Começar pelo diagnóstico", "origem": "metodo" }
+      }
+    },
+    {
+      "id": "credenciais",
+      "tipo": "credenciais",
+      "dados": {
+        "titulo": "Formação e credenciais",
+        "itens": [
+          {
+            "rotulo": "Mestre em Direito Tributário",
+            "detalhe": "Pontifícia Universidade Católica de São Paulo"
+          },
+          {
+            "rotulo": "Especialista em Direito do Trabalho",
+            "detalhe": "Fundação Getulio Vargas"
+          },
+          {
+            "rotulo": "Certificação em compliance",
+            "detalhe": "Programa de formação em governança corporativa"
+          },
+          {
+            "rotulo": "Membro da Comissão de Direito Empresarial",
+            "detalhe": "OAB/SP, desde 2018"
+          }
+        ]
+      }
+    },
+    {
+      "id": "relatos",
+      "tipo": "depoimentos",
+      "dados": {
+        "titulo": "O que dizem os clientes",
+        "itens": [
+          {
+            "texto": "Saímos da primeira reunião com uma lista de prioridades e prazos. Pela primeira vez o jurídico falou a língua da diretoria.",
+            "autor": "Diretora financeira",
+            "contexto": "Indústria de embalagens"
+          },
+          {
+            "texto": "A revisão dos contratos com fornecedores mudou a forma como negociamos. Hoje nenhum contrato relevante sai sem passar por eles.",
+            "autor": "Sócio fundador",
+            "contexto": "Distribuidora de alimentos"
+          },
+          {
+            "texto": "O relatório mensal cabe numa página e responde o que o conselho pergunta. Isso economiza horas de reunião.",
+            "autor": "Diretor executivo",
+            "contexto": "Empresa de tecnologia"
+          }
+        ]
+      }
+    },
+    {
+      "id": "destaque",
+      "tipo": "destaque",
+      "dados": {
+        "frase": "Prevenir custa menos do que litigar.",
+        "enfase": "custa menos",
+        "apoio": "A maior parte do passivo de uma empresa nasce de um contrato mal escrito, de uma rotina de folha sem revisão ou de um tributo recolhido no enquadramento errado.",
+        "chamada": { "kicker": "Primeira reunião", "valor": "Online ou presencial" },
+        "cta": { "rotulo": "Agendar uma reunião", "origem": "destaque" }
+      }
+    },
+    {
+      "id": "duvidas",
+      "tipo": "faq",
+      "dados": {
+        "eyebrow": "Dúvidas",
+        "titulo": "Perguntas frequentes",
+        "cta": { "rotulo": "Enviar outra dúvida", "origem": "faq" },
+        "perguntas": [
+          {
+            "pergunta": "O escritório atende empresas de fora de São Paulo?",
+            "resposta": "Sim. As reuniões são online e os processos são eletrônicos. Quando é preciso estar presente, o escritório se desloca ou trabalha com correspondentes de confiança."
+          },
+          {
+            "pergunta": "Como funciona a contratação?",
+            "resposta": "Depois da reunião inicial, você recebe uma proposta por escrito com o escopo, o formato de acompanhamento e os honorários, que podem ser por demanda ou por acompanhamento mensal."
+          },
+          {
+            "pergunta": "A empresa já tem um contador. Vocês trabalham juntos?",
+            "resposta": "Sim. O planejamento tributário é feito em conjunto com a contabilidade, que continua responsável pela escrituração. O escritório cuida da análise jurídica e da defesa."
+          },
+          {
+            "pergunta": "Em quanto tempo sai o diagnóstico?",
+            "resposta": "Depois que os documentos chegam, o mapa de riscos costuma ficar pronto em duas a três semanas, conforme o porte da empresa e o número de contratos."
+          },
+          {
+            "pergunta": "Vocês atendem a empresa em processos trabalhistas já em curso?",
+            "resposta": "Sim. O escritório assume a defesa e, em paralelo, olha as causas que se repetem nas reclamações para propor ajustes na rotina."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contato",
+      "tipo": "contato",
+      "dados": {
+        "eyebrow": "Contato",
+        "titulo": "Vamos conversar sobre a sua empresa",
+        "enfase": "sua empresa",
+        "apoio": "Conte em poucas linhas o momento da empresa. A primeira reunião serve para entender o negócio e definir o que é prioridade.",
+        "fatos": [
+          { "rotulo": "WhatsApp", "valor": "(11) 98888-0000", "link": "whatsapp" },
+          { "rotulo": "E-mail", "valor": "contato@valencamoraes.adv.br", "link": "email" }
+        ],
+        "formulario": {
+          "titulo": "Prefere escrever?",
+          "nota": "A mensagem abre no WhatsApp, pronta para enviar.",
+          "nome": { "rotulo": "Seu nome", "erro": "Informe o seu nome." },
+          "telefone": { "rotulo": "Telefone", "erro": "Informe um telefone com DDD." },
+          "mensagem": {
+            "rotulo": "Sobre a empresa",
+            "placeholder": "Setor, porte e o que precisa resolver",
+            "erro": "Conte um pouco mais, com pelo menos 10 caracteres."
+          },
+          "botao": "Abrir no WhatsApp",
+          "aviso": "Os dados servem só para montar a mensagem; nada é guardado no site.",
+          "sucesso": "Abrimos o WhatsApp em uma nova aba com a sua mensagem.",
+          "falha": "O navegador bloqueou a nova aba. Toque aqui para abrir o WhatsApp.",
+          "resumoErro": "Revise os campos destacados.",
+          "origem": "formulario"
+        },
+        "cta": { "rotulo": "Falar no WhatsApp", "origem": "contato" }
+      }
+    }
+  ],
+  "rodape": {
+    "descricao": "Advocacia empresarial com atuação em tributário, trabalhista patronal, contratos, compliance e societário, para empresas de todo o Brasil.",
+    "avisoOab": "Este site tem caráter informativo, em conformidade com o Código de Ética e Disciplina da OAB e com o Provimento 205/2021. Não há promessa de resultado. Cada caso é analisado individualmente.",
+    "atendimento": ["Segunda a sexta, das 9h às 18h", "Reuniões online em todo o Brasil"]
+  },
+  "vieses": [
+    {
+      "nome": "Autoridade",
+      "onde": "seções escritório e credenciais",
+      "copy": "Mestrado, especialização e comissão da OAB visíveis",
+      "fonte": "Cialdini, Influence, cap. 6"
+    },
+    {
+      "nome": "Redução de incerteza",
+      "onde": "seção método",
+      "copy": "Três etapas com entregável definido em cada uma",
+      "fonte": "Kahneman, Thinking Fast and Slow"
+    },
+    {
+      "nome": "Prova social",
+      "onde": "seção relatos",
+      "copy": "Relatos de gestores com o setor da empresa",
+      "fonte": "Cialdini, Influence, cap. 4"
+    }
+  ],
+  "pendencias": []
+}

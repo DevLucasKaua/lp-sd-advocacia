@@ -1,0 +1,110 @@
+/* Modelo "lorenasantos": creme e tinta, sem branco nem preto puros. Bodoni
+   Moda no display (itálico na linha de apoio, caixa alta pesada na linha
+   grande), Oswald na caixa alta condensada e Archivo no corpo.
+
+   A página alterna faixas claras e escuras. Em vez de classes próprias de
+   cor, a faixa escura (`.ls-escuro`) troca os mesmos tokens semânticos
+   (canvas, hi, mid, accent…) por dentro: todo componente do motor (Botao,
+   Marca, Acordeao, link-regua, foco) continua certo sem saber em que faixa
+   está. Os dois blocos abaixo são a mesma paleta vista de cada lado.
+
+   O seletor repete [data-tema] de propósito: os temas de src/temas têm a
+   mesma especificidade que html[data-modelo] e podem vir depois no bundle;
+   com dois atributos o modelo vence sempre, e a paleta inline do cliente
+   (accent, canvas, hi) continua vencendo o modelo. */
+
+html[data-modelo="lorenasantos"][data-tema] {
+  --color-canvas: #efe9df;
+  --color-carbon: #e5ded2;
+  --color-panel: #f6f2eb;
+  --color-panel-hover: #faf7f2;
+  --color-hi: #141414;
+  --color-mid: #3b3936;
+  --color-low: #5f5b56;
+  --color-line: #d2cbc0;
+  --color-line-2: #9a958d;
+  --color-invert: #141414;
+  --color-accent: #141414;
+  --color-accent-hover: #2e2c29;
+  --color-on-accent: #efe9df;
+
+  /* Areia escurecida para ler sobre o creme (5.2:1); a clara mora na faixa escura. */
+  --ls-sand: #6f5c43;
+  --ls-taupe: #d9c4b2;
+  --ls-creme: #efe9df;
+  --ls-tinta: #141414;
+
+  --font-display: "Bodoni Moda Variable", "Bodoni MT", Didot, Georgia, serif;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --ls-caps: "Oswald Variable", "Arial Narrow", ui-sans-serif, sans-serif;
+
+  --text-h2: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-h3--line-height: 1.25;
+  --text-lead: clamp(1.0625rem, 1rem + 0.4vw, 1.1875rem);
+  --text-lead--line-height: 1.6;
+  --text-micro: 0.8125rem;
+  --text-micro--line-height: 1.4;
+
+  --radius-cartao: 1rem;
+  color-scheme: light;
+}
+
+/* Faixa escura: o mesmo par de cores visto de dentro da tinta. */
+html[data-modelo="lorenasantos"] .ls-escuro {
+  --color-canvas: #141414;
+  --color-carbon: #1b1a19;
+  --color-panel: #1f1e1c;
+  --color-panel-hover: #262422;
+  --color-hi: #efe9df;
+  --color-mid: #cfc8bd;
+  --color-low: #aaa39a;
+  --color-line: #3a3835;
+  --color-line-2: #6a655e;
+  --color-invert: #efe9df;
+  --color-accent: #efe9df;
+  --color-accent-hover: #ffffff;
+  --color-on-accent: #141414;
+  --ls-sand: #c9b7a2;
+  background-color: var(--color-canvas);
+  color: var(--color-mid);
+  color-scheme: dark;
+}
+
+/* Tema noturno: a página nasce na tinta e a faixa "escura" vira a creme. */
+html[data-modelo="lorenasantos"][data-tema="noturno"] {
+  --color-canvas: #141414;
+  --color-carbon: #1b1a19;
+  --color-panel: #1f1e1c;
+  --color-panel-hover: #262422;
+  --color-hi: #efe9df;
+  --color-mid: #cfc8bd;
+  --color-low: #aaa39a;
+  --color-line: #3a3835;
+  --color-line-2: #6a655e;
+  --color-invert: #efe9df;
+  --color-accent: #efe9df;
+  --color-accent-hover: #ffffff;
+  --color-on-accent: #141414;
+  --ls-sand: #c9b7a2;
+  color-scheme: dark;
+}
+
+html[data-modelo="lorenasantos"][data-tema="noturno"] .ls-escuro {
+  --color-canvas: #efe9df;
+  --color-carbon: #e5ded2;
+  --color-panel: #f6f2eb;
+  --color-panel-hover: #faf7f2;
+  --color-hi: #141414;
+  --color-mid: #3b3936;
+  --color-low: #5f5b56;
+  --color-line: #d2cbc0;
+  --color-line-2: #9a958d;
+  --color-invert: #141414;
+  --color-accent: #141414;
+  --color-accent-hover: #2e2c29;
+  --color-on-accent: #efe9df;
+  --ls-sand: #6f5c43;
+  color-scheme: light;
+}

@@ -1,0 +1,285 @@
+/* ============================================================
+   Modelo "pbv" (origem: lp-pbv-assessoria-juridica, feito a partir das
+   artes de carrossel do escritório). A identidade:
+   - Montserrat em dois pesos extremos (fina para frases grandes, pesada
+     para o que importa), nada de serifa;
+   - tinta (o acento) como cor dos cartões e da faixa de áreas, grafite e
+     greige como fundos de faixa, off-white quente como papel;
+   - os "selos": etiqueta de canto arredondado, levemente inclinada, com a
+     palavra em caligrafia (Yellowtail) ou em caixa alta pesada;
+   - cartões empilhados com um segundo cartão torto atrás, o caderno de
+     espiral com clipe, o oval desenhado à mão e o carimbo oval com o nome;
+   - o bronze do clipe e dos fios é o único metal (na origem; na fábrica
+     ele vem do `apoio` da marca, a segunda cor do cliente).
+
+   A paleta do cliente (accent e canvas, postas inline no <html> pelo
+   layout) recolore o modelo: a tinta é o acento, o grafite é o acento
+   apagado num cinza-chumbo, o greige é um cinza quente tingido pelo acento
+   e o papel é a tela. Com o acento padrão (#22303d) sai a paleta da origem.
+   Contrato de cor da fábrica (F02/F08): nenhuma cor de marca fixa. O metal
+   (fios, clipe, losango, rótulos do rodapé) é `--color-apoio` (a outra cor
+   da marca; sem paleta, o bronze da origem) e, com `tema.paleta.escura`
+   (html[data-marca], `paletaMarca` no catálogo), o grafite das faixas é a
+   faixa escura da marca no lugar do cinza-chumbo tingido.
+
+   O seletor leva [data-tema] porque este arquivo entra no bundle antes de
+   globals.css (que importa src/temas/*.css): com a mesma especificidade o
+   tema venceria.
+   ============================================================ */
+
+html[data-modelo="pbv"][data-tema] {
+  --font-display: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Yellowtail", cursive;
+
+  --text-display: clamp(2.35rem, 0.9rem + 5.4vw, 6rem);
+  --text-display--line-height: 0.98;
+  --text-h2: clamp(1.95rem, 1.1rem + 3vw, 3.9rem);
+  --text-h2--line-height: 1.06;
+
+  --color-canvas: #eeeae5;
+  --color-accent: #22303d;
+  --color-accent-hover: #161f29;
+  --color-on-accent: #f3efea;
+
+  /* Derivadas: acompanham a paleta do cliente. */
+  --pb-tinta: var(--color-accent);
+  --pb-sobre-tinta: var(--color-on-accent);
+  --pb-papel: var(--color-canvas);
+  --pb-papel-claro: color-mix(in oklab, var(--color-canvas) 40%, #ffffff);
+  --pb-texto: color-mix(in oklab, var(--color-accent) 60%, #0d1218);
+  --pb-texto-mid: color-mix(in oklab, var(--pb-texto) 82%, var(--color-canvas));
+  --pb-texto-low: color-mix(in oklab, var(--pb-texto) 68%, var(--color-canvas));
+  --pb-grafite: color-mix(in oklab, var(--color-accent) 22%, #32363b);
+  --pb-greige: color-mix(in oklab, #cec6c1 95%, var(--color-accent));
+  --pb-bronze: var(--color-apoio, #b4926f);
+  --pb-espiral: color-mix(in oklab, var(--pb-grafite) 88%, #000000);
+  --pb-selo-fundo: var(--pb-tinta);
+  --pb-selo-texto: var(--pb-sobre-tinta);
+
+  --color-carbon: color-mix(in oklab, var(--color-canvas) 94%, var(--pb-texto));
+  --color-panel: var(--pb-papel-claro);
+  --color-panel-hover: #ffffff;
+  --color-hi: var(--pb-texto);
+  --color-mid: var(--pb-texto-mid);
+  --color-low: var(--pb-texto-low);
+  --color-line: color-mix(in srgb, var(--pb-texto) 14%, transparent);
+  --color-line-2: color-mix(in srgb, var(--pb-texto) 32%, transparent);
+  --color-invert: var(--color-canvas);
+  color-scheme: light;
+  font-variant-numeric: lining-nums;
+}
+
+/* Com a faixa escura da marca, o grafite é ela (o véu, a espiral e os
+   painéis derivam do grafite e acompanham). */
+html[data-modelo="pbv"][data-tema][data-marca] {
+  --pb-grafite: var(--color-marca-escura);
+}
+
+/* O apoio da marca é calibrado para texto sobre o papel (4,5:1): sobre
+   grafite e tinta ele é clareado na direção do papel para continuar
+   visível, sem perder o matiz (vale para fios, losango e rótulos). */
+html[data-modelo="pbv"] [data-grafite] {
+  --pb-bronze: color-mix(in oklab, var(--color-apoio, #b4926f) 55%, #f3efea);
+}
+html[data-modelo="pbv"] [data-tinta] {
+  --pb-bronze: color-mix(in oklab, var(--color-apoio, #b4926f) 45%, var(--pb-sobre-tinta));
+}
+
+/* Faixa grafite: o fundo dos slides escuros. */
+html[data-modelo="pbv"] [data-grafite] {
+  --color-canvas: var(--pb-grafite);
+  --color-carbon: color-mix(in oklab, var(--pb-grafite) 86%, #000000);
+  --color-panel: color-mix(in oklab, var(--pb-grafite) 90%, #ffffff);
+  --color-panel-hover: color-mix(in oklab, var(--pb-grafite) 84%, #ffffff);
+  --color-hi: #f3efea;
+  --color-mid: #d8d2cc;
+  --color-low: #b7b0aa;
+  --color-line: rgb(243 239 234 / 0.14);
+  --color-line-2: rgb(243 239 234 / 0.32);
+  --color-accent: var(--pb-papel);
+  --color-accent-hover: #ffffff;
+  --color-on-accent: var(--pb-texto);
+  --pb-selo-fundo: var(--pb-papel);
+  --pb-selo-texto: var(--pb-texto);
+  color-scheme: dark;
+  background-color: var(--color-canvas);
+  color: var(--color-mid);
+}
+
+/* Faixa tinta: o acento dos cartões, como fundo inteiro. O texto é o
+   on-accent que o layout escolheu (claro ou escuro, o de mais contraste). */
+html[data-modelo="pbv"] [data-tinta] {
+  --color-canvas: var(--pb-tinta);
+  --color-carbon: color-mix(in oklab, var(--pb-tinta) 84%, #000000);
+  --color-panel: color-mix(in oklab, var(--pb-tinta) 90%, var(--pb-sobre-tinta));
+  --color-panel-hover: color-mix(in oklab, var(--pb-tinta) 84%, var(--pb-sobre-tinta));
+  --color-hi: var(--pb-sobre-tinta);
+  --color-mid: color-mix(in oklab, var(--pb-sobre-tinta) 86%, var(--pb-tinta));
+  --color-low: color-mix(in oklab, var(--pb-sobre-tinta) 72%, var(--pb-tinta));
+  --color-line: color-mix(in srgb, var(--pb-sobre-tinta) 14%, transparent);
+  --color-line-2: color-mix(in srgb, var(--pb-sobre-tinta) 32%, transparent);
+  --color-accent: var(--pb-sobre-tinta);
+  --color-accent-hover: color-mix(in oklab, var(--pb-sobre-tinta) 85%, var(--pb-tinta));
+  --color-on-accent: var(--pb-tinta);
+  --pb-selo-fundo: var(--pb-sobre-tinta);
+  --pb-selo-texto: var(--pb-tinta);
+  color-scheme: dark;
+  background-color: var(--color-canvas);
+  color: var(--color-mid);
+}
+
+/* Faixa greige: o fundo dos slides claros de foto desfocada. */
+html[data-modelo="pbv"] [data-greige] {
+  --color-canvas: var(--pb-greige);
+  --color-carbon: color-mix(in oklab, var(--pb-greige) 92%, #000000);
+  --color-panel: color-mix(in oklab, var(--pb-greige) 60%, #ffffff);
+  --color-panel-hover: color-mix(in oklab, var(--pb-greige) 45%, #ffffff);
+  --color-hi: color-mix(in oklab, var(--pb-texto) 85%, #000000);
+  --color-mid: color-mix(in oklab, var(--pb-texto) 92%, #000000);
+  --color-low: var(--pb-texto);
+  --color-line: color-mix(in srgb, var(--pb-texto) 16%, transparent);
+  --color-line-2: color-mix(in srgb, var(--pb-texto) 34%, transparent);
+  background-color: var(--color-canvas);
+  color: var(--color-mid);
+}
+
+/* Cartão de papel dentro de faixas escuras (sobre, contato, relatos): volta
+   para a tinta sobre o papel. */
+html[data-modelo="pbv"] [data-papel] {
+  --color-canvas: var(--pb-papel);
+  --color-hi: var(--pb-texto);
+  --color-mid: var(--pb-texto-mid);
+  --color-low: var(--pb-texto-low);
+  --color-line: color-mix(in srgb, var(--pb-texto) 14%, transparent);
+  --color-line-2: color-mix(in srgb, var(--pb-texto) 32%, transparent);
+  --color-accent: var(--pb-tinta);
+  --color-accent-hover: color-mix(in oklab, var(--pb-tinta) 82%, #000000);
+  --color-on-accent: var(--pb-sobre-tinta);
+  --pb-selo-fundo: var(--pb-tinta);
+  --pb-selo-texto: var(--pb-sobre-tinta);
+  background-color: var(--pb-papel);
+  color: var(--color-mid);
+}
+
+/* A caligrafia dos selos ("obrigatória,", "possível pedir."). */
+html[data-modelo="pbv"] .pb-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Selo: etiqueta inclinada com sombra curta, como as do carrossel. */
+html[data-modelo="pbv"] .pb-selo {
+  background: var(--pb-selo-fundo);
+  color: var(--pb-selo-texto);
+  border-radius: 14px;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.08) inset,
+    0 18px 36px -18px rgb(10 16 22 / 0.55);
+}
+
+/* Papel do caderno: espiral no topo, rasgo embaixo. */
+html[data-modelo="pbv"] .pb-papel {
+  background: var(--pb-papel-claro);
+  color: var(--pb-texto);
+  --color-hi: var(--pb-texto);
+  --color-mid: var(--pb-texto-mid);
+  --color-low: var(--pb-texto-low);
+  --color-line: color-mix(in srgb, var(--pb-texto) 14%, transparent);
+  --color-line-2: color-mix(in srgb, var(--pb-texto) 40%, transparent);
+  --color-accent: var(--pb-tinta);
+  --color-accent-hover: color-mix(in oklab, var(--pb-tinta) 82%, #000000);
+  --color-on-accent: var(--pb-sobre-tinta);
+  --pb-selo-fundo: var(--pb-tinta);
+  --pb-selo-texto: var(--pb-sobre-tinta);
+  -webkit-mask:
+    conic-gradient(from 135deg at bottom, #0000 90deg, #000 0) 50% 100% / 22px 11px repeat-x,
+    linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat;
+  mask:
+    conic-gradient(from 135deg at bottom, #0000 90deg, #000 0) 50% 100% / 22px 11px repeat-x,
+    linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat;
+}
+
+/* Faixa contínua com as áreas. */
+html[data-modelo="pbv"] .pb-faixa {
+  animation: pb-faixa 48s linear infinite;
+}
+@keyframes pb-faixa {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Foto do hero assenta devagar (só transform: nasce visível). */
+html[data-modelo="pbv"] .pb-assenta {
+  animation: pb-assenta 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes pb-assenta {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+/* Retrato da equipe: foto real do cliente, sempre em cor (regra F08; na
+   origem ficava em cinza e ganhava cor no hover). O ponteiro só aproxima. */
+html[data-modelo="pbv"] .pb-retrato img {
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-modelo="pbv"] .pb-retrato:hover img,
+html[data-modelo="pbv"] .pb-retrato:focus-within img {
+  transform: scale(1.04);
+}
+
+/* Cartão de área: o cartão de trás gira um pouco mais ao passar o ponteiro. */
+html[data-modelo="pbv"] .pb-pilha-hover .pb-pilha-fundo,
+html[data-modelo="pbv"] .pb-pilha-hover .pb-pilha-frente {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-modelo="pbv"] .pb-pilha-hover:hover .pb-pilha-fundo,
+html[data-modelo="pbv"] .pb-pilha-hover:focus-within .pb-pilha-fundo {
+  transform: rotate(-6deg) translate(-10px, 10px);
+}
+html[data-modelo="pbv"] .pb-pilha-hover:hover .pb-pilha-frente,
+html[data-modelo="pbv"] .pb-pilha-hover:focus-within .pb-pilha-frente {
+  transform: translateY(-6px);
+}
+
+/* Sem JavaScript, tudo que anima nasce no lugar. */
+html:not(.js)[data-modelo="pbv"] [data-palavra],
+html:not(.js)[data-modelo="pbv"] [data-selo],
+html:not(.js)[data-modelo="pbv"] [data-pilha] {
+  transform: none !important;
+}
+html:not(.js)[data-modelo="pbv"] [data-clip] {
+  clip-path: none !important;
+}
+html:not(.js)[data-modelo="pbv"] [data-acende] {
+  opacity: 1 !important;
+}
+html:not(.js)[data-modelo="pbv"] [data-traco] {
+  stroke-dasharray: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-modelo="pbv"] .pb-faixa,
+  html[data-modelo="pbv"] .pb-assenta {
+    animation: none;
+  }
+}
+
+/* Véu grafite do destaque: denso à esquerda (texto), aberto à direita (foto). */
+html[data-modelo="pbv"] .pb-veu {
+  background: color-mix(in srgb, var(--pb-grafite) 82%, transparent);
+}
+@media (min-width: 64rem) {
+  html[data-modelo="pbv"] .pb-veu {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--pb-grafite) 94%, transparent) 0%,
+      color-mix(in srgb, var(--pb-grafite) 86%, transparent) 45%,
+      color-mix(in srgb, var(--pb-grafite) 45%, transparent) 100%
+    );
+  }
+}
