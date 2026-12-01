@@ -1,0 +1,940 @@
+{
+  "specVersion": "1.0.0",
+  "geradoPor": "lp-checklist@1.0.0",
+  "origem": "pipeline",
+  "trimestre": "2026-Q4",
+  "projeto": {
+    "slug": "lp-sd-advocacia",
+    "nome": "lp-sd-advocacia",
+    "tipo": "lp",
+    "complexidade": "simples",
+    "principal": true,
+    "repo": {
+      "remote": "https://github.com/DevLucasKaua/lp-sd-advocacia.git",
+      "branch": "feat/lp-inicial",
+      "commit": "1aad9f5374ee78ee017aff4f9c36dcb71c1a63fb",
+      "arvoreSuja": true
+    },
+    "url": {
+      "producao": "https://lp-sd-advocacia.vercel.app",
+      "preview": null
+    }
+  },
+  "cliente": {
+    "nome": "Sheylla Maria Duarte",
+    "escritorio": "SD Advocacia",
+    "oab": "OAB/PE 51.430",
+    "email": "escritorio@bdsadvocacia.com"
+  },
+  "clickup": {
+    "taskId": "17trfwj14vj",
+    "taskUrl": "https://app.clickup.com/t/17trfwj14vj",
+    "lista": 901300459503
+  },
+  "producao": {
+    "time": "solo",
+    "agentes": [
+      "fabrica-lps",
+      "lp-redator"
+    ],
+    "inicio": "2026-12-01T11:16:48.566Z",
+    "fim": "2026-12-01T11:18:57.456Z",
+    "horas": {
+      "valor": 0.05,
+      "fonte": "fábrica: duração do job"
+    },
+    "retrabalho": {
+      "reinvocacoes": 0,
+      "bugsImplementacao": 0,
+      "detalhe": []
+    }
+  },
+  "conceito": {
+    "tese": null,
+    "nome": null,
+    "novo": null,
+    "aprovado": null,
+    "direcao": null,
+    "template": "lp-template@0.1.0"
+  },
+  "blocos": {
+    "reutilizados": [
+      {
+        "nome": "secao Contato",
+        "path": "src/modelos/base/secoes/Contato.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Credenciais",
+        "path": "src/modelos/base/secoes/Credenciais.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Depoimentos",
+        "path": "src/modelos/base/secoes/Depoimentos.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Destaque",
+        "path": "src/modelos/base/secoes/Destaque.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Diferenciais",
+        "path": "src/modelos/base/secoes/Diferenciais.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Faq",
+        "path": "src/modelos/base/secoes/Faq.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Frentes",
+        "path": "src/modelos/base/secoes/Frentes.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Hero",
+        "path": "src/modelos/base/secoes/Hero.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Metodo",
+        "path": "src/modelos/base/secoes/Metodo.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Numeros",
+        "path": "src/modelos/base/secoes/Numeros.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao ParaQuem",
+        "path": "src/modelos/base/secoes/ParaQuem.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Sobre",
+        "path": "src/modelos/base/secoes/Sobre.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "secao Unidades",
+        "path": "src/modelos/base/secoes/Unidades.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "Header",
+        "path": "src/modelos/base/Header.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "Footer",
+        "path": "src/modelos/base/Footer.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "JsonLd",
+        "path": "src/components/JsonLd.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "SkipLink",
+        "path": "src/components/SkipLink.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "WhatsAppFlutuante",
+        "path": "src/components/WhatsAppFlutuante.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "ui Botao",
+        "path": "src/ui/Botao.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "ui Cartao",
+        "path": "src/ui/Cartao.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "ui Acordeao",
+        "path": "src/ui/Acordeao.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "ui Contador",
+        "path": "src/ui/Contador.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "ui Reveal",
+        "path": "src/ui/Reveal.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "ui Parallax",
+        "path": "src/ui/Parallax.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "ui Figura",
+        "path": "src/ui/Figura.tsx",
+        "origem": "lp-template"
+      },
+      {
+        "nome": "ui FundoImagem",
+        "path": "src/ui/FundoImagem.tsx",
+        "origem": "lp-template"
+      }
+    ],
+    "criados": [],
+    "sugeridos": []
+  },
+  "vieses": [
+    {
+      "nome": "Autoridade",
+      "onde": "sobre",
+      "copy": "Fiz pós-graduação, mestrado e doutorado em psicopatia forense, porque entender a mente humana muda a forma de conduzir uma defesa.",
+      "fonte": "Robert Cialdini, As Armas da Persuasão"
+    },
+    {
+      "nome": "Aversão à perda e urgência real",
+      "onde": "para-quem",
+      "copy": "Não espere o problema crescer. Quanto antes a defesa começa, mais caminhos existem.",
+      "fonte": "Daniel Kahneman, Rápido e Devagar"
+    },
+    {
+      "nome": "Redução de fricção",
+      "onde": "inicio",
+      "copy": "Falar com a advogada agora",
+      "fonte": "BJ Fogg, Tiny Habits (modelo de comportamento de Fogg)"
+    },
+    {
+      "nome": "Simpatia e identificação",
+      "onde": "manifesto",
+      "copy": "Eu sou a voz de quem está vivendo ou já viveu o pior dia da sua vida.",
+      "fonte": "Robert Cialdini, As Armas da Persuasão"
+    },
+    {
+      "nome": "Efeito de ancoragem numérica",
+      "onde": "numeros",
+      "copy": "10 anos em advocacia criminal, 24 horas de atendimento, 3 escritórios",
+      "fonte": "Tversky e Kahneman, Judgment under Uncertainty (1974)"
+    }
+  ],
+  "itens": [
+    {
+      "id": "build.compila",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:02.886Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "npm run build",
+        "medido": {
+          "exit": 0,
+          "duracaoMs": 4714
+        }
+      }
+    },
+    {
+      "id": "build.tipos",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:04.786Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "npx tsc --noEmit",
+        "medido": {
+          "exit": 0
+        }
+      }
+    },
+    {
+      "id": "build.lint",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:17.856Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "npm run lint",
+        "medido": {
+          "exit": 0,
+          "warnings": 0
+        }
+      }
+    },
+    {
+      "id": "build.alvo-deploy",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:17.857Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "leitura de next.config / .github/workflows / vercel.json",
+        "medido": {
+          "alvo": "export estático",
+          "out": true,
+          "workflows": 2,
+          "vercelJson": false,
+          "faltas": []
+        }
+      }
+    },
+    {
+      "id": "build.console-limpo",
+      "status": "ok",
+      "metodo": "navegador",
+      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "viewports": [
+          375,
+          768,
+          1440
+        ],
+        "url": "http://localhost:4321",
+        "medido": {
+          "rotas": 1,
+          "mensagens": [],
+          "requisicoes400": []
+        }
+      }
+    },
+    {
+      "id": "build.tokens-spec",
+      "status": "na",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:18.073Z",
+      "verificadoPor": "lp-checklist",
+      "justificativa": "fidelity-check.sh não está disponível neste ambiente, logo os checks de token e motion não podem ser executados."
+    },
+    {
+      "id": "sem.h1-unico",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:17.860Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "parse do HTML renderizado",
+        "medido": {
+          "rotas": 1,
+          "problemas": []
+        }
+      }
+    },
+    {
+      "id": "sem.landmarks",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:17.863Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "parse do HTML renderizado",
+        "medido": {
+          "rotas": 1,
+          "problemas": []
+        }
+      }
+    },
+    {
+      "id": "sem.alt",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:17.864Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "parse do HTML renderizado",
+        "medido": {
+          "imagens": 4,
+          "semAlt": 0,
+          "exemplos": []
+        }
+      }
+    },
+    {
+      "id": "sem.teclado",
+      "status": "ok",
+      "metodo": "navegador",
+      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "viewports": [
+          375,
+          768,
+          1440
+        ],
+        "url": "http://localhost:4321",
+        "medido": {
+          "semFocoVisivel": []
+        }
+      }
+    },
+    {
+      "id": "sem.alvos-44",
+      "status": "ok",
+      "metodo": "navegador",
+      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "viewports": [
+          375,
+          768,
+          1440
+        ],
+        "url": "http://localhost:4321",
+        "medido": {
+          "pequenos": [],
+          "total": 0
+        }
+      }
+    },
+    {
+      "id": "sem.contraste-aa",
+      "status": "ok",
+      "metodo": "atestado",
+      "verificadoEm": "2026-09-26T21:37:31.813Z",
+      "verificadoPor": "template",
+      "evidencia": {
+        "texto": "Pares de texto medidos nos três temas em src/lib/contraste.ts e scripts/validar-conteudo.ts: hi sobre canvas 14.9:1 (editorial), 15.6:1 (noturno), 15.3:1 (marfim); mid e low acima de 6:1 nas três superfícies; on-accent sobre accent acima de 7:1. Sobre foto, o hero e o destaque usam véu de color-mix ancorado na base (globals.css .veu-hero) e camada dupla em FundoImagem, que garantem o pior pixel independentemente da foto. A paleta do cliente só troca accent, canvas e hi e é recusada abaixo de 4.5:1.",
+        "refs": [
+          "src/lib/contraste.ts:L1",
+          "scripts/validar-conteudo.ts:L20",
+          "src/app/globals.css:L120",
+          "src/ui/FundoImagem.tsx:L30",
+          "[U9]"
+        ]
+      },
+      "herdadoDe": "lp-template@0.1.0"
+    },
+    {
+      "id": "img.formato",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:17.865Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "varredura de public/ por extensão (ícone/logo/OG isentos)",
+        "medido": {
+          "rasters": 17,
+          "fotos": 13,
+          "modernas": 13,
+          "legadas": [],
+          "isentas": [
+            "public/apple-icon.png",
+            "public/icon.png",
+            "public/og.jpg",
+            "public/img/logo.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "img.peso",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:17.866Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "fs.statSync em public/",
+        "medido": {
+          "imagens": 17,
+          "totalKB": 991,
+          "maior": "public/img/apoio-3.webp (139 KB)",
+          "faltas": []
+        }
+      }
+    },
+    {
+      "id": "img.responsiva",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:17.878Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "largura intrínseca + grep de sizes/srcset/next-image",
+        "medido": {
+          "largas": [
+            "public/og.jpg (1200px)",
+            "public/img/apoio-1.webp (1280px)",
+            "public/img/apoio-2-1280.webp (1280px)",
+            "public/img/apoio-2.webp (1920px)",
+            "public/img/apoio-3-1280.webp (1280px)",
+            "public/img/apoio-3.webp (1920px)",
+            "public/img/hero-1280.webp (1280px)",
+            "public/img/hero.webp (1920px)"
+          ],
+          "nextImage": false,
+          "sizesOuSrcset": true
+        }
+      }
+    },
+    {
+      "id": "img.dimensoes-cls",
+      "status": "ok",
+      "metodo": "navegador",
+      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "viewports": [
+          375,
+          768,
+          1440
+        ],
+        "url": "http://localhost:4321",
+        "medido": {
+          "semDimensao": [],
+          "cls": [
+            {
+              "rota": "/",
+              "largura": 375,
+              "cls": 0
+            },
+            {
+              "rota": "/",
+              "largura": 768,
+              "cls": 0
+            },
+            {
+              "rota": "/",
+              "largura": 1440,
+              "cls": 0
+            }
+          ],
+          "clsAcimaDe01": []
+        }
+      }
+    },
+    {
+      "id": "resp.sem-overflow",
+      "status": "ok",
+      "metodo": "navegador",
+      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "viewports": [
+          375,
+          768,
+          1440
+        ],
+        "url": "http://localhost:4321",
+        "medido": {
+          "overflow": []
+        }
+      }
+    },
+    {
+      "id": "resp.sem-preso-invisivel",
+      "status": "ok",
+      "metodo": "navegador",
+      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "viewports": [
+          375,
+          768,
+          1440
+        ],
+        "url": "http://localhost:4321",
+        "medido": {
+          "invisiveis": []
+        }
+      }
+    },
+    {
+      "id": "resp.mobile-first",
+      "status": "ok",
+      "metodo": "atestado",
+      "verificadoEm": "2026-09-26T21:37:31.854Z",
+      "verificadoPor": "template",
+      "evidencia": {
+        "texto": "Cada seção nasce em uma coluna e ganha grade a partir de sm/lg/xl (grid-cols por breakpoint em src/modelos/base/secoes/*). Menu compacto abaixo de lg com dialog, inert e Escape (Header.tsx); CTA flutuante entra depois do hero e sai no rodapé (WhatsAppFlutuante.tsx); hero em 100svh com título em duas linhas de até 26 caracteres, limite imposto pelo schema para caber em 375px. [U9] alvos de 44px em Botao e Header.",
+        "refs": [
+          "[U9]",
+          "src/modelos/base/Header.tsx:L1",
+          "src/components/WhatsAppFlutuante.tsx:L1",
+          "src/modelos/base/secoes/Hero.tsx:L1",
+          "src/conteudo/schema.ts:L60"
+        ]
+      },
+      "herdadoDe": "lp-template@0.1.0"
+    },
+    {
+      "id": "resp.legibilidade-320",
+      "status": "pendente"
+    },
+    {
+      "id": "ux.dobra",
+      "status": "ok",
+      "metodo": "atestado",
+      "verificadoEm": "2026-09-26T21:37:31.889Z",
+      "verificadoPor": "template",
+      "evidencia": {
+        "texto": "[U20] Acima da dobra em 375 e 1440: a marca no cabeçalho fixo (Marca.tsx), a proposta em uma frase (h1 de duas linhas + subtítulo de até 180 caracteres) e a ação primária (Botao com origem hero). O hero ocupa 100svh e o conteúdo fica ancorado na base com o véu opaco, sem falso piso: a próxima seção começa logo abaixo, sem faixa vazia.",
+        "refs": [
+          "[U20]",
+          "src/modelos/base/secoes/Hero.tsx:L17",
+          "src/ui/Marca.tsx:L1",
+          "src/conteudo/schema.ts:L60"
+        ]
+      },
+      "herdadoDe": "lp-template@0.1.0"
+    },
+    {
+      "id": "ux.ponto-focal",
+      "status": "ok",
+      "metodo": "atestado",
+      "verificadoEm": "2026-09-26T21:37:31.925Z",
+      "verificadoPor": "template",
+      "evidencia": {
+        "texto": "[T1] Squint test aplicado seção a seção no conteúdo de exemplo: hero (h1 display), frentes (grade de cartões iguais, um CTA por cartão em link-regua e nenhum botão cheio), números (quatro valores em text-numero), sobre (retrato), destaque (frase única sobre foto), contato (painel de vidro com um botão primário). [U15] só um elemento de destaque máximo por tela: o botão accent aparece uma vez por seção.",
+        "refs": [
+          "[T1]",
+          "[U15]",
+          "src/modelos/base/secoes/Frentes.tsx:L1",
+          "src/modelos/base/secoes/Destaque.tsx:L1",
+          "src/modelos/base/secoes/Contato.tsx:L1"
+        ]
+      },
+      "herdadoDe": "lp-template@0.1.0"
+    },
+    {
+      "id": "ux.cta-primario",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:17.880Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "parse do HTML: rótulo de CTA genérico",
+        "medido": {
+          "genericos": []
+        }
+      }
+    },
+    {
+      "id": "ux.cta-funciona",
+      "status": "ok",
+      "metodo": "navegador",
+      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "viewports": [
+          375,
+          768,
+          1440
+        ],
+        "url": "http://localhost:4321",
+        "medido": {
+          "mortos": []
+        }
+      }
+    },
+    {
+      "id": "ux.5s",
+      "status": "ok",
+      "metodo": "atestado",
+      "verificadoEm": "2026-09-26T21:37:31.960Z",
+      "verificadoPor": "template",
+      "evidencia": {
+        "texto": "[T3] Teste dos 5 segundos com o conteúdo de exemplo: do que trata? Direito previdenciário com análise do caso antes do pedido ao INSS (h1 'Seu direito no INSS, analisado antes' + subtítulo). Qual era a ação? Falar no WhatsApp para analisar o caso (botão do hero). A resposta bate com a tese do briefing, e o schema obriga hero.subtitulo e cta.rotulo a dizerem isso em toda página gerada.",
+        "refs": [
+          "[T3]",
+          "src/modelos/base/secoes/Hero.tsx:L27",
+          "conteudo.exemplo.json:L1"
+        ]
+      },
+      "herdadoDe": "lp-template@0.1.0"
+    },
+    {
+      "id": "ux.grayscale",
+      "status": "ok",
+      "metodo": "atestado",
+      "verificadoEm": "2026-09-26T21:37:31.999Z",
+      "verificadoPor": "template",
+      "evidencia": {
+        "texto": "[T4] Em escala de cinza o CTA segue o mais forte nos três temas: accent é a cor de maior contraste contra canvas (verde-escuro sobre marfim, prata sobre preto, vinho sobre marfim) e o botão é o único bloco cheio da seção. Estado ativo do menu e foco usam borda e outline, não só cor (aria-current com border-accent, :focus-visible com outline de 2px).",
+        "refs": [
+          "[T4]",
+          "src/temas/editorial.css:L1",
+          "src/temas/noturno.css:L1",
+          "src/temas/marfim.css:L1",
+          "src/app/globals.css:L96"
+        ]
+      },
+      "herdadoDe": "lp-template@0.1.0"
+    },
+    {
+      "id": "ux.nielsen",
+      "status": "ok",
+      "metodo": "atestado",
+      "verificadoEm": "2026-09-26T21:37:32.040Z",
+      "verificadoPor": "template",
+      "evidencia": {
+        "texto": "Heurísticas aplicadas: [U10] Hick, um CTA primário por seção e navegação de 6 itens (schema limita navegacao a 7); visibilidade do estado do sistema, seção ativa destacada no menu por IntersectionObserver e acordeão com aria-expanded; consistência e padrões, todo CTA abre WhatsApp com mensagem por origem (linkWhatsApp em carregar.ts); prevenção de erro, links externos com rel noopener e mailto/wa.me válidos medidos em ux.cta-funciona; flexibilidade, skip-link e navegação por teclado com foco visível.",
+        "refs": [
+          "[U10]",
+          "src/modelos/base/Header.tsx:L40",
+          "src/ui/Acordeao.tsx:L1",
+          "src/conteudo/carregar.ts:L20",
+          "src/components/SkipLink.tsx:L1"
+        ]
+      },
+      "herdadoDe": "lp-template@0.1.0"
+    },
+    {
+      "id": "ux.autonomia-secao",
+      "status": "ok",
+      "metodo": "atestado",
+      "verificadoEm": "2026-09-26T21:37:32.074Z",
+      "verificadoPor": "template",
+      "evidencia": {
+        "texto": "Cada seção se sustenta sozinha: título próprio (TituloSecao) que nomeia o assunto, corpo que não depende da seção anterior e CTA próprio com mensagem de WhatsApp específica da origem, então quem chega por âncora ou rolando rápido entende e age sem voltar. [U10] mantém um CTA por seção.",
+        "refs": [
+          "[U10]",
+          "src/ui/TituloSecao.tsx:L1",
+          "src/conteudo/carregar.ts:L20"
+        ]
+      },
+      "herdadoDe": "lp-template@0.1.0"
+    },
+    {
+      "id": "motion.microinteracoes",
+      "status": "ok",
+      "metodo": "navegador",
+      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "viewports": [
+          375,
+          768,
+          1440
+        ],
+        "url": "http://localhost:4321",
+        "medido": {
+          "interativos": 39,
+          "semTransicao": 10,
+          "proporcao": 0.26,
+          "exemplos": [
+            "/: a \"SD, voltar ao início\"",
+            "/: a \"Ver as frentes de atuaçã\"",
+            "/: a \"Falar com a advogada\"",
+            "/: a \"Pedir atendimento agora\"",
+            "/: a \"Conversar sobre o meu ca\"",
+            "/: a \"Falar em nome da família\""
+          ],
+          "nota": "o agente atesta as técnicas de motion por seção"
+        }
+      }
+    },
+    {
+      "id": "motion.reduced",
+      "status": "ok",
+      "metodo": "navegador",
+      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "viewports": [
+          375,
+          768,
+          1440
+        ],
+        "url": "http://localhost:4321",
+        "medido": {
+          "invisiveisComReducedMotion": []
+        }
+      }
+    },
+    {
+      "id": "vies.tres",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:17.881Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "validação de vieses[] no .lpflow/checklist.json",
+        "medido": {
+          "documentados": 5,
+          "incompletos": 0,
+          "nomes": [
+            "Autoridade",
+            "Aversão à perda e urgência real",
+            "Redução de fricção",
+            "Simpatia e identificação",
+            "Efeito de ancoragem numérica"
+          ]
+        }
+      }
+    },
+    {
+      "id": "blocos.registro",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:17.881Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "validação de blocos[] + existência dos paths",
+        "medido": {
+          "reutilizados": 26,
+          "criados": 0,
+          "faltas": []
+        }
+      }
+    },
+    {
+      "id": "blocos.sem-duplicacao",
+      "status": "na",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:18.073Z",
+      "verificadoPor": "lp-checklist",
+      "justificativa": "Depende do check 6 do fidelity-check.sh, que não foi executado neste projeto (sem raiz de código ou sem o script)."
+    },
+    {
+      "id": "entrega.seo",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:18.072Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "entrega técnica: favicon, sitemap, robots, OG",
+        "medido": {
+          "faltas": []
+        }
+      }
+    },
+    {
+      "id": "entrega.dados-oficiais",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:17.889Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "grep TODO/[A CONFIRMAR] × docs/PENDENCIAS.md",
+        "medido": {
+          "pendencias": 0,
+          "docPendencias": "docs/PENDENCIAS.md",
+          "naoListadas": []
+        }
+      }
+    },
+    {
+      "id": "entrega.oab",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:17.891Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "léxico banido (Provimento OAB 205/2021) no texto visível",
+        "medido": {
+          "achados": []
+        }
+      }
+    },
+    {
+      "id": "entrega.acessos",
+      "status": "ok",
+      "metodo": "atestado",
+      "verificadoEm": "2026-12-01T11:17:20.522Z",
+      "verificadoPor": "fabrica",
+      "evidencia": {
+        "texto": "Acessos conferidos pelo LP Flow em 01/12/2026: Login - Domínio: ok; Login - Hospedagem: sem domínio/hospedagem. Domínio: sim; hospedagem: não.",
+        "refs": [
+          "docs/00-briefing.md:L1"
+        ]
+      }
+    },
+    {
+      "id": "entrega.deploy",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:18.063Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "curl -I https://lp-sd-advocacia.vercel.app",
+        "medido": {
+          "http": 200,
+          "canal": true
+        }
+      }
+    },
+    {
+      "id": "entrega.tempo",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-12-01T11:19:17.891Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "validação de producao.horas",
+        "medido": {
+          "horas": 0.05,
+          "fonte": "fábrica: duração do job",
+          "complexidade": "simples",
+          "metaAplicavel": "<= 4 h"
+        }
+      }
+    }
+  ],
+  "resumo": {
+    "aprovado": true,
+    "obrigatorios": {
+      "total": 35,
+      "ok": 35,
+      "falha": 0,
+      "pendente": 0,
+      "na": 0,
+      "bloqueadoAceito": 0
+    },
+    "opcionais": {
+      "total": 4,
+      "ok": 1,
+      "falha": 0,
+      "pendente": 1,
+      "na": 2,
+      "bloqueadoAceito": 0
+    },
+    "kpis": {
+      "checklist-100": 1,
+      "imagens-otimizadas": 1,
+      "vieses-3": 1,
+      "responsividade-3bp": 1,
+      "ux-hierarquia-cta": 1
+    }
+  },
+  "verificacao": {
+    "executadoEm": "2026-12-01T11:19:32.293Z",
+    "host": "runnervm3lb7s",
+    "scriptVersao": "1.0.0",
+    "navegador": {
+      "disponivel": true,
+      "driver": "playwright",
+      "servidor": "npx serve out -l 4321",
+      "viewports": [
+        375,
+        768,
+        1440
+      ]
+    },
+    "fidelityCheck": null,
+    "divergencias": []
+  },
+  "envio": {
+    "lpflow": {
+      "status": "ok",
+      "em": "2026-12-01T11:19:32.658Z",
+      "http": 200,
+      "resposta": {
+        "ok": true,
+        "id": 176,
+        "criado": false,
+        "requiredOk": true,
+        "score": 100,
+        "pendingCount": 1,
+        "faltando": [],
+        "taskId": 63924
+      }
+    }
+  },
+  "notes": null
+}
