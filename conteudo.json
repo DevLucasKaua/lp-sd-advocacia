@@ -1,66 +1,81 @@
 {
   "versao": 1,
-  "site": { "url": "https://lp-template.vercel.app", "slug": "lp-template" },
+  "site": {
+    "url": "https://lp-sd-advocacia.vercel.app",
+    "slug": "lp-sd-advocacia"
+  },
   "escritorio": {
-    "nome": "Almeida e Prado Advocacia",
-    "nomeCurto": "Almeida e Prado",
+    "nome": "SD Advocacia",
+    "nomeCurto": "SD",
     "advogado": {
-      "nome": "Helena Almeida Prado",
+      "nome": "Sheylla Maria Duarte",
       "tratamento": "Advogada",
-      "oab": { "numero": "123.456", "uf": "SP" },
-      "tempoExperiencia": "12 anos em Direito Previdenciário"
+      "oab": {
+        "numero": "51.430",
+        "uf": "PE"
+      },
+      "tempoExperiencia": "10 anos"
     },
     "areas": [
-      "Direito Previdenciário",
-      "Aposentadoria por tempo de contribuição",
-      "Benefício por incapacidade",
-      "Revisão de benefício do INSS"
+      "Prisão em flagrante",
+      "Audiência de custódia",
+      "Inquérito policial",
+      "Processo criminal e Tribunal do Júri",
+      "Crimes empresariais e tributários"
     ]
   },
   "contato": {
-    "whatsappE164": "+5511999990000",
-    "telefoneExibicao": "(11) 99999-0000",
-    "email": "contato@almeidaeprado.adv.br",
-    "instagramUsuario": "@almeidaeprado.adv",
-    "endereco": {
-      "logradouro": "Rua Augusta, 1200, sala 84",
-      "bairro": "Consolação",
-      "cidade": "São Paulo",
-      "uf": "SP",
-      "cep": "01304-001"
-    },
+    "whatsappE164": "+5581998568065",
+    "telefoneExibicao": "(81) 99856-8065",
+    "email": "escritorio@bdsadvocacia.com",
+    "instagramUsuario": "@advocacia_criminalista_",
     "atendimentoOnline": true
   },
   "seo": {
-    "titulo": "Advogada previdenciária em São Paulo",
-    "descricao": "Análise do seu caso no INSS antes de qualquer pedido: aposentadoria, benefício por incapacidade e revisão. Presencial em São Paulo e online no Brasil.",
+    "titulo": "Advogada Criminalista 24 horas | SD Advocacia",
+    "descricao": "Advogada criminalista com atendimento 24 horas: prisão em flagrante, audiência de custódia, inquérito e processo criminal. Presencial em PE e online no Brasil.",
     "palavrasChave": [
-      "advogada previdenciária",
-      "aposentadoria INSS",
-      "benefício por incapacidade",
-      "revisão de benefício",
-      "São Paulo"
+      "advogada criminalista",
+      "advogado criminal 24 horas",
+      "prisão em flagrante",
+      "audiência de custódia",
+      "inquérito policial",
+      "defesa criminal",
+      "tribunal do júri",
+      "crimes tributários",
+      "crimes empresariais",
+      "advogada criminalista Pernambuco"
     ]
   },
-  "tema": { "id": "editorial" },
+  "modelo": "manifesto",
+  "tema": {
+    "id": "noturno",
+    "paleta": {
+      "accent": "#878fa4",
+      "apoio": "#6a7797",
+      "escura": "#11204b"
+    }
+  },
   "whatsapp": {
-    "padrao": "Olá! Vim pelo site do escritório e gostaria de falar sobre o meu caso no INSS.",
+    "padrao": "Olá, Dra. Sheylla. Preciso de atendimento criminal e gostaria de falar com a senhora.",
     "porOrigem": {
-      "header": "Olá! Vim pelo site e gostaria de conversar sobre o meu caso no INSS.",
-      "hero": "Olá! Quero entender se tenho direito a algum benefício do INSS.",
-      "aposentadoria": "Olá! Quero saber se já posso me aposentar e qual a melhor regra para mim.",
-      "incapacidade": "Olá! Estou sem condições de trabalhar e quero saber sobre benefício por incapacidade.",
-      "revisao": "Olá! Acho que o meu benefício foi calculado errado e quero uma revisão.",
-      "negado": "Olá! O INSS negou o meu pedido e preciso de orientação.",
-      "sobre": "Olá! Li sobre o escritório no site e quero conversar sobre o meu caso.",
-      "diferenciais": "Olá! Quero que o meu caso seja analisado antes de qualquer pedido no INSS.",
-      "paraQuem": "Olá! Me identifiquei com uma das situações do site e quero conversar.",
-      "metodo": "Olá! Vi como funciona o atendimento e quero começar pela análise inicial.",
-      "destaque": "Olá! Quero agendar a análise do meu caso no INSS.",
-      "faq": "Olá! Fiquei com uma dúvida depois de ler as perguntas frequentes.",
-      "contato": "Olá! Gostaria de falar agora sobre o meu caso no INSS.",
-      "rodape": "Olá! Vim pelo site do escritório e gostaria de falar sobre um benefício do INSS.",
-      "flutuante": "Olá! Estou no site do escritório e quero tirar uma dúvida sobre o INSS."
+      "404": "Olá, Dra. Sheylla. Cheguei ao site e preciso de atendimento criminal.",
+      "header": "Olá, Dra. Sheylla. Vim pelo site e preciso de atendimento criminal.",
+      "rodape": "Olá, Dra. Sheylla. Encontrei seu contato no site e quero falar sobre um caso criminal.",
+      "flutuante": "Olá, Dra. Sheylla. Preciso de ajuda com um caso criminal agora.",
+      "hero": "Olá, Dra. Sheylla. Preciso de uma advogada criminalista com urgência.",
+      "frentes-flagrante": "Olá, Dra. Sheylla. Uma pessoa da minha família foi presa em flagrante e preciso de ajuda agora.",
+      "frentes-inquerito": "Olá, Dra. Sheylla. Fui intimado para depor ou estou sendo investigado e preciso de orientação.",
+      "frentes-processo": "Olá, Dra. Sheylla. Respondo a um processo criminal e quero falar sobre a minha defesa.",
+      "frentes-empresarial": "Olá, Dra. Sheylla. Sou empresário, recebi uma intimação ou auto de infração e temo consequências criminais.",
+      "frentes-tributario": "Olá, Dra. Sheylla. Minha empresa tem dívidas de INSS ou ICMS e quero evitar que isso vire processo criminal.",
+      "paraquem": "Olá, Dra. Sheylla. Me identifiquei com uma das situações do site e preciso de orientação.",
+      "sobre": "Olá, Dra. Sheylla. Li sobre a sua trajetória e quero falar diretamente com a senhora sobre o meu caso.",
+      "diferenciais": "Olá, Dra. Sheylla. Quero ser atendido pessoalmente pela senhora em um caso criminal.",
+      "metodo": "Olá, Dra. Sheylla. Quero começar o atendimento do meu caso criminal.",
+      "destaque": "Olá, Dra. Sheylla. Estou vivendo um momento difícil e preciso de uma advogada criminalista.",
+      "faq": "Olá, Dra. Sheylla. Tenho uma dúvida sobre um caso criminal que não está no site.",
+      "contato": "Olá, Dra. Sheylla. Quero falar agora sobre um caso criminal."
     }
   },
   "imagens": {
@@ -69,14 +84,21 @@
       "larguras": [800, 1280, 1920],
       "maior": 1920,
       "altura": 1080,
-      "alt": "Mesa de trabalho com documentos e caneta, em luz natural"
+      "alt": "Sombras na arquitetura"
     },
     "retrato": {
       "base": "/img/retrato",
       "larguras": [800, 1200],
       "maior": 1200,
       "altura": 1500,
-      "alt": "Helena Almeida Prado em seu escritório"
+      "alt": "Retrato profissional da advogada criminalista Sheylla Maria Duarte, da SD Advocacia"
+    },
+    "logo": {
+      "src": "/img/logo.png",
+      "largura": 389,
+      "altura": 320,
+      "tom": "escuro",
+      "cores": ["#11204b", "#4c5877", "#878fa4"]
     },
     "apoio": [
       {
@@ -84,14 +106,14 @@
         "larguras": [800, 1280],
         "maior": 1280,
         "altura": 1600,
-        "alt": "Mãos de uma pessoa idosa segurando documentos"
+        "alt": "Detalhe de documentos sobre a mesa"
       },
       {
         "base": "/img/apoio-2",
         "larguras": [800, 1280, 1920],
         "maior": 1920,
         "altura": 1080,
-        "alt": "Corredor de um prédio público em contraluz"
+        "alt": "Ambiente do escritório em luz natural"
       },
       {
         "base": "/img/apoio-3",
@@ -103,49 +125,115 @@
     ]
   },
   "navegacao": [
-    { "rotulo": "Início", "secao": "inicio" },
-    { "rotulo": "Atuação", "secao": "atuacao" },
-    { "rotulo": "Escritório", "secao": "escritorio" },
-    { "rotulo": "Para quem", "secao": "para-quem" },
-    { "rotulo": "Dúvidas", "secao": "duvidas" },
-    { "rotulo": "Contato", "secao": "contato" }
+    {
+      "rotulo": "Atuação",
+      "secao": "atuacao"
+    },
+    {
+      "rotulo": "Para quem",
+      "secao": "para-quem"
+    },
+    {
+      "rotulo": "Sobre",
+      "secao": "sobre"
+    },
+    {
+      "rotulo": "Como funciona",
+      "secao": "como-funciona"
+    },
+    {
+      "rotulo": "Dúvidas",
+      "secao": "duvidas"
+    },
+    {
+      "rotulo": "Contato",
+      "secao": "contato"
+    }
   ],
   "secoes": [
     {
       "id": "inicio",
       "tipo": "hero",
       "dados": {
-        "tituloLinhaUm": "Seu direito no INSS,",
-        "tituloLinhaDois": "analisado antes",
-        "subtitulo": "Aposentadoria, benefício por incapacidade e revisão. O caso é estudado antes de qualquer pedido, para você saber o que esperar.",
-        "cta": { "rotulo": "Analisar o meu caso", "origem": "hero" }
+        "eyebrow": "Advocacia criminal 24 horas",
+        "tituloLinhaUm": "Prisão em flagrante?",
+        "tituloLinhaDois": "Advogada criminalista",
+        "tituloLinhaTres": "24 horas por dia.",
+        "enfase": "24 horas por dia.",
+        "subtitulo": "Atuação imediata em delegacia, audiência de custódia, inquérito e processo criminal. Atendimento pessoal, de madrugada e fim de semana, em PE e online no Brasil.",
+        "cta": {
+          "rotulo": "Falar com a advogada agora",
+          "origem": "hero"
+        },
+        "ctaSecundario": {
+          "rotulo": "Ver as frentes de atuação",
+          "secao": "atuacao"
+        },
+        "fatos": [
+          {
+            "rotulo": "Inscrição",
+            "valor": "OAB/PE 51.430"
+          },
+          {
+            "rotulo": "Experiência",
+            "valor": "10 anos em advocacia criminal"
+          },
+          {
+            "rotulo": "Plantão",
+            "valor": "24 horas, todos os dias"
+          }
+        ]
       }
     },
     {
       "id": "atuacao",
       "tipo": "frentes",
       "dados": {
-        "titulo": "Frentes de atuação",
+        "eyebrow": "Frentes de atuação",
+        "titulo": "Da delegacia ao Tribunal do Júri",
+        "enfase": "Tribunal do Júri",
+        "introducao": "Cada fase do caso criminal pede uma ação diferente. A atuação começa no primeiro chamado e segue até o fim do problema.",
         "itens": [
           {
-            "rotulo": "Aposentadoria",
-            "descricao": "Tempo de contribuição, idade, especial e por pontos. Simulação das regras de transição para escolher a melhor data.",
-            "cta": { "rotulo": "Falar sobre aposentadoria", "origem": "aposentadoria" }
+            "rotulo": "Prisão em flagrante",
+            "etiqueta": "Urgente",
+            "descricao": "Atuação imediata, com ida à delegacia, acompanhamento do depoimento e atuação na audiência de custódia, buscando a liberdade do cliente o quanto antes.",
+            "cta": {
+              "rotulo": "Pedir atendimento no flagrante",
+              "origem": "frentes-flagrante"
+            }
           },
           {
-            "rotulo": "Benefício por incapacidade",
-            "descricao": "Auxílio por incapacidade temporária e aposentadoria por incapacidade permanente, com preparação para a perícia.",
-            "cta": { "rotulo": "Falar sobre incapacidade", "origem": "incapacidade" }
+            "rotulo": "Inquérito policial",
+            "descricao": "Acompanhamento completo de inquéritos policiais, desde a intimação para depor até o encerramento da investigação.",
+            "cta": {
+              "rotulo": "Falar sobre a intimação",
+              "origem": "frentes-inquerito"
+            }
           },
           {
-            "rotulo": "Revisão de benefício",
-            "descricao": "Conferência do cálculo do INSS e pedido de revisão quando há salários ou períodos deixados de fora.",
-            "cta": { "rotulo": "Pedir uma revisão", "origem": "revisao" }
+            "rotulo": "Processo criminal e Júri",
+            "descricao": "Defesa em processos criminais em todas as fases, inclusive Tribunal do Júri.",
+            "cta": {
+              "rotulo": "Falar sobre a minha defesa",
+              "origem": "frentes-processo"
+            }
           },
           {
-            "rotulo": "Benefício negado",
-            "descricao": "Recurso administrativo ou ação judicial quando o INSS indefere ou cessa o benefício.",
-            "cta": { "rotulo": "Recorrer da negativa", "origem": "negado" }
+            "rotulo": "Crimes empresariais",
+            "descricao": "Atendimento a empresários que recebem intimação, notificação ou auto de infração e podem responder criminalmente.",
+            "cta": {
+              "rotulo": "Analisar a notificação recebida",
+              "origem": "frentes-empresarial"
+            }
+          },
+          {
+            "rotulo": "Dívida tributária com risco penal",
+            "descricao": "Reestruturação de dívidas tributárias e previdenciárias de empresas (INSS descontado e não recolhido, ICMS declarado e não pago, autos de infração), para evitar que a dívida se transforme em processo criminal.",
+            "cta": {
+              "rotulo": "Falar sobre a dívida da empresa",
+              "origem": "frentes-tributario"
+            }
           }
         ]
       }
@@ -154,77 +242,23 @@
       "id": "numeros",
       "tipo": "numeros",
       "dados": {
-        "titulo": "O escritório em números",
-        "itens": [
-          { "rotulo": "Anos de atuação", "valor": "12", "animar": true },
-          { "rotulo": "Casos analisados", "valor": "1400", "sufixo": "+", "animar": true },
-          { "rotulo": "Cidades atendidas", "valor": "38", "animar": true },
-          { "rotulo": "Ano de fundação", "valor": "2014", "animar": false }
-        ]
-      }
-    },
-    {
-      "id": "escritorio",
-      "tipo": "sobre",
-      "dados": {
-        "titulo": "Quem cuida do seu caso",
-        "paragrafos": [
-          "Helena Almeida Prado atua exclusivamente em Direito Previdenciário desde 2014. O escritório nasceu do atendimento a trabalhadores rurais e hoje acompanha segurados de todo o país.",
-          "Cada caso passa por uma análise documental antes de qualquer pedido ao INSS. É esse estudo que evita indeferimentos evitáveis e define a melhor estratégia."
-        ],
-        "cta": { "rotulo": "Falar com o escritório", "origem": "sobre" }
-      }
-    },
-    {
-      "id": "credenciais",
-      "tipo": "credenciais",
-      "dados": {
-        "titulo": "Formação e credenciais",
+        "titulo": "Presença quando o caso não pode esperar",
         "itens": [
           {
-            "rotulo": "Especialista em Direito Previdenciário",
-            "detalhe": "Pós-graduação pela Escola Paulista de Direito"
+            "rotulo": "anos em advocacia criminal",
+            "valor": "10",
+            "animar": true
           },
           {
-            "rotulo": "Membro da Comissão de Direito Previdenciário",
-            "detalhe": "OAB/SP, desde 2019"
+            "rotulo": "horas de atendimento por dia",
+            "valor": "24",
+            "sufixo": "h",
+            "animar": true
           },
           {
-            "rotulo": "Instrutora de cálculo previdenciário",
-            "detalhe": "Cursos para advogados e contadores"
-          },
-          {
-            "rotulo": "Atendimento em todo o Brasil",
-            "detalhe": "Processos eletrônicos no INSS e na Justiça Federal"
-          }
-        ]
-      }
-    },
-    {
-      "id": "conducao",
-      "tipo": "diferenciais",
-      "dados": {
-        "titulo": "Como o caso é conduzido",
-        "itens": [
-          {
-            "rotulo": "Análise antes do pedido",
-            "descricao": "O CNIS, a carteira e os laudos são estudados antes de protocolar. Pedido mal instruído é a principal causa de negativa.",
-            "cta": { "rotulo": "Começar pela análise", "origem": "diferenciais" }
-          },
-          {
-            "rotulo": "Documentos organizados",
-            "descricao": "Uma lista do que reunir e em que ordem, para o processo não parar por exigência.",
-            "cta": { "rotulo": "Organizar meus documentos", "origem": "diferenciais" }
-          },
-          {
-            "rotulo": "Preparação para a perícia",
-            "descricao": "Orientação sobre o que levar e como relatar a limitação, sem exagero e sem omissão.",
-            "cta": { "rotulo": "Preparar a perícia", "origem": "incapacidade" }
-          },
-          {
-            "rotulo": "Acompanhamento até o fim",
-            "descricao": "Você recebe atualização a cada movimentação, do protocolo à implantação do benefício.",
-            "cta": { "rotulo": "Acompanhar meu processo", "origem": "diferenciais" }
+            "rotulo": "escritórios de atendimento",
+            "valor": "3",
+            "animar": true
           }
         ]
       }
@@ -233,154 +267,318 @@
       "id": "para-quem",
       "tipo": "paraQuem",
       "dados": {
-        "titulo": "Para quem é este atendimento",
+        "eyebrow": "Para quem é",
+        "titulo": "Se você está em uma destas situações, fale agora",
+        "introducao": "Quem procura uma criminalista quase sempre está diante de uma urgência. Veja se o seu caso está aqui.",
         "situacoes": [
           {
-            "titulo": "Quem quer saber quando pode se aposentar",
-            "apoio": "E qual regra de transição dá o melhor valor."
+            "rotulo": "Família",
+            "titulo": "Alguém da minha família foi preso em flagrante",
+            "apoio": "Mães, esposas, filhos e irmãos que precisam de uma advogada criminalista com urgência, a qualquer hora."
           },
           {
-            "titulo": "Quem está afastado e sem renda",
-            "apoio": "Com atestado, laudo ou perícia marcada."
+            "rotulo": "Investigação",
+            "titulo": "Fui intimado para depor ou estou sendo investigado",
+            "apoio": "Acompanhamento desde a intimação até o encerramento do inquérito policial."
           },
           {
-            "titulo": "Quem teve o pedido negado pelo INSS",
-            "apoio": "Indeferimento, cessação ou exigência não cumprida."
+            "rotulo": "Processo",
+            "titulo": "Respondo a um processo criminal",
+            "apoio": "Defesa em todas as fases do processo, inclusive no Tribunal do Júri."
           },
           {
-            "titulo": "Quem desconfia do valor do benefício",
-            "apoio": "Salários ou períodos que não entraram no cálculo."
+            "rotulo": "Empresário",
+            "titulo": "Recebi intimação, notificação fiscal ou auto de infração",
+            "apoio": "Empresários e profissionais liberais que temem consequências criminais de uma autuação."
           },
           {
-            "titulo": "Quem trabalhou no campo ou em atividade especial",
-            "apoio": "Tempo rural e insalubridade contam a mais."
+            "rotulo": "Empresa",
+            "titulo": "Minha empresa tem INSS, ICMS ou tributos em atraso",
+            "apoio": "Empresas indicadas por contadores, que querem evitar que a dívida vire processo criminal."
           }
         ],
-        "cta": { "rotulo": "Contar a minha situação", "origem": "paraQuem" }
+        "fechamento": "Não espere o problema crescer. Quanto antes a defesa começa, mais caminhos existem.",
+        "cta": {
+          "rotulo": "Contar a minha situação",
+          "origem": "paraquem"
+        }
+      }
+    },
+    {
+      "id": "sobre",
+      "tipo": "sobre",
+      "dados": {
+        "eyebrow": "Sheylla Maria Duarte",
+        "titulo": "Uma criminalista que conhece o sistema por dentro",
+        "enfase": "por dentro",
+        "paragrafos": [
+          "Sou advogada criminalista há 10 anos. Comecei vivendo a realidade do sistema prisional por dentro, o que me deu uma visão que poucos advogados têm sobre o que acontece com quem é preso e com a família que fica do lado de fora.",
+          "Fiz pós-graduação, mestrado e doutorado em psicopatia forense, porque entender a mente humana muda a forma de conduzir uma defesa. Atendo em três escritórios e para clientes de todo o Brasil, sempre com atendimento pessoal e imediato.",
+          "Meu trabalho é estar ao lado de quem está vivendo o pior dia da sua vida e conduzir essa pessoa até o fim do problema."
+        ],
+        "fatos": [
+          {
+            "rotulo": "Inscrição",
+            "valor": "OAB/PE 51.430"
+          },
+          {
+            "rotulo": "Formação",
+            "valor": "Doutorado em psicopatia forense"
+          }
+        ],
+        "cta": {
+          "rotulo": "Falar direto com a Dra. Sheylla",
+          "origem": "sobre"
+        }
+      }
+    },
+    {
+      "id": "credenciais",
+      "tipo": "credenciais",
+      "dados": {
+        "titulo": "Formação e trajetória",
+        "itens": [
+          {
+            "rotulo": "Sheylla Maria Duarte",
+            "oab": "OAB/PE 51.430",
+            "atuacao": "Advocacia criminal"
+          },
+          {
+            "rotulo": "Doutorado em psicopatia forense"
+          },
+          {
+            "rotulo": "Mestrado em psicopatia forense"
+          },
+          {
+            "rotulo": "Pós-graduação em psicopatia forense"
+          },
+          {
+            "rotulo": "10 anos em advocacia criminal",
+            "detalhe": "Com experiência dentro do sistema prisional."
+          }
+        ]
+      }
+    },
+    {
+      "id": "diferenciais",
+      "tipo": "diferenciais",
+      "dados": {
+        "eyebrow": "Por que a SD Advocacia",
+        "titulo": "O cliente não é um número",
+        "enfase": "não é um número",
+        "introducao": "Atendo pessoalmente, sem intermediários, e respondo na hora, inclusive de madrugada, quando um flagrante não pode esperar.",
+        "itens": [
+          {
+            "rotulo": "Atendimento pessoal, sem intermediários",
+            "descricao": "Quem atende é a própria advogada, do primeiro contato ao fim do caso.",
+            "cta": {
+              "rotulo": "Falar com a advogada",
+              "origem": "diferenciais"
+            }
+          },
+          {
+            "rotulo": "Resposta na hora, de madrugada também",
+            "descricao": "Atendimento 24 horas, inclusive madrugadas e fins de semana, porque um flagrante não pode esperar.",
+            "cta": {
+              "rotulo": "Pedir atendimento agora",
+              "origem": "diferenciais"
+            }
+          },
+          {
+            "rotulo": "O processo e a pessoa por trás do caso",
+            "descricao": "Experiência dentro do sistema prisional e doutorado em psicopatia forense para entender o comportamento por trás de cada caso.",
+            "cta": {
+              "rotulo": "Conversar sobre o meu caso",
+              "origem": "diferenciais"
+            }
+          },
+          {
+            "rotulo": "Família informada em cada etapa",
+            "descricao": "Acompanho cada etapa e mantenho a família informada sobre o andamento.",
+            "cta": {
+              "rotulo": "Falar em nome da família",
+              "origem": "diferenciais"
+            }
+          }
+        ]
       }
     },
     {
       "id": "como-funciona",
       "tipo": "metodo",
       "dados": {
-        "titulo": "Como funciona o atendimento",
+        "eyebrow": "Como funciona",
+        "titulo": "Do primeiro chamado ao fim do problema",
+        "introducao": "Um caminho claro para quem está no meio de uma urgência.",
         "etapas": [
           {
-            "titulo": "Conversa inicial",
-            "descricao": "Você conta a situação pelo WhatsApp e recebe a lista de documentos."
+            "titulo": "Chamado pelo WhatsApp",
+            "descricao": "Você conta o que aconteceu, a qualquer hora. A resposta vem da própria advogada."
           },
           {
-            "titulo": "Análise do caso",
-            "descricao": "Estudo do CNIS, dos vínculos e dos laudos, com parecer sobre o direito."
+            "titulo": "Atuação imediata",
+            "descricao": "Em caso de flagrante, ida à delegacia, acompanhamento do depoimento e preparação para a audiência de custódia."
           },
           {
-            "titulo": "Pedido ou ação",
-            "descricao": "Protocolo no INSS ou ajuizamento, com todos os documentos organizados."
+            "titulo": "Estratégia de defesa",
+            "descricao": "Análise do inquérito ou do processo e definição dos próximos passos da defesa."
           },
           {
-            "titulo": "Acompanhamento",
-            "descricao": "Atualização a cada movimentação até a implantação do benefício."
+            "titulo": "Acompanhamento até o fim",
+            "descricao": "Cada etapa é acompanhada de perto, com a família informada sobre o andamento."
           }
         ],
-        "cta": { "rotulo": "Começar pela conversa inicial", "origem": "metodo" }
+        "documentos": {
+          "titulo": "O que ajuda ter em mãos no primeiro contato",
+          "itens": [
+            "Nome completo da pessoa",
+            "Delegacia ou local onde está",
+            "Documento com foto",
+            "Intimação ou notificação recebida",
+            "Auto de infração, se houver"
+          ]
+        },
+        "cta": {
+          "rotulo": "Começar o atendimento agora",
+          "origem": "metodo"
+        }
       }
     },
     {
-      "id": "relatos",
-      "tipo": "depoimentos",
-      "dados": {
-        "titulo": "O que dizem os clientes",
-        "itens": [
-          {
-            "texto": "Meu pedido tinha sido negado duas vezes. Depois da análise, entendi o que faltava e o benefício foi concedido.",
-            "autor": "M. S.",
-            "contexto": "Aposentadoria por tempo de contribuição"
-          },
-          {
-            "texto": "Fui orientada sobre a perícia com calma e clareza. Cheguei preparada e sem medo.",
-            "autor": "R. F.",
-            "contexto": "Benefício por incapacidade"
-          },
-          {
-            "texto": "Descobri que dois anos de trabalho não estavam no cálculo. A revisão mudou o valor.",
-            "autor": "J. C.",
-            "contexto": "Revisão de benefício"
-          }
-        ]
-      }
-    },
-    {
-      "id": "destaque",
+      "id": "manifesto",
       "tipo": "destaque",
       "dados": {
-        "frase": "Nenhum pedido sai antes de o caso ser estudado.",
-        "apoio": "É a análise prévia que separa um benefício concedido de um indeferimento que poderia ter sido evitado.",
-        "cta": { "rotulo": "Agendar a análise do meu caso", "origem": "destaque" }
+        "frase": "Eu sou a voz de quem está vivendo ou já viveu o pior dia da sua vida.",
+        "apoio": "Sheylla Maria Duarte, advogada criminalista. OAB/PE 51.430.",
+        "cta": {
+          "rotulo": "Falar com a Dra. Sheylla",
+          "origem": "destaque"
+        }
       }
     },
     {
       "id": "duvidas",
       "tipo": "faq",
       "dados": {
-        "titulo": "Perguntas frequentes",
-        "cta": { "rotulo": "Tirar uma dúvida", "origem": "faq" },
+        "eyebrow": "Dúvidas frequentes",
+        "titulo": "Perguntas de quem precisa de uma criminalista",
         "perguntas": [
           {
-            "pergunta": "Preciso ir ao escritório para ser atendido?",
-            "resposta": "Não. O atendimento é feito online em todo o Brasil, e os processos no INSS e na Justiça Federal são eletrônicos. Quem prefere pode ser atendido presencialmente em São Paulo."
+            "pergunta": "Vocês atendem de madrugada e no fim de semana?",
+            "resposta": "Sim. O atendimento é 24 horas, inclusive madrugadas e fins de semana. Em um flagrante, o contato pelo WhatsApp é respondido na hora pela própria advogada."
           },
           {
-            "pergunta": "Quanto tempo leva a análise do caso?",
-            "resposta": "Depois que os documentos chegam, a análise leva em média cinco dias úteis. Você recebe um parecer por escrito dizendo se há direito, qual o caminho e o que falta."
+            "pergunta": "Atendem fora de Pernambuco?",
+            "resposta": "Sim. O atendimento é presencial em Pernambuco e online para clientes de todo o Brasil."
           },
           {
-            "pergunta": "Já pedi no INSS e foi negado. Ainda dá para fazer algo?",
-            "resposta": "Na maioria dos casos, sim. Existe prazo para recurso administrativo e, mesmo depois dele, é possível entrar com ação judicial. O primeiro passo é entender o motivo da negativa."
+            "pergunta": "O que é a audiência de custódia?",
+            "resposta": "É a audiência em que a pessoa presa em flagrante é apresentada a um juiz, que analisa a legalidade da prisão e decide se ela continua presa ou responde em liberdade. A presença da advogada nesse momento é decisiva para a defesa."
           },
           {
-            "pergunta": "Quais documentos devo reunir?",
-            "resposta": "Documento com foto, CPF, carteira de trabalho, extrato do CNIS e, no caso de incapacidade, laudos e exames. A lista completa é enviada na conversa inicial, adaptada ao seu caso."
+            "pergunta": "Fui intimado para depor. Preciso de advogado?",
+            "resposta": "É recomendável. O que se diz no depoimento pode ser usado ao longo da investigação. Com acompanhamento desde a intimação, você chega orientado e com os seus direitos preservados."
           },
           {
-            "pergunta": "Trabalhei na roça sem carteira assinada. Esse tempo conta?",
-            "resposta": "Pode contar. O tempo rural é comprovado por documentos da época e por testemunhas, e há regras próprias para o segurado especial."
+            "pergunta": "Dívida de INSS ou ICMS da empresa pode virar crime?",
+            "resposta": "Pode. O INSS descontado do empregado e não recolhido e o ICMS declarado e não pago podem gerar responsabilização criminal. A reestruturação da dívida busca evitar que ela se transforme em processo criminal."
+          },
+          {
+            "pergunta": "Vou falar com a advogada ou com um assistente?",
+            "resposta": "Com a advogada. O atendimento é pessoal, sem intermediários, do primeiro contato ao fim do caso."
           }
-        ]
+        ],
+        "cta": {
+          "rotulo": "Tirar a minha dúvida no WhatsApp",
+          "origem": "faq"
+        }
       }
     },
     {
       "id": "contato",
       "tipo": "contato",
       "dados": {
-        "titulo": "Fale com o escritório",
-        "apoio": "Conte a sua situação pelo WhatsApp. A primeira conversa serve para entender o caso e enviar a lista de documentos.",
-        "cta": { "rotulo": "Falar no WhatsApp", "origem": "contato" }
+        "eyebrow": "Contato",
+        "titulo": "Precisa de uma criminalista agora?",
+        "enfase": "agora",
+        "apoio": "Atendimento 24 horas pelo WhatsApp, presencial em Pernambuco e online para todo o Brasil. Quem responde é a própria advogada.",
+        "fatos": [
+          {
+            "rotulo": "WhatsApp",
+            "valor": "(81) 99856-8065",
+            "link": "whatsapp"
+          },
+          {
+            "rotulo": "E-mail",
+            "valor": "escritorio@bdsadvocacia.com",
+            "link": "email"
+          },
+          {
+            "rotulo": "Instagram",
+            "valor": "@advocacia_criminalista_",
+            "link": "instagram"
+          }
+        ],
+        "cta": {
+          "rotulo": "Falar com a advogada agora",
+          "origem": "contato"
+        }
       }
     }
   ],
   "rodape": {
-    "descricao": "Escritório de advocacia dedicado ao Direito Previdenciário, com atendimento presencial em São Paulo e online em todo o Brasil.",
-    "avisoOab": "Este site tem caráter informativo, em conformidade com o Código de Ética e Disciplina da OAB e com o Provimento 205/2021. Não há promessa de resultado. Cada caso é analisado individualmente."
+    "descricao": "SD Advocacia: advocacia criminal com atendimento 24 horas. Prisão em flagrante, audiência de custódia, inquérito, processo criminal e crimes empresariais e tributários.",
+    "avisoOab": "Conteúdo de caráter exclusivamente informativo, em conformidade com o Código de Ética e Disciplina da OAB e o Provimento 205/2021. Não há promessa de resultado: cada caso é analisado individualmente.",
+    "privacidade": "Os dados enviados pelo WhatsApp ou por e-mail são usados apenas para responder ao seu contato e tratados com sigilo profissional, conforme a LGPD."
   },
   "vieses": [
     {
-      "nome": "Prova social",
-      "onde": "seção relatos",
-      "copy": "Relatos curtos e concretos de clientes, com o tipo de caso",
-      "fonte": "Cialdini, Influence, cap. 4"
-    },
-    {
       "nome": "Autoridade",
-      "onde": "seção credenciais e rodapé",
-      "copy": "OAB, pós-graduação e comissão da OAB visíveis",
-      "fonte": "Cialdini, Influence, cap. 6"
+      "onde": "sobre",
+      "copy": "Fiz pós-graduação, mestrado e doutorado em psicopatia forense, porque entender a mente humana muda a forma de conduzir uma defesa.",
+      "fonte": "Robert Cialdini, As Armas da Persuasão"
     },
     {
-      "nome": "Redução de incerteza",
-      "onde": "hero e seção destaque",
-      "copy": "Análise antes do pedido: você sabe o que esperar",
-      "fonte": "Kahneman, Thinking Fast and Slow"
+      "nome": "Aversão à perda e urgência real",
+      "onde": "para-quem",
+      "copy": "Não espere o problema crescer. Quanto antes a defesa começa, mais caminhos existem.",
+      "fonte": "Daniel Kahneman, Rápido e Devagar"
+    },
+    {
+      "nome": "Redução de fricção",
+      "onde": "inicio",
+      "copy": "Falar com a advogada agora",
+      "fonte": "BJ Fogg, Tiny Habits (modelo de comportamento de Fogg)"
+    },
+    {
+      "nome": "Simpatia e identificação",
+      "onde": "manifesto",
+      "copy": "Eu sou a voz de quem está vivendo ou já viveu o pior dia da sua vida.",
+      "fonte": "Robert Cialdini, As Armas da Persuasão"
+    },
+    {
+      "nome": "Efeito de ancoragem numérica",
+      "onde": "numeros",
+      "copy": "10 anos em advocacia criminal, 24 horas de atendimento, 3 escritórios",
+      "fonte": "Tversky e Kahneman, Judgment under Uncertainty (1974)"
     }
   ],
-  "pendencias": []
+  "pendencias": [
+    {
+      "campo": "Endereços dos outros escritórios",
+      "motivo": "O briefing diz que a advogada atende em três escritórios, mas só traz o endereço de Cabo de Santo Agostinho/PE. Confirmar os outros dois endereços para avaliar uma seção de unidades."
+    },
+    {
+      "campo": "Experiência no sistema prisional",
+      "motivo": "O briefing cita experiência dentro do sistema prisional sem dizer a função exercida. O texto ficou genérico; confirmar se a cliente quer detalhar."
+    },
+    {
+      "campo": "Instituições da pós, do mestrado e do doutorado",
+      "motivo": "O briefing não informa instituições nem anos de conclusão. As credenciais saíram só com o título."
+    },
+    {
+      "campo": "Endereço",
+      "motivo": "não foi possível estruturar: \"Av. Presidente Getúlio Vargas, 220-A, Centro, Cabo de Santo Agostinho/PE, CEP 54\""
+    }
+  ]
 }
