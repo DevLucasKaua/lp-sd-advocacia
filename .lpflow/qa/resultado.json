@@ -1,7 +1,7 @@
 {
   "versao": 1,
   "url": "https://lp-sd-advocacia.vercel.app",
-  "em": "2026-12-01T11:18:55.292Z",
+  "em": "2026-12-02T17:34:27.075Z",
   "modo": "registrar",
   "decisao": "registrado",
   "ciclos": 0,
@@ -164,35 +164,25 @@
     {
       "id": "visao",
       "rotulo": "Revisão visual (IA)",
-      "status": "falha",
-      "detalhe": "1280px: 1280 px: aparece um til (~) solto acima do título 'PRISÃO EM FLAGRANTE?', como um caractere de texto quebrado sobre a imagem do hero.",
+      "status": "aviso",
+      "detalhe": "1024px: 1024 px: o botão 'Falar com a advogada agora' quebra em quatro linhas dentro do cartão do hero, ficando desproporcional.",
       "larguras": [
-        1280,
         1024
       ],
       "medido": {
-        "graves": 1,
         "avisos": 1
-      },
-      "correcao": "humana"
+      }
     }
   ],
   "visao": {
     "modelo": "claude-sonnet-5",
-    "custoUsd": 0.008936,
+    "custoUsd": 0.012562,
     "problemas": [
       {
-        "gravidade": "grave",
-        "categoria": "texto",
-        "largura": 1280,
-        "descricao": "1280 px: aparece um til (~) solto acima do título 'PRISÃO EM FLAGRANTE?', como um caractere de texto quebrado sobre a imagem do hero.",
-        "corrigivelPorTexto": false
-      },
-      {
         "gravidade": "aviso",
-        "categoria": "layout",
+        "categoria": "texto",
         "largura": 1024,
-        "descricao": "1024 px: o botão 'FALAR COM A ADVOGADA AGORA' quebra em três linhas dentro do cartão, ficando visualmente apertado.",
+        "descricao": "1024 px: o botão 'Falar com a advogada agora' quebra em quatro linhas dentro do cartão do hero, ficando desproporcional.",
         "corrigivelPorTexto": true
       }
     ]
@@ -200,35 +190,35 @@
   "capturas": [
     {
       "largura": 1440,
-      "artefato": "/home/runner/work/_temp/lp-logs/1086/qa/ciclo-0/topo-1440.png",
+      "artefato": "/home/runner/work/_temp/lp-logs/1122/qa/ciclo-0/topo-1440.png",
       "repo": ".lpflow/qa/topo-1440.jpg"
     },
     {
       "largura": 1440,
-      "artefato": "/home/runner/work/_temp/lp-logs/1086/qa/ciclo-0/pagina-1440.jpg",
+      "artefato": "/home/runner/work/_temp/lp-logs/1122/qa/ciclo-0/pagina-1440.jpg",
       "repo": ".lpflow/qa/pagina-1440.jpg"
     },
     {
       "largura": 1280,
-      "artefato": "/home/runner/work/_temp/lp-logs/1086/qa/ciclo-0/topo-1280.png",
+      "artefato": "/home/runner/work/_temp/lp-logs/1122/qa/ciclo-0/topo-1280.png",
       "repo": ".lpflow/qa/topo-1280.jpg"
     },
     {
       "largura": 1024,
-      "artefato": "/home/runner/work/_temp/lp-logs/1086/qa/ciclo-0/topo-1024.png",
+      "artefato": "/home/runner/work/_temp/lp-logs/1122/qa/ciclo-0/topo-1024.png",
       "repo": ".lpflow/qa/topo-1024.jpg"
     },
     {
       "largura": 390,
-      "artefato": "/home/runner/work/_temp/lp-logs/1086/qa/ciclo-0/topo-390.png",
+      "artefato": "/home/runner/work/_temp/lp-logs/1122/qa/ciclo-0/topo-390.png",
       "repo": ".lpflow/qa/topo-390.jpg"
     },
     {
       "largura": 390,
-      "artefato": "/home/runner/work/_temp/lp-logs/1086/qa/ciclo-0/pagina-390.jpg",
+      "artefato": "/home/runner/work/_temp/lp-logs/1122/qa/ciclo-0/pagina-390.jpg",
       "repo": ".lpflow/qa/pagina-390.jpg"
     }
   ],
-  "motivo": "Botões sem quebra: 1280px: \"FALAR COM A ADVOGADA AGORA\" em 2 linhas; 1024px: \"FALAR COM A ADVOGADA AGORA\" em 4 linhas; 1024px: \"COMEÇAR O ATENDIMENTO AGORA\" em 2 linhas; 1024px: \"TIRAR A MINHA DÚVIDA NO WHATSAPP\" em 2 linhas | Revisão visual (IA): 1280px: 1280 px: aparece um til (~) solto acima do título 'PRISÃO EM FLAGRANTE?', como um caractere de texto quebrado sobre a imagem do hero.",
-  "duracaoMs": 34980
+  "motivo": "Botões sem quebra: 1280px: \"FALAR COM A ADVOGADA AGORA\" em 2 linhas; 1024px: \"FALAR COM A ADVOGADA AGORA\" em 4 linhas; 1024px: \"COMEÇAR O ATENDIMENTO AGORA\" em 2 linhas; 1024px: \"TIRAR A MINHA DÚVIDA NO WHATSAPP\" em 2 linhas",
+  "duracaoMs": 35885
 }
