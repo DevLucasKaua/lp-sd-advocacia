@@ -11,8 +11,8 @@
     "principal": true,
     "repo": {
       "remote": "https://github.com/DevLucasKaua/lp-sd-advocacia.git",
-      "branch": "feat/lp-inicial",
-      "commit": "1aad9f5374ee78ee017aff4f9c36dcb71c1a63fb",
+      "branch": "fix/alteracao-2",
+      "commit": "225f4359fb30a19cd7ca32ce4db17a3dd4fcf980",
       "arvoreSuja": true
     },
     "url": {
@@ -23,8 +23,8 @@
   "cliente": {
     "nome": "Sheylla Maria Duarte",
     "escritorio": "SD Advocacia",
-    "oab": "OAB/PE 51.430",
-    "email": "escritorio@bdsadvocacia.com"
+    "oab": null,
+    "email": null
   },
   "clickup": {
     "taskId": "17trfwj14vj",
@@ -33,20 +33,21 @@
   },
   "producao": {
     "time": "solo",
-    "agentes": [
-      "fabrica-lps",
-      "lp-redator"
-    ],
-    "inicio": "2026-12-01T11:16:48.566Z",
-    "fim": "2026-12-01T11:18:57.456Z",
+    "agentes": [],
+    "inicio": "2026-12-02T17:31:32.694Z",
+    "fim": "2026-12-02T17:34:31.260Z",
     "horas": {
       "valor": 0.05,
-      "fonte": "fábrica: duração do job"
+      "fonte": "fábrica: alteração"
     },
     "retrabalho": {
-      "reinvocacoes": 0,
+      "reinvocacoes": 1,
       "bugsImplementacao": 0,
-      "detalhe": []
+      "detalhe": [
+        "números: o item \"3 escritórios de atendimento\" saiu e entrou \"7 dias por semana de plantão\"",
+        "Sobre: a frase sobre atender em três escritórios foi trocada por atendimento presencial em Pernambuco e online",
+        "endereço: Av. Presidente Getúlio Vargas, 220-A, Cabo de Santo Agostinho/PE"
+      ]
     }
   },
   "conceito": {
@@ -221,7 +222,7 @@
     {
       "nome": "Efeito de ancoragem numérica",
       "onde": "numeros",
-      "copy": "10 anos em advocacia criminal, 24 horas de atendimento, 3 escritórios",
+      "copy": "10 anos em advocacia criminal, 24 horas de atendimento, 7 dias por semana de plantão",
       "fonte": "Tversky e Kahneman, Judgment under Uncertainty (1974)"
     }
   ],
@@ -230,13 +231,13 @@
       "id": "build.compila",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:02.886Z",
+      "verificadoEm": "2026-12-02T17:34:37.113Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "npm run build",
         "medido": {
           "exit": 0,
-          "duracaoMs": 4714
+          "duracaoMs": 5050
         }
       }
     },
@@ -244,7 +245,7 @@
       "id": "build.tipos",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:04.786Z",
+      "verificadoEm": "2026-12-02T17:34:39.160Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "npx tsc --noEmit",
@@ -257,7 +258,7 @@
       "id": "build.lint",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:17.856Z",
+      "verificadoEm": "2026-12-02T17:34:52.482Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "npm run lint",
@@ -271,7 +272,7 @@
       "id": "build.alvo-deploy",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:17.857Z",
+      "verificadoEm": "2026-12-02T17:34:52.483Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "leitura de next.config / .github/workflows / vercel.json",
@@ -288,7 +289,7 @@
       "id": "build.console-limpo",
       "status": "ok",
       "metodo": "navegador",
-      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoEm": "2026-12-02T17:35:06.768Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "viewports": [
@@ -308,7 +309,7 @@
       "id": "build.tokens-spec",
       "status": "na",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:18.073Z",
+      "verificadoEm": "2026-12-02T17:34:52.607Z",
       "verificadoPor": "lp-checklist",
       "justificativa": "fidelity-check.sh não está disponível neste ambiente, logo os checks de token e motion não podem ser executados."
     },
@@ -316,7 +317,7 @@
       "id": "sem.h1-unico",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:17.860Z",
+      "verificadoEm": "2026-12-02T17:34:52.487Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "parse do HTML renderizado",
@@ -330,7 +331,7 @@
       "id": "sem.landmarks",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:17.863Z",
+      "verificadoEm": "2026-12-02T17:34:52.489Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "parse do HTML renderizado",
@@ -344,7 +345,7 @@
       "id": "sem.alt",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:17.864Z",
+      "verificadoEm": "2026-12-02T17:34:52.491Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "parse do HTML renderizado",
@@ -359,7 +360,7 @@
       "id": "sem.teclado",
       "status": "ok",
       "metodo": "navegador",
-      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoEm": "2026-12-02T17:35:06.768Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "viewports": [
@@ -377,7 +378,7 @@
       "id": "sem.alvos-44",
       "status": "ok",
       "metodo": "navegador",
-      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoEm": "2026-12-02T17:35:06.768Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "viewports": [
@@ -414,7 +415,7 @@
       "id": "img.formato",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:17.865Z",
+      "verificadoEm": "2026-12-02T17:34:52.492Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "varredura de public/ por extensão (ícone/logo/OG isentos)",
@@ -436,7 +437,7 @@
       "id": "img.peso",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:17.866Z",
+      "verificadoEm": "2026-12-02T17:34:52.492Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "fs.statSync em public/",
@@ -452,7 +453,7 @@
       "id": "img.responsiva",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:17.878Z",
+      "verificadoEm": "2026-12-02T17:34:52.505Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "largura intrínseca + grep de sizes/srcset/next-image",
@@ -476,7 +477,7 @@
       "id": "img.dimensoes-cls",
       "status": "ok",
       "metodo": "navegador",
-      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoEm": "2026-12-02T17:35:06.768Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "viewports": [
@@ -512,7 +513,7 @@
       "id": "resp.sem-overflow",
       "status": "ok",
       "metodo": "navegador",
-      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoEm": "2026-12-02T17:35:06.768Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "viewports": [
@@ -530,7 +531,7 @@
       "id": "resp.sem-preso-invisivel",
       "status": "ok",
       "metodo": "navegador",
-      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoEm": "2026-12-02T17:35:06.768Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "viewports": [
@@ -605,7 +606,7 @@
       "id": "ux.cta-primario",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:17.880Z",
+      "verificadoEm": "2026-12-02T17:34:52.508Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "parse do HTML: rótulo de CTA genérico",
@@ -618,7 +619,7 @@
       "id": "ux.cta-funciona",
       "status": "ok",
       "metodo": "navegador",
-      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoEm": "2026-12-02T17:35:06.768Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "viewports": [
@@ -704,7 +705,7 @@
       "id": "motion.microinteracoes",
       "status": "ok",
       "metodo": "navegador",
-      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoEm": "2026-12-02T17:35:06.768Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "viewports": [
@@ -733,7 +734,7 @@
       "id": "motion.reduced",
       "status": "ok",
       "metodo": "navegador",
-      "verificadoEm": "2026-12-01T11:19:32.292Z",
+      "verificadoEm": "2026-12-02T17:35:06.768Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "viewports": [
@@ -751,7 +752,7 @@
       "id": "vies.tres",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:17.881Z",
+      "verificadoEm": "2026-12-02T17:34:52.508Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "validação de vieses[] no .lpflow/checklist.json",
@@ -772,7 +773,7 @@
       "id": "blocos.registro",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:17.881Z",
+      "verificadoEm": "2026-12-02T17:34:52.508Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "validação de blocos[] + existência dos paths",
@@ -787,7 +788,7 @@
       "id": "blocos.sem-duplicacao",
       "status": "na",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:18.073Z",
+      "verificadoEm": "2026-12-02T17:34:52.607Z",
       "verificadoPor": "lp-checklist",
       "justificativa": "Depende do check 6 do fidelity-check.sh, que não foi executado neste projeto (sem raiz de código ou sem o script)."
     },
@@ -795,7 +796,7 @@
       "id": "entrega.seo",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:18.072Z",
+      "verificadoEm": "2026-12-02T17:34:52.607Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "entrega técnica: favicon, sitemap, robots, OG",
@@ -808,7 +809,7 @@
       "id": "entrega.dados-oficiais",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:17.889Z",
+      "verificadoEm": "2026-12-02T17:34:52.518Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "grep TODO/[A CONFIRMAR] × docs/PENDENCIAS.md",
@@ -823,7 +824,7 @@
       "id": "entrega.oab",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:17.891Z",
+      "verificadoEm": "2026-12-02T17:34:52.519Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "léxico banido (Provimento OAB 205/2021) no texto visível",
@@ -836,10 +837,10 @@
       "id": "entrega.acessos",
       "status": "ok",
       "metodo": "atestado",
-      "verificadoEm": "2026-12-01T11:17:20.522Z",
+      "verificadoEm": "2026-12-02T17:32:55.742Z",
       "verificadoPor": "fabrica",
       "evidencia": {
-        "texto": "Acessos conferidos pelo LP Flow em 01/12/2026: Login - Domínio: ok; Login - Hospedagem: sem domínio/hospedagem. Domínio: sim; hospedagem: não.",
+        "texto": "Acessos conferidos pelo LP Flow em 02/12/2026: Login - Domínio: ok; Login - Hospedagem: sem domínio/hospedagem. Domínio: sim; hospedagem: não.",
         "refs": [
           "docs/00-briefing.md:L1"
         ]
@@ -849,7 +850,7 @@
       "id": "entrega.deploy",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:18.063Z",
+      "verificadoEm": "2026-12-02T17:34:52.596Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "curl -I https://lp-sd-advocacia.vercel.app",
@@ -863,13 +864,13 @@
       "id": "entrega.tempo",
       "status": "ok",
       "metodo": "script",
-      "verificadoEm": "2026-12-01T11:19:17.891Z",
+      "verificadoEm": "2026-12-02T17:34:52.519Z",
       "verificadoPor": "lp-checklist",
       "evidencia": {
         "comando": "validação de producao.horas",
         "medido": {
           "horas": 0.05,
-          "fonte": "fábrica: duração do job",
+          "fonte": "fábrica: alteração",
           "complexidade": "simples",
           "metaAplicavel": "<= 4 h"
         }
@@ -903,7 +904,7 @@
     }
   },
   "verificacao": {
-    "executadoEm": "2026-12-01T11:19:32.293Z",
+    "executadoEm": "2026-12-02T17:35:06.769Z",
     "host": "runnervm3lb7s",
     "scriptVersao": "1.0.0",
     "navegador": {
@@ -922,7 +923,7 @@
   "envio": {
     "lpflow": {
       "status": "ok",
-      "em": "2026-12-01T11:19:32.658Z",
+      "em": "2026-12-02T17:35:07.061Z",
       "http": 200,
       "resposta": {
         "ok": true,

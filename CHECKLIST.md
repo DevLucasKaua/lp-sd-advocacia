@@ -7,11 +7,11 @@ Marcado apenas o que foi **efetivamente verificado**, não o que foi apenas impl
 
 | | |
 |---|---|
-| Cliente | Sheylla Maria Duarte — OAB/PE 51.430 |
+| Cliente | Sheylla Maria Duarte |
 | Task | [17trfwj14vj](https://app.clickup.com/t/17trfwj14vj) · trimestre 2026-Q4 |
-| Time | solo (fabrica-lps, lp-redator) |
-| Produção | 0,05 h (fábrica: duração do job) · 0 re-invocação(ões) · 0 bug de implementação |
-| Commit verificado | `1aad9f5` (**árvore suja**) · 01/12/2026, 11:19 |
+| Time | solo |
+| Produção | 0,05 h (fábrica: alteração) · 1 re-invocação(ões) · 0 bug de implementação |
+| Commit verificado | `225f435` (**árvore suja**) · 02/12/2026, 17:35 |
 | Navegador | playwright sobre `npx serve out -l 4321` · 375 / 768 / 1440 |
 | **Veredito** | **APROVADO** |
 
@@ -28,7 +28,7 @@ Marcado apenas o que foi **efetivamente verificado**, não o que foi apenas impl
 ## Build e padrão técnico
 
 - [x] `build.compila` — `npm run build` verde
-      ↳ lp-checklist · {"exit":0,"duracaoMs":4714}
+      ↳ lp-checklist · {"exit":0,"duracaoMs":5050}
 - [x] `build.tipos` — `npx tsc --noEmit` sem erro
       ↳ lp-checklist · {"exit":0}
 - [x] `build.lint` — `npm run lint` sem erro
@@ -128,11 +128,11 @@ Marcado apenas o que foi **efetivamente verificado**, não o que foi apenas impl
       ↳ lp-checklist · {"achados":[]}
 - [x] `entrega.acessos` — Follow-up de acessos de domínio/hospedagem registrado (data, canal, status)
       ↳ fabrica · docs/00-briefing.md:L1
-      ↳ "Acessos conferidos pelo LP Flow em 01/12/2026: Login - Domínio: ok; Login - Hospedagem: sem domínio/hospedagem. Domínio: sim; hospedagem: não."
+      ↳ "Acessos conferidos pelo LP Flow em 02/12/2026: Login - Domínio: ok; Login - Hospedagem: sem domínio/hospedagem. Domínio: sim; hospedagem: não."
 - [x] `entrega.deploy` — Deploy configurado, última execução verde e URL de produção registrada
       ↳ lp-checklist · {"http":200,"canal":true}
 - [x] `entrega.tempo` — Horas de produção registradas (LP simples: meta <= 4 h)
-      ↳ lp-checklist · {"horas":0.05,"fonte":"fábrica: duração do job","complexidade":"simples","metaAplicavel":"<= 4 h"}
+      ↳ lp-checklist · {"horas":0.05,"fonte":"fábrica: alteração","complexidade":"simples","metaAplicavel":"<= 4 h"}
 
 ## Não se aplica
 
