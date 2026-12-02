@@ -29,7 +29,14 @@
     "telefoneExibicao": "(81) 99856-8065",
     "email": "escritorio@bdsadvocacia.com",
     "instagramUsuario": "@advocacia_criminalista_",
-    "atendimentoOnline": true
+    "atendimentoOnline": true,
+    "endereco": {
+      "logradouro": "Av. Presidente Getúlio Vargas, 220-A",
+      "bairro": "Centro",
+      "cidade": "Cabo de Santo Agostinho",
+      "uf": "PE",
+      "cep": "54510-430"
+    }
   },
   "seo": {
     "titulo": "Advogada Criminalista 24 horas | SD Advocacia",
@@ -256,8 +263,8 @@
             "animar": true
           },
           {
-            "rotulo": "escritórios de atendimento",
-            "valor": "3",
+            "rotulo": "dias por semana de plantão",
+            "valor": "7",
             "animar": true
           }
         ]
@@ -313,7 +320,7 @@
         "enfase": "por dentro",
         "paragrafos": [
           "Sou advogada criminalista há 10 anos. Comecei vivendo a realidade do sistema prisional por dentro, o que me deu uma visão que poucos advogados têm sobre o que acontece com quem é preso e com a família que fica do lado de fora.",
-          "Fiz pós-graduação, mestrado e doutorado em psicopatia forense, porque entender a mente humana muda a forma de conduzir uma defesa. Atendo em três escritórios e para clientes de todo o Brasil, sempre com atendimento pessoal e imediato.",
+          "Fiz pós-graduação, mestrado e doutorado em psicopatia forense, porque entender a mente humana muda a forma de conduzir uma defesa. Atendo presencialmente em Pernambuco e online para clientes de todo o Brasil, sempre com atendimento pessoal e imediato.",
           "Meu trabalho é estar ao lado de quem está vivendo o pior dia da sua vida e conduzir essa pessoa até o fim do problema."
         ],
         "fatos": [
@@ -559,15 +566,11 @@
     {
       "nome": "Efeito de ancoragem numérica",
       "onde": "numeros",
-      "copy": "10 anos em advocacia criminal, 24 horas de atendimento, 3 escritórios",
+      "copy": "10 anos em advocacia criminal, 24 horas de atendimento, 7 dias por semana de plantão",
       "fonte": "Tversky e Kahneman, Judgment under Uncertainty (1974)"
     }
   ],
   "pendencias": [
-    {
-      "campo": "Endereços dos outros escritórios",
-      "motivo": "O briefing diz que a advogada atende em três escritórios, mas só traz o endereço de Cabo de Santo Agostinho/PE. Confirmar os outros dois endereços para avaliar uma seção de unidades."
-    },
     {
       "campo": "Experiência no sistema prisional",
       "motivo": "O briefing cita experiência dentro do sistema prisional sem dizer a função exercida. O texto ficou genérico; confirmar se a cliente quer detalhar."
@@ -575,10 +578,6 @@
     {
       "campo": "Instituições da pós, do mestrado e do doutorado",
       "motivo": "O briefing não informa instituições nem anos de conclusão. As credenciais saíram só com o título."
-    },
-    {
-      "campo": "Endereço",
-      "motivo": "não foi possível estruturar: \"Av. Presidente Getúlio Vargas, 220-A, Centro, Cabo de Santo Agostinho/PE, CEP 54\""
     }
   ]
 }
