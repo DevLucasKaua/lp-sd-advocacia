@@ -39,8 +39,8 @@
     }
   },
   "seo": {
-    "titulo": "Advogada Criminalista 24 horas | SD Advocacia",
-    "descricao": "Advogada criminalista com atendimento 24 horas: prisão em flagrante, audiência de custódia, inquérito e processo criminal. Presencial em PE e online no Brasil.",
+    "titulo": "Advogada Criminalista 24h | Famílias e Empresas | SD",
+    "descricao": "Advogada criminalista 24h: prisão em flagrante, inquérito e processo criminal. Para empresas: dívida de INSS, ICMS e notificação fiscal. PE e todo o Brasil.",
     "palavrasChave": [
       "advogada criminalista",
       "advogado criminal 24 horas",
@@ -82,7 +82,9 @@
       "metodo": "Olá, Dra. Sheylla. Quero começar o atendimento do meu caso criminal.",
       "destaque": "Olá, Dra. Sheylla. Estou vivendo um momento difícil e preciso de uma advogada criminalista.",
       "faq": "Olá, Dra. Sheylla. Tenho uma dúvida sobre um caso criminal que não está no site.",
-      "contato": "Olá, Dra. Sheylla. Quero falar agora sobre um caso criminal."
+      "contato": "Olá, Dra. Sheylla. Quero falar agora sobre um caso criminal.",
+      "hero-preso": "Olá, Dra. Sheylla. Uma pessoa próxima foi presa e preciso de ajuda agora.",
+      "hero-empresario": "Olá, Dra. Sheylla. Sou empresário e quero falar sobre dívida de INSS, ICMS ou uma notificação fiscal."
     }
   },
   "imagens": {
@@ -163,11 +165,11 @@
       "tipo": "hero",
       "dados": {
         "eyebrow": "Advocacia criminal 24 horas",
-        "tituloLinhaUm": "Prisão em flagrante?",
-        "tituloLinhaDois": "Advogada criminalista",
-        "tituloLinhaTres": "24 horas por dia.",
-        "enfase": "24 horas por dia.",
-        "subtitulo": "Atuação imediata em delegacia, audiência de custódia, inquérito e processo criminal. Atendimento pessoal, de madrugada e fim de semana, em PE e online no Brasil.",
+        "tituloLinhaUm": "Advogada criminalista",
+        "tituloLinhaDois": "para famílias",
+        "tituloLinhaTres": "e empresários.",
+        "enfase": "e empresários.",
+        "subtitulo": "Prisão em flagrante, inquérito e processo criminal. Para empresas, dívida de INSS, ICMS ou notificação fiscal antes que vire processo criminal. Atendimento 24 horas.",
         "cta": {
           "rotulo": "Falar com a advogada agora",
           "origem": "hero"
@@ -189,6 +191,25 @@
             "rotulo": "Plantão",
             "valor": "24 horas, todos os dias"
           }
+        ],
+        "praca": "Pernambuco e todo o Brasil",
+        "caminhos": [
+          {
+            "rotulo": "Alguém foi preso",
+            "apoio": "Flagrante, delegacia e audiência de custódia, a qualquer hora.",
+            "cta": {
+              "rotulo": "Alguém foi preso",
+              "origem": "hero-preso"
+            }
+          },
+          {
+            "rotulo": "Sou empresário",
+            "apoio": "Dívida de INSS, ICMS, notificação fiscal ou auto de infração.",
+            "cta": {
+              "rotulo": "Sou empresário",
+              "origem": "hero-empresario"
+            }
+          }
         ]
       }
     },
@@ -199,7 +220,7 @@
         "eyebrow": "Frentes de atuação",
         "titulo": "Da delegacia ao Tribunal do Júri",
         "enfase": "Tribunal do Júri",
-        "introducao": "Cada fase do caso criminal pede uma ação diferente. A atuação começa no primeiro chamado e segue até o fim do problema.",
+        "introducao": "Cada caso pede uma ação diferente: a família que precisa de alguém na delegacia agora e a empresa que quer evitar que uma dívida vire processo criminal.",
         "itens": [
           {
             "rotulo": "Prisão em flagrante",
@@ -208,6 +229,22 @@
             "cta": {
               "rotulo": "Pedir atendimento no flagrante",
               "origem": "frentes-flagrante"
+            }
+          },
+          {
+            "rotulo": "Dívida tributária com risco penal",
+            "descricao": "Reestruturação de dívidas tributárias e previdenciárias de empresas (INSS descontado e não recolhido, ICMS declarado e não pago, autos de infração), para evitar que a dívida se transforme em processo criminal.",
+            "cta": {
+              "rotulo": "Falar sobre a dívida da empresa",
+              "origem": "frentes-tributario"
+            }
+          },
+          {
+            "rotulo": "Crimes empresariais",
+            "descricao": "Atendimento a empresários que recebem intimação, notificação ou auto de infração e podem responder criminalmente.",
+            "cta": {
+              "rotulo": "Analisar a notificação recebida",
+              "origem": "frentes-empresarial"
             }
           },
           {
@@ -224,22 +261,6 @@
             "cta": {
               "rotulo": "Falar sobre a minha defesa",
               "origem": "frentes-processo"
-            }
-          },
-          {
-            "rotulo": "Crimes empresariais",
-            "descricao": "Atendimento a empresários que recebem intimação, notificação ou auto de infração e podem responder criminalmente.",
-            "cta": {
-              "rotulo": "Analisar a notificação recebida",
-              "origem": "frentes-empresarial"
-            }
-          },
-          {
-            "rotulo": "Dívida tributária com risco penal",
-            "descricao": "Reestruturação de dívidas tributárias e previdenciárias de empresas (INSS descontado e não recolhido, ICMS declarado e não pago, autos de infração), para evitar que a dívida se transforme em processo criminal.",
-            "cta": {
-              "rotulo": "Falar sobre a dívida da empresa",
-              "origem": "frentes-tributario"
             }
           }
         ]
@@ -284,6 +305,16 @@
             "apoio": "Mães, esposas, filhos e irmãos que precisam de uma advogada criminalista com urgência, a qualquer hora."
           },
           {
+            "rotulo": "Empresa",
+            "titulo": "Minha empresa tem INSS, ICMS ou tributos em atraso",
+            "apoio": "Empresas com tributos em atraso, que querem evitar que a dívida vire processo criminal."
+          },
+          {
+            "rotulo": "Empresário",
+            "titulo": "Recebi intimação, notificação fiscal ou auto de infração",
+            "apoio": "Empresários e profissionais liberais que temem consequências criminais de uma autuação."
+          },
+          {
             "rotulo": "Investigação",
             "titulo": "Fui intimado para depor ou estou sendo investigado",
             "apoio": "Acompanhamento desde a intimação até o encerramento do inquérito policial."
@@ -292,16 +323,6 @@
             "rotulo": "Processo",
             "titulo": "Respondo a um processo criminal",
             "apoio": "Defesa em todas as fases do processo, inclusive no Tribunal do Júri."
-          },
-          {
-            "rotulo": "Empresário",
-            "titulo": "Recebi intimação, notificação fiscal ou auto de infração",
-            "apoio": "Empresários e profissionais liberais que temem consequências criminais de uma autuação."
-          },
-          {
-            "rotulo": "Empresa",
-            "titulo": "Minha empresa tem INSS, ICMS ou tributos em atraso",
-            "apoio": "Empresas indicadas por contadores, que querem evitar que a dívida vire processo criminal."
           }
         ],
         "fechamento": "Não espere o problema crescer. Quanto antes a defesa começa, mais caminhos existem.",
@@ -316,12 +337,12 @@
       "tipo": "sobre",
       "dados": {
         "eyebrow": "Sheylla Maria Duarte",
-        "titulo": "Uma criminalista que conhece o sistema por dentro",
-        "enfase": "por dentro",
+        "titulo": "Uma criminalista ao seu lado até o fim do problema",
+        "enfase": "até o fim do problema",
         "paragrafos": [
-          "Sou advogada criminalista há 10 anos. Comecei vivendo a realidade do sistema prisional por dentro, o que me deu uma visão que poucos advogados têm sobre o que acontece com quem é preso e com a família que fica do lado de fora.",
-          "Fiz pós-graduação, mestrado e doutorado em psicopatia forense, porque entender a mente humana muda a forma de conduzir uma defesa. Atendo presencialmente em Pernambuco e online para clientes de todo o Brasil, sempre com atendimento pessoal e imediato.",
-          "Meu trabalho é estar ao lado de quem está vivendo o pior dia da sua vida e conduzir essa pessoa até o fim do problema."
+          "Sou advogada criminalista há 10 anos. Atendo famílias que precisam de uma defesa urgente e empresários que querem evitar que uma autuação ou uma dívida tributária se transforme em processo criminal.",
+          "Atendo presencialmente em Pernambuco e online para clientes de todo o Brasil, sempre com atendimento pessoal e prioritário, 24 horas.",
+          "Meu trabalho é estar ao lado de quem está vivendo o pior dia da vida e conduzir essa pessoa até o fim do problema."
         ],
         "fatos": [
           {
@@ -329,8 +350,8 @@
             "valor": "OAB/PE 51.430"
           },
           {
-            "rotulo": "Formação",
-            "valor": "Doutorado em psicopatia forense"
+            "rotulo": "Atendimento",
+            "valor": "Pernambuco e todo o Brasil"
           }
         ],
         "cta": {
@@ -351,17 +372,15 @@
             "atuacao": "Advocacia criminal"
           },
           {
-            "rotulo": "Doutorado em psicopatia forense"
+            "rotulo": "10 anos em advocacia criminal"
           },
           {
-            "rotulo": "Mestrado em psicopatia forense"
+            "rotulo": "Crimes empresariais e tributários",
+            "detalhe": "Dívida de INSS e ICMS, notificação fiscal e auto de infração com risco penal."
           },
           {
-            "rotulo": "Pós-graduação em psicopatia forense"
-          },
-          {
-            "rotulo": "10 anos em advocacia criminal",
-            "detalhe": "Com experiência dentro do sistema prisional."
+            "rotulo": "Atendimento em Pernambuco e todo o Brasil",
+            "detalhe": "Presencial em Pernambuco e online para clientes de outros estados."
           }
         ]
       }
@@ -373,7 +392,7 @@
         "eyebrow": "Por que a SD Advocacia",
         "titulo": "O cliente não é um número",
         "enfase": "não é um número",
-        "introducao": "Atendo pessoalmente, sem intermediários, e respondo na hora, inclusive de madrugada, quando um flagrante não pode esperar.",
+        "introducao": "Atendo pessoalmente, sem intermediários, com atendimento prioritário, 24 horas, inclusive de madrugada, quando um flagrante não pode esperar.",
         "itens": [
           {
             "rotulo": "Atendimento pessoal, sem intermediários",
@@ -384,7 +403,7 @@
             }
           },
           {
-            "rotulo": "Resposta na hora, de madrugada também",
+            "rotulo": "Atendimento prioritário, 24 horas",
             "descricao": "Atendimento 24 horas, inclusive madrugadas e fins de semana, porque um flagrante não pode esperar.",
             "cta": {
               "rotulo": "Pedir atendimento agora",
@@ -392,8 +411,8 @@
             }
           },
           {
-            "rotulo": "O processo e a pessoa por trás do caso",
-            "descricao": "Experiência dentro do sistema prisional e doutorado em psicopatia forense para entender o comportamento por trás de cada caso.",
+            "rotulo": "Criminal e tributário no mesmo lugar",
+            "descricao": "Da prisão em flagrante à dívida de INSS ou ICMS da empresa, a defesa criminal e a prevenção do risco penal tributário ficam com a mesma advogada.",
             "cta": {
               "rotulo": "Conversar sobre o meu caso",
               "origem": "diferenciais"
@@ -420,7 +439,7 @@
         "etapas": [
           {
             "titulo": "Chamado pelo WhatsApp",
-            "descricao": "Você conta o que aconteceu, a qualquer hora. A resposta vem da própria advogada."
+            "descricao": "Você conta o que aconteceu, a qualquer hora, com atendimento prioritário, 24 horas."
           },
           {
             "titulo": "Atuação imediata",
@@ -455,7 +474,7 @@
       "id": "manifesto",
       "tipo": "destaque",
       "dados": {
-        "frase": "Eu sou a voz de quem está vivendo ou já viveu o pior dia da sua vida.",
+        "frase": "Eu sou a voz de quem está vivendo ou já viveu o pior dia da vida.",
         "apoio": "Sheylla Maria Duarte, advogada criminalista. OAB/PE 51.430.",
         "cta": {
           "rotulo": "Falar com a Dra. Sheylla",
@@ -472,7 +491,7 @@
         "perguntas": [
           {
             "pergunta": "Vocês atendem de madrugada e no fim de semana?",
-            "resposta": "Sim. O atendimento é 24 horas, inclusive madrugadas e fins de semana. Em um flagrante, o contato pelo WhatsApp é respondido na hora pela própria advogada."
+            "resposta": "Sim. O atendimento é 24 horas, inclusive madrugadas e fins de semana. Em um flagrante, o contato pelo WhatsApp tem atendimento prioritário, 24 horas."
           },
           {
             "pergunta": "Atendem fora de Pernambuco?",
@@ -484,7 +503,7 @@
           },
           {
             "pergunta": "Fui intimado para depor. Preciso de advogado?",
-            "resposta": "É recomendável. O que se diz no depoimento pode ser usado ao longo da investigação. Com acompanhamento desde a intimação, você chega orientado e com os seus direitos preservados."
+            "resposta": "Sim. O que se diz no depoimento pode ser usado ao longo da investigação. Com acompanhamento desde a intimação, você chega orientado e com os seus direitos preservados."
           },
           {
             "pergunta": "Dívida de INSS ou ICMS da empresa pode virar crime?",
@@ -508,7 +527,7 @@
         "eyebrow": "Contato",
         "titulo": "Precisa de uma criminalista agora?",
         "enfase": "agora",
-        "apoio": "Atendimento 24 horas pelo WhatsApp, presencial em Pernambuco e online para todo o Brasil. Quem responde é a própria advogada.",
+        "apoio": "Atendimento prioritário, 24 horas, pelo WhatsApp, presencial em Pernambuco e online para todo o Brasil.",
         "fatos": [
           {
             "rotulo": "WhatsApp",
@@ -542,7 +561,7 @@
     {
       "nome": "Autoridade",
       "onde": "sobre",
-      "copy": "Fiz pós-graduação, mestrado e doutorado em psicopatia forense, porque entender a mente humana muda a forma de conduzir uma defesa.",
+      "copy": "Sou advogada criminalista há 10 anos.",
       "fonte": "Robert Cialdini, As Armas da Persuasão"
     },
     {
@@ -554,13 +573,13 @@
     {
       "nome": "Redução de fricção",
       "onde": "inicio",
-      "copy": "Falar com a advogada agora",
+      "copy": "Alguém foi preso / Sou empresário",
       "fonte": "BJ Fogg, Tiny Habits (modelo de comportamento de Fogg)"
     },
     {
       "nome": "Simpatia e identificação",
       "onde": "manifesto",
-      "copy": "Eu sou a voz de quem está vivendo ou já viveu o pior dia da sua vida.",
+      "copy": "Eu sou a voz de quem está vivendo ou já viveu o pior dia da vida.",
       "fonte": "Robert Cialdini, As Armas da Persuasão"
     },
     {
@@ -570,14 +589,5 @@
       "fonte": "Tversky e Kahneman, Judgment under Uncertainty (1974)"
     }
   ],
-  "pendencias": [
-    {
-      "campo": "Experiência no sistema prisional",
-      "motivo": "O briefing cita experiência dentro do sistema prisional sem dizer a função exercida. O texto ficou genérico; confirmar se a cliente quer detalhar."
-    },
-    {
-      "campo": "Instituições da pós, do mestrado e do doutorado",
-      "motivo": "O briefing não informa instituições nem anos de conclusão. As credenciais saíram só com o título."
-    }
-  ]
+  "pendencias": []
 }

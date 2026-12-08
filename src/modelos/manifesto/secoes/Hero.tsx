@@ -1,6 +1,7 @@
 import { conteudo, ID_HERO, linkDoCta, NAV, OAB } from "@/conteudo/carregar";
 import type { DadosDe } from "@/conteudo/schema";
 import { srcDe, srcSetDe } from "@/lib/imagens";
+import { WhatsApp } from "@/ui/Icones";
 import { Botao } from "../ui/Botao";
 import { palavrasDe } from "../ui/palavras";
 
@@ -31,7 +32,9 @@ function tamanhoDoTitulo(linhas: string[]) {
 export function Hero({ id, dados }: Props) {
   const { hero } = conteudo.imagens;
   const { escritorio, contato } = conteudo;
-  const praca = contato.endereco ? `${contato.endereco.cidade}/${contato.endereco.uf}` : null;
+  const praca =
+    dados.praca ??
+    (contato.endereco ? `${contato.endereco.cidade}/${contato.endereco.uf}` : null);
   const linhas = [dados.tituloLinhaUm, dados.tituloLinhaDois, dados.tituloLinhaTres].filter(
     (l): l is string => Boolean(l),
   );
@@ -129,8 +132,37 @@ export function Hero({ id, dados }: Props) {
             className="mf-surge flex flex-wrap items-center gap-x-6 gap-y-3"
             style={{ "--atraso": "0.7s" } as React.CSSProperties}
           >
-            <Botao href={linkDoCta(dados.cta)}>{dados.cta.rotulo}</Botao>
-            {secundario ? (
+            {dados.caminhos ? (
+              <ul className="grid w-full gap-3 sm:grid-cols-2">
+                {dados.caminhos.map((caminho) => (
+                  <li key={caminho.rotulo} className="flex">
+                    <a
+                      href={linkDoCta(caminho.cta)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group relative isolate flex w-full items-center justify-between gap-4 overflow-hidden bg-accent px-6 py-4 text-on-accent transition-colors duration-500 ease-dvsy"
+                    >
+                      <span
+                        aria-hidden
+                        className="absolute inset-0 -z-10 translate-y-full bg-accent-hover transition-transform duration-500 ease-dvsy group-hover:translate-y-0"
+                      />
+                      <span className="flex flex-col gap-1">
+                        <span className="mf-tecnico text-[0.9rem]">{caminho.rotulo}</span>
+                        {caminho.apoio ? (
+                          <span className="text-sm leading-snug opacity-80">{caminho.apoio}</span>
+                        ) : null}
+                      </span>
+                      <WhatsApp
+                        className="size-5 shrink-0 transition-transform duration-500 ease-dvsy group-hover:translate-x-1"
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Botao href={linkDoCta(dados.cta)}>{dados.cta.rotulo}</Botao>
+            )}
+            {secundario && !dados.caminhos ? (
               <a
                 href={secundario.href}
                 className="link-regua mf-tecnico inline-flex min-h-11 items-center text-hi"

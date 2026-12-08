@@ -118,6 +118,13 @@ export const SecaoHero = z.object({
     /** Botão secundário que rola até outra seção (não abre WhatsApp). */
     ctaSecundario: z.object({ rotulo: rotuloBotao, secao: idSecao }).optional(),
     fatos,
+    /** Texto de praça no topo do hero, no lugar de "cidade/UF" do endereço (ex.: "Pernambuco e todo o Brasil"); modelos que não mostram praça ignoram. */
+    praca: texto(40).optional(),
+    /** Dois caminhos de igual destaque no lugar do CTA único (ex.: "Alguém foi preso" e "Sou empresário"), cada um com a sua mensagem de WhatsApp; hoje só o modelo manifesto mostra, os outros usam `cta`. */
+    caminhos: z
+      .array(z.object({ rotulo: texto(30), apoio: texto(90).optional(), cta: Cta }))
+      .length(2)
+      .optional(),
     /** true: `imagens.hero` ocupa o fundo inteiro do hero (paisagem com a pessoa de um lado), nos modelos que suportam; sem ele, o modelo usa o enquadramento padrão. */
     fotoInteira: z.boolean().optional(),
   }),
