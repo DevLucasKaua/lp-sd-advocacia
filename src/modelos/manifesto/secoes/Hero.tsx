@@ -33,8 +33,7 @@ export function Hero({ id, dados }: Props) {
   const { hero } = conteudo.imagens;
   const { escritorio, contato } = conteudo;
   const praca =
-    dados.praca ??
-    (contato.endereco ? `${contato.endereco.cidade}/${contato.endereco.uf}` : null);
+    dados.praca ?? (contato.endereco ? `${contato.endereco.cidade}/${contato.endereco.uf}` : null);
   const linhas = [dados.tituloLinhaUm, dados.tituloLinhaDois, dados.tituloLinhaTres].filter(
     (l): l is string => Boolean(l),
   );
@@ -121,7 +120,13 @@ export function Hero({ id, dados }: Props) {
           ))}
         </h1>
 
-        <div className="mt-8 grid gap-8 border-t border-line pt-7 lg:mt-10 lg:grid-cols-[minmax(0,34rem)_1fr_auto] lg:items-end lg:gap-12">
+        <div
+          className={`mt-8 grid gap-8 border-t border-line pt-7 lg:mt-10 lg:items-end lg:gap-12 ${
+            dados.caminhos
+              ? "lg:grid-cols-[minmax(0,30rem)_1fr]"
+              : "lg:grid-cols-[minmax(0,34rem)_1fr_auto]"
+          }`}
+        >
           <p
             className="mf-surge max-w-[34rem] text-lead text-mid"
             style={{ "--atraso": "0.55s" } as React.CSSProperties}
@@ -147,14 +152,14 @@ export function Hero({ id, dados }: Props) {
                         className="absolute inset-0 -z-10 translate-y-full bg-accent-hover transition-transform duration-500 ease-dvsy group-hover:translate-y-0"
                       />
                       <span className="flex flex-col gap-1">
-                        <span className="mf-tecnico text-[0.9rem]">{caminho.rotulo}</span>
+                        <span className="mf-tecnico text-[0.9rem] whitespace-nowrap">
+                          {caminho.rotulo}
+                        </span>
                         {caminho.apoio ? (
                           <span className="text-sm leading-snug opacity-80">{caminho.apoio}</span>
                         ) : null}
                       </span>
-                      <WhatsApp
-                        className="size-5 shrink-0 transition-transform duration-500 ease-dvsy group-hover:translate-x-1"
-                      />
+                      <WhatsApp className="size-5 shrink-0 transition-transform duration-500 ease-dvsy group-hover:translate-x-1" />
                     </a>
                   </li>
                 ))}
@@ -173,7 +178,7 @@ export function Hero({ id, dados }: Props) {
             ) : null}
           </div>
           <div
-            className="mf-surge hidden items-center gap-5 lg:flex"
+            className={`mf-surge hidden items-center gap-5 ${dados.caminhos ? "" : "lg:flex"}`}
             style={{ "--atraso": "0.85s" } as React.CSSProperties}
           >
             <p className="mf-tecnico text-right text-low">
