@@ -349,3 +349,6 @@ html[data-modelo="manifesto"][data-tema] :is(#numeros, #diferenciais, #duvidas) 
   color-scheme: light;
   color: var(--color-mid);
 }
+html[data-modelo="manifesto"] :is(#numeros, #diferenciais, #duvidas) .mf-contorno {
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--color-hi) 62%, transparent);
+}
