@@ -12,7 +12,7 @@ export function Unidades({ id, dados }: Props) {
     <section
       id={id}
       aria-labelledby={`${id}-titulo`}
-      className="gutter relative border-t border-line bg-canvas py-24 sm:py-32"
+      className="gutter relative border-t border-line bg-canvas py-20 sm:py-24"
     >
       <div className="mx-auto max-w-[1680px]">
         <div className="grid gap-6 lg:grid-cols-[1fr_2fr]">

@@ -17,7 +17,7 @@ export function ParaQuem({ id, dados }: Props) {
     <section
       id={id}
       aria-labelledby={`${id}-titulo`}
-      className="relative border-t border-line bg-canvas py-24 sm:py-36"
+      className="relative border-t border-line bg-canvas py-20 sm:py-28"
     >
       <div className="gutter mx-auto grid max-w-[1680px] gap-6 lg:grid-cols-[1fr_2fr]">
         {dados.eyebrow ? <Rotulo>{dados.eyebrow}</Rotulo> : <span aria-hidden />}

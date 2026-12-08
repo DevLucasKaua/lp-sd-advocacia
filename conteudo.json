@@ -76,7 +76,6 @@
       "frentes-processo": "Olá, Dra. Sheylla. Respondo a um processo criminal e quero falar sobre a minha defesa.",
       "frentes-empresarial": "Olá, Dra. Sheylla. Sou empresário, recebi uma intimação ou auto de infração e temo consequências criminais.",
       "frentes-tributario": "Olá, Dra. Sheylla. Minha empresa tem dívidas de INSS ou ICMS e quero evitar que isso vire processo criminal.",
-      "paraquem": "Olá, Dra. Sheylla. Me identifiquei com uma das situações do site e preciso de orientação.",
       "sobre": "Olá, Dra. Sheylla. Li sobre a sua trajetória e quero falar diretamente com a senhora sobre o meu caso.",
       "diferenciais": "Olá, Dra. Sheylla. Quero ser atendido pessoalmente pela senhora em um caso criminal.",
       "metodo": "Olá, Dra. Sheylla. Quero começar o atendimento do meu caso criminal.",
@@ -141,10 +140,6 @@
     {
       "rotulo": "Atuação",
       "secao": "atuacao"
-    },
-    {
-      "rotulo": "Para quem",
-      "secao": "para-quem"
     },
     {
       "rotulo": "Sobre",
@@ -296,47 +291,6 @@
       }
     },
     {
-      "id": "para-quem",
-      "tipo": "paraQuem",
-      "dados": {
-        "eyebrow": "Para quem é",
-        "titulo": "Se você está em uma destas situações, fale agora",
-        "introducao": "Quem procura uma criminalista quase sempre está diante de uma urgência. Veja se o seu caso está aqui.",
-        "situacoes": [
-          {
-            "rotulo": "Família",
-            "titulo": "Alguém da minha família foi preso em flagrante",
-            "apoio": "Mães, esposas, filhos e irmãos que precisam de uma advogada criminalista com urgência, a qualquer hora."
-          },
-          {
-            "rotulo": "Empresa",
-            "titulo": "Minha empresa tem INSS, ICMS ou tributos em atraso",
-            "apoio": "Empresas com tributos em atraso, que querem evitar que a dívida vire processo criminal."
-          },
-          {
-            "rotulo": "Empresário",
-            "titulo": "Recebi intimação, notificação fiscal ou auto de infração",
-            "apoio": "Empresários e profissionais liberais que temem consequências criminais de uma autuação."
-          },
-          {
-            "rotulo": "Investigação",
-            "titulo": "Fui intimado para depor ou estou sendo investigado",
-            "apoio": "Acompanhamento desde a intimação até o encerramento do inquérito policial."
-          },
-          {
-            "rotulo": "Processo",
-            "titulo": "Respondo a um processo criminal",
-            "apoio": "Defesa em todas as fases do processo, inclusive no Tribunal do Júri."
-          }
-        ],
-        "fechamento": "Não espere o problema crescer. Quanto antes a defesa começa, mais caminhos existem.",
-        "cta": {
-          "rotulo": "Contar a minha situação",
-          "origem": "paraquem"
-        }
-      }
-    },
-    {
       "id": "sobre",
       "tipo": "sobre",
       "dados": {
@@ -362,31 +316,6 @@
           "rotulo": "Falar direto com a Dra. Sheylla",
           "origem": "sobre"
         }
-      }
-    },
-    {
-      "id": "credenciais",
-      "tipo": "credenciais",
-      "dados": {
-        "titulo": "Formação e trajetória",
-        "itens": [
-          {
-            "rotulo": "Sheylla Maria Duarte",
-            "oab": "OAB/PE 51.430",
-            "atuacao": "Advocacia criminal"
-          },
-          {
-            "rotulo": "10 anos em advocacia criminal"
-          },
-          {
-            "rotulo": "Crimes empresariais e tributários",
-            "detalhe": "Dívida de INSS e ICMS, notificação fiscal e auto de infração com risco penal."
-          },
-          {
-            "rotulo": "Atendimento em Pernambuco e todo o Brasil",
-            "detalhe": "Presencial em Pernambuco e online para clientes de outros estados."
-          }
-        ]
       }
     },
     {
@@ -419,14 +348,6 @@
             "descricao": "Da prisão em flagrante à dívida de INSS ou ICMS da empresa, a defesa criminal e a prevenção do risco penal tributário ficam com a mesma advogada.",
             "cta": {
               "rotulo": "Conversar sobre o meu caso",
-              "origem": "diferenciais"
-            }
-          },
-          {
-            "rotulo": "Família informada em cada etapa",
-            "descricao": "Acompanho cada etapa e mantenho a família informada sobre o andamento.",
-            "cta": {
-              "rotulo": "Falar em nome da família",
               "origem": "diferenciais"
             }
           }
@@ -512,10 +433,6 @@
           {
             "pergunta": "Dívida de INSS ou ICMS da empresa pode virar crime?",
             "resposta": "Pode. O INSS descontado do empregado e não recolhido e o ICMS declarado e não pago podem gerar responsabilização criminal. A reestruturação da dívida busca evitar que ela se transforme em processo criminal."
-          },
-          {
-            "pergunta": "Vou falar com a advogada ou com um assistente?",
-            "resposta": "Com a advogada. O atendimento é pessoal, sem intermediários, do primeiro contato ao fim do caso."
           }
         ],
         "cta": {
@@ -567,12 +484,6 @@
       "onde": "sobre",
       "copy": "Sou advogada criminalista há 10 anos.",
       "fonte": "Robert Cialdini, As Armas da Persuasão"
-    },
-    {
-      "nome": "Aversão à perda e urgência real",
-      "onde": "para-quem",
-      "copy": "Não espere o problema crescer. Quanto antes a defesa começa, mais caminhos existem.",
-      "fonte": "Daniel Kahneman, Rápido e Devagar"
     },
     {
       "nome": "Redução de fricção",

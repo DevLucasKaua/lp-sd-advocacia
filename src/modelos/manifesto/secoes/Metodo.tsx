@@ -17,7 +17,7 @@ export function Metodo({ id, dados }: Props) {
     <section
       id={id}
       aria-labelledby={`${id}-titulo`}
-      className="gutter relative border-t border-line bg-canvas py-24 sm:py-36"
+      className="gutter relative border-t border-line bg-canvas py-20 sm:py-28"
     >
       <div className="mx-auto grid max-w-[1680px] gap-16 lg:grid-cols-[1fr_1.25fr] lg:gap-24">
         <div className="lg:sticky lg:top-28 lg:self-start">

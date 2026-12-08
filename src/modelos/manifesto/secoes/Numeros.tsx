@@ -20,7 +20,7 @@ export function Numeros({ id, dados }: Props) {
     <section
       id={id}
       aria-labelledby={`${id}-titulo`}
-      className="relative overflow-hidden border-t border-line bg-canvas py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-line bg-canvas py-20 sm:py-24"
     >
       <Letreiro sobre="o letreiro das áreas" duracao={70}>
         {Array.from({ length: repeticoes }, (_, r) =>

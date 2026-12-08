@@ -19,7 +19,7 @@ export function Diferenciais({ id, dados }: Props) {
     <section
       id={id}
       aria-labelledby={`${id}-titulo`}
-      className="gutter relative border-t border-line bg-canvas py-24 sm:py-36"
+      className="gutter relative border-t border-line bg-canvas py-20 sm:py-28"
     >
       <div className="mx-auto max-w-[1680px]">
         {dados.eyebrow ? <Rotulo>{dados.eyebrow}</Rotulo> : null}
@@ -33,12 +33,12 @@ export function Diferenciais({ id, dados }: Props) {
           />
         ) : null}
 
-        <RevealGroup como="ol" className="mt-16 border-b border-line sm:mt-24" intervalo={0.08}>
+        <RevealGroup como="ol" className="mt-12 border-b border-line sm:mt-16" intervalo={0.08}>
           {dados.itens.map((item, i) => (
             <RevealItem
               key={item.rotulo}
               como="li"
-              className="mf-fio group grid gap-x-10 gap-y-4 border-t border-line py-10 lg:grid-cols-[8rem_1.1fr_1fr] lg:py-14"
+              className="mf-fio group grid gap-x-10 gap-y-4 border-t border-line py-8 lg:grid-cols-[8rem_1.1fr_1fr] lg:py-10"
             >
               <span
                 aria-hidden

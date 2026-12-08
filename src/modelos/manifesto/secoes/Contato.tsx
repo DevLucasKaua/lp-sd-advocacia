@@ -21,7 +21,7 @@ export function Contato({ id, dados }: Props) {
     <section
       id={id}
       aria-labelledby={`${id}-titulo`}
-      className="mf-grao gutter relative isolate overflow-hidden border-t border-line bg-canvas py-24 sm:py-36"
+      className="mf-grao gutter relative isolate overflow-hidden border-t border-line bg-canvas py-20 sm:py-28"
     >
       <div className="relative z-10 mx-auto max-w-[1680px]">
         <Rotulo>{dados.eyebrow ?? rotulo}</Rotulo>
