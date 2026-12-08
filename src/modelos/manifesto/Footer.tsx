@@ -2,7 +2,6 @@ import { conteudo, INSTAGRAM_URL, linkWhatsApp, NAV, OAB } from "@/conteudo/carr
 import { EnderecoEmail } from "@/ui/EnderecoEmail";
 import { Marca } from "@/ui/Marca";
 import { Reveal, RevealGroup, RevealItem } from "@/ui/Reveal";
-import { Palavras } from "./ui/Palavras";
 
 /** Carimbado no build, que é quando a página muda de fato. */
 const ANO = new Date().getFullYear();
@@ -11,16 +10,10 @@ const classeLink =
   "link-regua inline-flex min-h-11 items-center text-hi transition-colors duration-300 hover:text-[color:var(--mf-enfase)]";
 const regua = { "--regua-offset": "0.55rem" } as React.CSSProperties;
 
-/** Assinatura: o nome curto ocupa a largura (Archivo a 62%, caixa alta ≈ 0,45em por letra com os espaços, e folga). */
-function tamanhoDaAssinatura(nome: string): string {
-  const vw = Math.min(24, 92 / (Math.max(1, nome.length) * 0.48));
-  return `clamp(3rem, ${vw.toFixed(2)}vw, 26rem)`;
-}
-
 /**
  * Rodapé como clímax tipográfico: colunas de contato e navegação em fios
- * finos, o aviso da OAB e, embaixo, o nome do escritório em wordmark de
- * largura inteira, cortado pela borda.
+ * finos e o aviso da OAB (sem o wordmark do nome curto: pedido da SD em
+ * 08/12).
  */
 export function Footer() {
   const { contato, escritorio, rodape } = conteudo;
@@ -29,7 +22,7 @@ export function Footer() {
   return (
     <footer
       id="rodape"
-      className="mf-grao relative isolate overflow-hidden border-t border-line bg-carbon pt-20"
+      className="mf-grao relative isolate overflow-hidden border-t border-line bg-carbon pt-20 pb-12"
     >
       <div className="gutter relative z-10 mx-auto max-w-[1680px]">
         <RevealGroup className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -169,14 +162,6 @@ export function Footer() {
             </div>
           </div>
         </Reveal>
-
-        <p
-          aria-hidden
-          className="mf-display mt-16 -mb-[0.16em] overflow-hidden text-center leading-[0.82] whitespace-nowrap text-hi select-none"
-          style={{ fontSize: tamanhoDaAssinatura(escritorio.nomeCurto) }}
-        >
-          <Palavras texto={escritorio.nomeCurto} margem="0px" />
-        </p>
       </div>
     </footer>
   );

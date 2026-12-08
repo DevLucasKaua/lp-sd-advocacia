@@ -28,7 +28,7 @@ export function Numeros({ id, dados }: Props) {
             <span
               key={`${r}-${area}`}
               aria-hidden={r > 0 ? true : undefined}
-              className={`${r > 0 ? "motion-reduce:hidden " : ""}mf-display mf-contorno flex items-center gap-[0.35em] pr-[0.35em] text-[clamp(4rem,2rem+8vw,10rem)] whitespace-nowrap motion-reduce:text-[clamp(2.4rem,1.4rem+4vw,6rem)] motion-reduce:whitespace-normal`}
+              className={`${r > 0 ? "motion-reduce:hidden " : ""}mf-display mf-contorno flex items-center gap-[0.35em] pt-[0.22em] pr-[0.35em] pb-[0.06em] text-[clamp(4rem,2rem+8vw,10rem)] whitespace-nowrap motion-reduce:text-[clamp(2.4rem,1.4rem+4vw,6rem)] motion-reduce:whitespace-normal`}
             >
               {area}
               <span aria-hidden className="inline-block size-[0.14em] rotate-45 bg-accent" />

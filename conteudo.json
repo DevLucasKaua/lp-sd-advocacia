@@ -18,10 +18,10 @@
     },
     "areas": [
       "Prisão em flagrante",
+      "Crimes empresariais e tributários",
       "Audiência de custódia",
       "Inquérito policial",
-      "Processo criminal e Tribunal do Júri",
-      "Crimes empresariais e tributários"
+      "Processo criminal e Tribunal do Júri"
     ]
   },
   "contato": {
@@ -107,7 +107,11 @@
       "largura": 389,
       "altura": 320,
       "tom": "escuro",
-      "cores": ["#11204b", "#4c5877", "#878fa4"]
+      "cores": ["#11204b", "#4c5877", "#878fa4"],
+      "variantes": {
+        "clara": "/img/logo-clara.png",
+        "escura": "/img/logo.png"
+      }
     },
     "apoio": [
       {

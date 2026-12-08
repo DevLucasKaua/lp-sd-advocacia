@@ -326,3 +326,26 @@ html[data-modelo="manifesto"] #rodape span[title] {
   font-weight: 800;
   letter-spacing: 0.01em;
 }
+
+/* SD Advocacia (08/12): seções em fundo branco, intercaladas com o escuro.
+   Texto no marinho da logo (#11204b, 15:1), apoio no azul-acinzentado da
+   logo (#4c5877, 7,4:1) e botão marinho cheio com texto claro. */
+html[data-modelo="manifesto"][data-tema] :is(#para-quem, #credenciais, #como-funciona, #duvidas) {
+  --color-canvas: #ffffff;
+  --color-carbon: #f4f5f8;
+  --color-panel: #f1f3f7;
+  --color-panel-hover: #e8ebf1;
+  --color-hi: #11204b;
+  --color-mid: #3b4560;
+  --color-low: #555f78;
+  --color-line: color-mix(in srgb, #11204b 14%, transparent);
+  --color-line-2: color-mix(in srgb, #11204b 30%, transparent);
+  --color-accent: #11204b;
+  --color-accent-hover: #24356a;
+  --color-on-accent: #f3f0ea;
+  --mf-enfase: #4c5877;
+  --mf-apoio: #4c5877;
+  --mf-luz: transparent;
+  color-scheme: light;
+  color: var(--color-mid);
+}
