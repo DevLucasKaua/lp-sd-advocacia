@@ -39,7 +39,7 @@
     }
   },
   "seo": {
-    "titulo": "Advogada Criminalista 24h | Famílias e Empresas | SD",
+    "titulo": "Advogada Criminalista 24h | Empresários, Investigados e Presos",
     "descricao": "Advogada criminalista 24h: prisão em flagrante, inquérito e processo criminal. Para empresas: dívida de INSS, ICMS e notificação fiscal. PE e todo o Brasil.",
     "palavrasChave": [
       "advogada criminalista",
@@ -83,7 +83,8 @@
       "faq": "Olá, Dra. Sheylla. Tenho uma dúvida sobre um caso criminal que não está no site.",
       "contato": "Olá, Dra. Sheylla. Quero falar agora sobre um caso criminal.",
       "hero-preso": "Olá, Dra. Sheylla. Uma pessoa próxima foi presa e preciso de ajuda agora.",
-      "hero-empresario": "Olá, Dra. Sheylla. Sou empresário e quero falar sobre dívida de INSS, ICMS ou uma notificação fiscal."
+      "hero-empresario": "Olá, Dra. Sheylla. Sou empresário e quero falar sobre dívida de INSS, ICMS ou uma notificação fiscal.",
+      "hero-intimado": "Olá, Dra. Sheylla. Fui intimado ou respondo a um processo criminal e preciso de orientação."
     }
   },
   "imagens": {
@@ -163,12 +164,13 @@
       "id": "inicio",
       "tipo": "hero",
       "dados": {
-        "eyebrow": "Advocacia criminal 24 horas",
-        "tituloLinhaUm": "Advogada criminalista",
-        "tituloLinhaDois": "para famílias",
-        "tituloLinhaTres": "e empresários.",
-        "enfase": "e empresários.",
-        "subtitulo": "Prisão em flagrante, inquérito e processo criminal. Para empresas, dívida de INSS, ICMS ou notificação fiscal antes que vire processo criminal. Atendimento 24 horas.",
+        "eyebrow": "Advogada criminalista",
+        "tituloLinhaUm": "Sua empresa foi notificada?",
+        "tituloLinhaDois": "Você foi intimado, processado ou preso?",
+        "tituloLinhaTres": "Defesa criminal 24 horas.",
+        "enfase": "Defesa criminal 24 horas.",
+        "subtitulo": "Para empresários: notificação fiscal, auto de infração e dívida de INSS ou ICMS, antes que virem processo criminal.",
+        "subtituloDois": "Para pessoas: intimação, inquérito, processo e prisão em flagrante. Atendimento 24 horas.",
         "cta": {
           "rotulo": "Falar com a advogada agora",
           "origem": "hero"
@@ -194,19 +196,24 @@
         "praca": "Pernambuco e todo o Brasil",
         "caminhos": [
           {
-            "rotulo": "Alguém foi preso",
-            "apoio": "Flagrante, delegacia e audiência de custódia, a qualquer hora.",
-            "cta": {
-              "rotulo": "Alguém foi preso",
-              "origem": "hero-preso"
-            }
-          },
-          {
             "rotulo": "Sou empresário",
-            "apoio": "Dívida de INSS, ICMS, notificação fiscal ou auto de infração.",
             "cta": {
               "rotulo": "Sou empresário",
               "origem": "hero-empresario"
+            }
+          },
+          {
+            "rotulo": "Fui intimado ou respondo a processo",
+            "cta": {
+              "rotulo": "Fui intimado ou respondo a processo",
+              "origem": "hero-intimado"
+            }
+          },
+          {
+            "rotulo": "Alguém foi preso",
+            "cta": {
+              "rotulo": "Alguém foi preso",
+              "origem": "hero-preso"
             }
           }
         ]

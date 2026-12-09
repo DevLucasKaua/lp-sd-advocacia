@@ -19,7 +19,8 @@ const LETRA = 0.46;
 function tamanhoDoTitulo(linhas: string[]) {
   const maior = Math.max(...linhas.map((l) => l.length), 8);
   const porLinha = linhas.length >= 3 ? 13 : 16;
-  return `min(calc((100vw - 2 * clamp(1.125rem, 0.5rem + 2.6vw, 3.5rem)) / ${(maior * LETRA).toFixed(2)}), ${porLinha}svh, 12rem)`;
+  // piso de 1.7rem: linha longa (ex.: pergunta de 39 caracteres) quebra no celular em vez de encolher a frase toda
+  return `max(1.7rem, min(calc((100vw - 2 * clamp(1.125rem, 0.5rem + 2.6vw, 3.5rem)) / ${(maior * LETRA).toFixed(2)}), ${porLinha}svh, 12rem))`;
 }
 
 /**
@@ -127,18 +128,21 @@ export function Hero({ id, dados }: Props) {
               : "lg:grid-cols-[minmax(0,34rem)_1fr_auto]"
           }`}
         >
-          <p
-            className="mf-surge max-w-[34rem] text-lead text-mid"
+          <div
+            className="mf-surge flex max-w-[34rem] flex-col gap-3 text-lead text-mid"
             style={{ "--atraso": "0.55s" } as React.CSSProperties}
           >
-            {dados.subtitulo}
-          </p>
+            <p>{dados.subtitulo}</p>
+            {dados.subtituloDois ? <p>{dados.subtituloDois}</p> : null}
+          </div>
           <div
             className="mf-surge flex flex-wrap items-center gap-x-6 gap-y-3"
             style={{ "--atraso": "0.7s" } as React.CSSProperties}
           >
             {dados.caminhos ? (
-              <ul className="grid w-full gap-3 sm:grid-cols-2">
+              <ul
+                className={`grid w-full gap-3 ${dados.caminhos.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2"}`}
+              >
                 {dados.caminhos.map((caminho) => (
                   <li key={caminho.rotulo} className="flex">
                     <a
@@ -152,7 +156,9 @@ export function Hero({ id, dados }: Props) {
                         className="absolute inset-0 -z-10 translate-y-full bg-accent-hover transition-transform duration-500 ease-dvsy group-hover:translate-y-0"
                       />
                       <span className="flex flex-col gap-1">
-                        <span className="mf-tecnico text-[0.9rem] whitespace-nowrap">
+                        <span
+                          className={`mf-tecnico text-[0.9rem] ${dados.caminhos?.length === 3 ? "leading-snug text-balance" : "whitespace-nowrap"}`}
+                        >
                           {caminho.rotulo}
                         </span>
                         {caminho.apoio ? (

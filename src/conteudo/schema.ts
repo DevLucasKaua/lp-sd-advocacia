@@ -107,13 +107,15 @@ export const SecaoHero = z.object({
   ...base,
   tipo: z.literal("hero"),
   dados: z.object({
-    /** Duas linhas no máximo; o display é caixa alta e não quebra dentro da linha. */
-    tituloLinhaUm: texto(26),
-    tituloLinhaDois: texto(26).optional(),
-    tituloLinhaTres: texto(26).optional(),
+    /** Até três linhas; o display é caixa alta. Linhas acima de ~26 caracteres podem quebrar no celular (o tamanho tem piso). */
+    tituloLinhaUm: texto(40),
+    tituloLinhaDois: texto(40).optional(),
+    tituloLinhaTres: texto(40).optional(),
     eyebrow,
     enfase,
     subtitulo: texto(180),
+    /** Segundo parágrafo do subtítulo (ex.: um para empresários, outro para pessoas); só o manifesto mostra. */
+    subtituloDois: texto(140).optional(),
     cta: Cta,
     /** Botão secundário que rola até outra seção (não abre WhatsApp). */
     ctaSecundario: z.object({ rotulo: rotuloBotao, secao: idSecao }).optional(),
@@ -122,8 +124,9 @@ export const SecaoHero = z.object({
     praca: texto(40).optional(),
     /** Dois caminhos de igual destaque no lugar do CTA único (ex.: "Alguém foi preso" e "Sou empresário"), cada um com a sua mensagem de WhatsApp; hoje só o modelo manifesto mostra, os outros usam `cta`. */
     caminhos: z
-      .array(z.object({ rotulo: texto(30), apoio: texto(90).optional(), cta: Cta }))
-      .length(2)
+      .array(z.object({ rotulo: texto(40), apoio: texto(90).optional(), cta: Cta }))
+      .min(2)
+      .max(3)
       .optional(),
     /** true: `imagens.hero` ocupa o fundo inteiro do hero (paisagem com a pessoa de um lado), nos modelos que suportam; sem ele, o modelo usa o enquadramento padrão. */
     fotoInteira: z.boolean().optional(),
@@ -434,7 +437,7 @@ const ConteudoBase = z.object({
     atendimentoOnline: z.boolean().default(true),
   }),
   seo: z.object({
-    titulo: texto(60),
+    titulo: texto(70),
     descricao: texto(160, 50),
     palavrasChave: z.array(texto(40)).min(3).max(12),
   }),
