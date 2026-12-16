@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { conteudo } from "@/conteudo/carregar";
 import { Cabecalho } from "./ui/Cabecalho";
+import { GoogleTagManager } from "./ui/GoogleTagManager";
 import { PreloadFontes } from "./ui/PreloadFontes";
 
 type ItemNav = { rotulo: string; href: string };
@@ -19,6 +20,7 @@ type Props = {
 export function Header({ nav, hrefWhatsApp, idHero, marca }: Props) {
   return (
     <>
+      <GoogleTagManager />
       <PreloadFontes />
       <Cabecalho
         nav={nav}
